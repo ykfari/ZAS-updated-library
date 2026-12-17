@@ -1122,7 +1122,7 @@ const books = [
     	title: "Walk Two Moons",
         author: "Sharon Creech",
         genre: "Young Adult",
-        description: "13-year-old Salamanca \"Sal"\ Tree Hiddle taking a cross-country road trip with her grandparents from Ohio to Lewiston, Idaho, to reach her mother's grave by her birthday.",
+        description: "13-year-old Salamanca \"Sal\" Tree Hiddle taking a cross-country road trip with her grandparents from Ohio to Lewiston, Idaho, to reach her mother's grave by her birthday.",
         coverImage: "images/cheese.jpg",
         detailsUrl: "https://www.goodreads.com/book/show/742238.Walk_Two_Moons",
         downloadUrl: "https://drive.google.com/file/d/1adhndbp8UC4h5bW7jg5drh31jNEk9cJU/view?usp=drivesdk"
