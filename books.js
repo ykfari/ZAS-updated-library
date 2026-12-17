@@ -1112,7 +1112,7 @@ const books = [
     {
         title: "Thirteen Reasons Why",
         author: "Jay Asher",
-        genre: "Young Adult, Tragedy",
+        genre: "Young Adult",
         description: "A high schooler named Clay Jensen who receives cassette tapes recorded by his late classmate, Hannah Baker, detailing thirteen people and events she blames for her suicide.",
         coverImage: "images/cheese.jpg",
         detailsUrl: "https://en.wikipedia.org/wiki/Thirteen_Reasons_Why",
@@ -1130,7 +1130,7 @@ const books = [
     {
         title: "Where The Red Fern Grows",
         author: "Wilson Rawls",
-        genre: "Young Adult, Drama",
+        genre: "Young Adult",
         description: "Where the Red Fern Grows is a classic 1961 coming-of-age novel by Wilson Rawls about a boy in the Ozark Mountains who saves for two years to buy two redbone coonhounds, Old Dan and Little Ann.",
         coverImage: "images/cheese.jpg",
         detailsUrl: "https://en.wikipedia.org/wiki/Where_the_Red_Fern_Grows",
@@ -1139,7 +1139,7 @@ const books = [
     {
     	title: "Turtles All The Way Down",
         author: "John Green",
-        genre: "Philosophy",
+        genre: "",
         description: "Aza Holmes is a 16-year-old high school student living in Indianapolis who struggles with OCD, which often manifests as a fear of the human microbiome.",
         coverImage: "images/cheese.jpg",
         detailsUrl: "https://en.wikipedia.org/wiki/Turtles_All_the_Way_Down_(novel)",
