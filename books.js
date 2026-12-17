@@ -1100,4 +1100,58 @@ const books = [
         detailsUrl: "https://www.amazon.com/You-Are-Badass-Doubting-Greatness/dp/0762447699",
         downloadUrl: "https://drive.google.com/uc?export=download&id=1osXVs73-ixGkzeNzaWPpuf8uZtQ4VDaa"
     },
+    {
+        title: "3D Game Programming for Kids",
+        author: "Chris Strom",
+        genre: "Business, Motivation",
+        description: "A beginner-friendly coding book that teaches kids how to build browser-based 3D games and interactive worlds using real JavaScript.",
+        coverImage: "images/cheese.jpg",
+        detailsUrl: "https://www.oreilly.com/library/view/3d-game-programming/9781941222430/",
+        downloadUrl: "https://drive.google.com/file/d/1WmYHj5JRE2L0vKZXtUH0XkjcTDVxwhsN/view?usp=drivesdk"
+    },
+    {
+        title: "Thirteen Reasons Why",
+        author: "Jay Asher",
+        genre: "Young Adult, Tragedy",
+        description: "A high schooler named Clay Jensen who receives cassette tapes recorded by his late classmate, Hannah Baker, detailing thirteen people and events she blames for her suicide.",
+        coverImage: "images/cheese.jpg",
+        detailsUrl: "https://en.wikipedia.org/wiki/Thirteen_Reasons_Why",
+        downloadUrl: "https://drive.google.com/file/d/13nAWnjwjdh1ZNuA9YVUy7aJTwJQxWDWx/view?usp=drivesdk"
+    },
+    {
+    	title: "Walk Two Moons",
+        author: "Sharon Creech",
+        genre: "Young Adult",
+        description: "13-year-old Salamanca "Sal" Tree Hiddle taking a cross-country road trip with her grandparents from Ohio to Lewiston, Idaho, to reach her mother's grave by her birthday.",
+        coverImage: "images/cheese.jpg",
+        detailsUrl: "https://www.goodreads.com/book/show/742238.Walk_Two_Moons",
+        downloadUrl: "https://drive.google.com/file/d/1adhndbp8UC4h5bW7jg5drh31jNEk9cJU/view?usp=drivesdk"
+    },
+    {
+        title: "Where The Red Fern Grows",
+        author: "Wilson Rawls",
+        genre: "Young Adult, Drama",
+        description: "Where the Red Fern Grows is a classic 1961 coming-of-age novel by Wilson Rawls about a boy in the Ozark Mountains who saves for two years to buy two redbone coonhounds, Old Dan and Little Ann.",
+        coverImage: "images/cheese.jpg",
+        detailsUrl: "https://en.wikipedia.org/wiki/Where_the_Red_Fern_Grows",
+        downloadUrl: "https://drive.google.com/file/d/18jpl4cAV0MejlmSeAh03KqKTzsYyq8MO/view?usp=drivesdk"
+    },
+    {
+    	title: "Turtles All The Way Down",
+        author: "John Green",
+        genre: "Philosophy",
+        description: "Aza Holmes is a 16-year-old high school student living in Indianapolis who struggles with OCD, which often manifests as a fear of the human microbiome.",
+        coverImage: "images/cheese.jpg",
+        detailsUrl: "https://en.wikipedia.org/wiki/Turtles_All_the_Way_Down_(novel)",
+        downloadUrl: "https://drive.google.com/file/d/170QXicE2dSmIRgwbgFFEdAMVpbSkQF3i/view?usp=drivesdk"
+    },
+    {
+    	title: "The Lion, The Witch and The Wardrobe",
+        author: "C.S. Lewis",
+        genre: "Fantasy, Adventure",
+        description: "The Lion, the Witch and the Wardrobe is a 1950 fantasy novel by C. S. Lewis (and the best-known entry in The Chronicles of Narnia) about four siblings who discover a magical world trapped in eternal winter through a wardrobe.",
+        coverImage: "images/cheese.jpg",
+        detailsUrl: "https://en.wikipedia.org/wiki/The_Lion,_the_Witch_and_the_Wardrobe",
+        downloadUrl: "https://drive.google.com/file/d/1LsHcw9gl3g_KdhyPK01uwt39GuJw4-bi/view?usp=drivesdk"
+    },
 ];
