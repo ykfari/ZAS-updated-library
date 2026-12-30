@@ -53,6 +53,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 body {
@@ -67,6 +68,7 @@ body {
     background-attachment: fixed;
     min-height: 100vh;
     position: relative;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -2126,7 +2128,7 @@ footer {
     }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1140px) {
     body {
         background-attachment: scroll;
     }

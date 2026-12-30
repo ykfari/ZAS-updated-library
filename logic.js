@@ -344,12 +344,12 @@
 
         nav.querySelectorAll('a, button').forEach((item) => {
             item.addEventListener('click', () => {
-                if (window.innerWidth <= 960) closeNav();
+                if (window.innerWidth <= 1140) closeNav();
             });
         });
 
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 960) closeNav();
+            if (window.innerWidth > 1140) closeNav();
         });
     }
 
