@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,1737 +5,558 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZAS Library Catalog</title>
-    <link rel="stylesheet" href="style.css">
-    
+    <meta name="description" content="Explore, read online, and review books at Zahraa American School Library.">
+    <link rel="icon" type="image/png" href="images/zas-logo.png">
+    <link rel="apple-touch-icon" href="images/zas-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
     <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-D40NM8X434"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-D40NM8X434');
-</script>
-    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D40NM8X434"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-D40NM8X434');
+    </script>
 </head>
+
 <body>
-    
-    <header>
-        <div class="logo">
-            <img id="school-logo" src="images/images.png" alt="Zahraa American School Logo">
-            <h1>ZAS Library Catalogue</h1>
-        </div>
-        <nav>
+    <header class="site-header">
+        <a class="logo" href="#top">
+            <img id="school-logo" src="images/zas-logo.png" alt="El Zahraa International School American Division Logo">
+            <div class="logo-text">
+                <span class="logo-eyebrow">Zahraa American School</span>
+                <h1>ZAS Library Catalogue</h1>
+            </div>
+        </a>
+
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <nav id="main-nav" class="main-nav" aria-label="Primary navigation">
             <ul>
-                <li><a href="https://am.elzahraa.org/ar/" target="_blank">School Website</a></li>
-                <li><a href="https://chat.whatsapp.com/Fa1ejo0LsObFF7ddE6NWVd?mode=ems_copy_t">Join The Readers</a></li>
+                <li><a href="https://am.elzahraa.org/ar/" target="_blank" rel="noopener noreferrer">School Website</a></li>
+                <li><a href="https://chat.whatsapp.com/Fa1ejo0LsObFF7ddE6NWVd?mode=ems_copy_t" target="_blank" rel="noopener noreferrer">Join Readers</a></li>
                 <li><a href="#student-reviews">Book Reviews</a></li>
-                <li><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAO__UZ9E2BUNzBMTEtXUVJRMUFFQVNYTkhZNktFTFQ0Ry4u" target="_blank">Make a Book Review</a></li>
-                <li><button type="button" class="nav-button modal-trigger">Library Rules</button></li>
+                <li><button type="button" class="nav-button" data-modal-target="reviewModal"><i class="fas fa-pen-nib" aria-hidden="true"></i> Write a Review</button></li>
+                <li><button type="button" class="nav-button nav-cta" data-modal-target="suggestModal"><i class="fas fa-lightbulb" aria-hidden="true"></i> Suggest a Book</button></li>
+                <li><button type="button" class="nav-button" data-modal-target="rulesModal">Library Rules</button></li>
+                <li>
+                    <button type="button" id="nav-account-btn" class="nav-button nav-account-btn" data-modal-target="accountModal">
+                        <i class="fas fa-user-circle" aria-hidden="true"></i> <span id="nav-account-label">Sign In</span>
+                    </button>
+                </li>
+                <!-- Secret Admin Dashboard button: hidden until an admin account signs in -->
+                <li id="nav-admin-item" hidden>
+                    <a href="dashboard.html" class="nav-admin-link" title="Admin Dashboard" aria-label="Admin Dashboard">
+                        <i class="fas fa-user-shield" aria-hidden="true"></i><span>Dashboard</span>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
 
+    <section id="top" class="search-container">
+        <div class="hero-card">
+            <div class="hero-heading">
+                <p class="hero-eyebrow"><i class="fas fa-book-open" aria-hidden="true"></i> Your School Reading Hub</p>
+                <h2>Discover, read online &amp; share your favorite books</h2>
+                <p class="hero-subtitle">Browse our physical shelves and digital PDF collection — read right in your browser or borrow from Ms. Agnis during the break.</p>
+            </div>
 
-<section class="search-container">
-    <form id="search-form">
-        <label class="visually-hidden" for="search-input">Search the library catalogue</label>
-        <input type="search" id="search-input" placeholder="Search our library collection..." autocomplete="off" aria-describedby="search-status">
-        <div class="advanced-search">
-            <label class="visually-hidden" for="category-filter">Filter by category</label>
-            <select id="category-filter">
-                <option value="">All Categories</option>
-                <option value="fiction">Fiction</option>
-                <option value="fantasy">Fantasy</option>
-                <option value="young adult">Young Adult</option>
-                <option value="adventure">Adventure</option>
-                <option value="comedy">Comedy</option>
-                <option value="mystery">Mystery</option>
-                <option value="romance">Romance</option>
-                <option value="drama">Drama</option>
-                <option value="classic">Classic</option>
-                <option value="dystopian">Dystopian</option>
-                <option value="reference">Education</option>
-                <option value="Children">Children</option>
-                <option value="horror">Horror</option>
-                <option value="Memoir">Memoir</option>
-                <option value="self">Self Help</option>
-                <option value="ps">Psychology</option>
+            <div class="hero-stats" aria-label="Library statistics">
+                <div class="stat-pill">
+                    <i class="fas fa-book" aria-hidden="true"></i>
+                    <strong id="stat-books">554</strong>
+                    <span>Books</span>
+                </div>
+                <div class="stat-pill">
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                    <strong id="stat-ebooks">113</strong>
+                    <span>Online PDFs</span>
+                </div>
+                <div class="stat-pill">
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <strong id="stat-reviews">63</strong>
+                    <span>Student Reviews</span>
+                </div>
+            </div>
 
-            </select>
-            <button type="submit" id="search-button">
-                <i class="fas fa-search"></i> Search
-            </button>
-            <button type="button" id="clear-search" hidden>Clear search</button>
+            <form id="search-form" class="search-form" role="search">
+                <div class="search-input-wrap">
+                    <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                    <label class="visually-hidden" for="search-input">Search the library catalogue</label>
+                    <input type="search" id="search-input" placeholder="Search by title, author, or genre..." autocomplete="off" aria-describedby="search-status">
+                    <button type="submit" id="search-button">Search</button>
+                </div>
+
+                <div class="advanced-search">
+                    <div class="filter-field">
+                        <label class="visually-hidden" for="category-filter">Filter by category</label>
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                            <option value="fiction">Fiction</option>
+                            <option value="fantasy">Fantasy</option>
+                            <option value="young adult">Young Adult</option>
+                            <option value="adventure">Adventure</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="mystery">Mystery &amp; Thriller</option>
+                            <option value="romance">Romance</option>
+                            <option value="drama">Drama</option>
+                            <option value="classic">Classic</option>
+                            <option value="dystopian">Dystopian</option>
+                            <option value="reference">Education &amp; Reference</option>
+                            <option value="children">Children</option>
+                            <option value="horror">Horror</option>
+                            <option value="memoir">Memoir &amp; Biography</option>
+                            <option value="self">Self Help &amp; Motivation</option>
+                            <option value="ps">Psychology</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label class="visually-hidden" for="format-filter">Filter by availability</label>
+                        <select id="format-filter">
+                            <option value="all">All Formats</option>
+                            <option value="pdf">Readable Online (PDF)</option>
+                            <option value="print">In Library Only</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label class="visually-hidden" for="sort-filter">Sort books</label>
+                        <select id="sort-filter">
+                            <option value="featured">Sort: Default</option>
+                            <option value="title-asc">Title (A–Z)</option>
+                            <option value="author-asc">Author (A–Z)</option>
+                            <option value="newest">Newest Added</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="clear-search" hidden><i class="fas fa-rotate-left" aria-hidden="true"></i> Clear</button>
+                </div>
+            </form>
         </div>
-    </form>
-</section>
+    </section>
 
-    
     <main>
-        
-        <section class="featured-books">
-            <h2>Library Book Collection</h2>
+        <section class="featured-books" id="book-collection">
+            <div class="section-top">
+                <div>
+                    <h2 id="collection-title">Library Book Collection</h2>
+                    <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+                </div>
+                <button type="button" class="secondary-action-btn" data-modal-target="suggestModal">
+                    <i class="fas fa-plus" aria-hidden="true"></i> Suggest a Book
+                </button>
+            </div>
+
             <div class="collection-intro">
-                <p>These books are available for students to borrow, simply consult Ms.Agnis during the break</p>
+                <i class="fas fa-circle-info" aria-hidden="true"></i>
+                <p>Physical copies are available to borrow — consult <strong>Ms. Agnis</strong> during the break. Books marked with a <span class="inline-pdf-badge"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF</span> badge can be <strong>read right inside your browser</strong> or downloaded.</p>
             </div>
-            <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
-            <div id="collection-grid" class="book-grid">
-                
-            </div>
+
+            <div id="collection-grid" class="book-grid"></div>
+            <div id="books-pagination" class="see-more-container"></div>
         </section>
 
         <section id="student-reviews" class="student-reviews">
-            <h2><i class="fas fa-star"></i> What Our Students Are Reading</h2>
-            
-            <div class="reviews-grid">
-                
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/killers.jpg" alt="Cover of Psychology of Notorious Serial Killers" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Psychology of Notorious Serial Killers</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Shahd Mohammed - Grade 12C (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "I like this book because it delves into the minds of infamous criminals, exploring the psychological factors that drive them to commit horrible acts. it provides insight into the dark and disturbing motivations behind serial killers, offering a chilling glimpse into the human psyche, I find those type of books really entertaining"
-                        </div>
-                    </div>
+            <div class="section-top reviews-top">
+                <div>
+                    <h2><i class="fas fa-star" aria-hidden="true"></i> What Our Students Are Reading</h2>
+                    <p id="reviews-status" class="search-status" role="status" aria-live="polite"></p>
                 </div>
-
-                
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/silvereyes.jpg" alt="Cover of FNAF: The Silver Eyes" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">FNAF: The Silver Eyes</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fas fa-user-graduate"></i>
-                                Abdullah Beshir - Graduate (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "“I’m not into horror books that much, but the silver eyes uses some scenarios that can actually happen in real life, The situations themselves aren’t actually what makes the situation fully scary; it’s the descriptions of how it occurs. It’s simply an immersive take on how terrifying using the uncanny valley can be, also charlie dies”"
-                        </div>
-                    </div>
-                </div>
-
-                
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/coffee.jpg" alt="Cover of Before the Coffee Gets Cold" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Before the Coffee Gets Cold</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Ainoor - Grade 11C (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "Before the coffee gets cold is a beautifully written heart warming story .It switches between multiple protagonists with their own heartfelt stories ,relationships ,and reasons to want to use the cafe’s magic . with themes of heartbreak , love, loss and death ,it's an emotional rollercoaster but definitely worth the tears"
-                        </div>
-                    </div>
-                </div>
-
-                
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/nohuman.jpg" alt="Cover of No Longer Human" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">No Longer Human</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Farida Islam - Grade 12C (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "I liked this book because it shows the alienation and despair of Ōba Yōzō, a man who feels disconnected from himself and humanity. Since childhood, he’s struggled to understand emotions, hiding behind jokes to mask his confusion. It feels like reading the journal of a man falling apart. By the end, Yōzō sees himself as completely ruined"
-                        </div>
-                    </div>
-                </div>
-
-                
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/wallflower.jpg" alt="Cover of The Perks of Being a Wallflower" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Perks of Being a WallFlower</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Mariam Ahmed - Grade 11A (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "The Perks of Being a Wallflower stuck with me. It speaks perfectly well with what it is to grow up, to feel invisible, yet still find the beauty in little things. Charlie’s story feels so real; his thoughts and emotions just make you feel seen and remind you that it is okay to be different"
-                        </div>
-                    </div>
-                </div>
-
-                
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/wonder.jpg" alt="Cover of Wonder" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Wonder</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fa-solid fa-star-half-stroke"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Yehia Magdy - Grade 12C (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "Wonder tells the beautiful story of august, a 10yr boy who struggles in life due to his face deformity, whether it be in social experiences or straight up discrimination it reinforces the idea that we need to look beyond physical appearances and look upon the uniqueness of every individual"
-                        </div>
-                    </div>
-                </div>
-
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/callwild.jpg" alt="Cover of The Call of the Wild" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">the Call of the Wild</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Hager Mohamed - Grade 7 (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "This book is an amazing  book. The book talks about  a dog who is stolen from his home and thrown  into the world of  Yukon  gold rush .what makes it great ,  strong emotional  impact  and the deep themes."
-                        </div>
-                    </div>
-                </div>
-
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/twocities.jpg" alt="Cover of A Tale of Two Cities" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">A Tale of Two Cities</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Mariam Mohammad - Grade 10C (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "I really loved how it's interesting and educational at the same time and the drama in it makes me want to continue reading more and more chapters. i recommend it to people who love exciting books and alot of actions and themes. overall I'm really impressed by the book."
-                        </div>
-                    </div>
-                </div>
-
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/ofmice.jpg" alt="Cover of Of Mice and Men" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Of Mice And Men</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Roaa Sherif - Grade 10D (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "It’s about George and Lennie, two guys just hoping that they’ll finally get a place, but Lennie has a disability, so he doesn’t really understand the world, so George watches over him. They kept working, saving, and for once it actually feels close. Then, just like that, fate steps in. “Out of all the words Of Mice And Men, the saddest are, 'it might've been'"
-                        </div>
-                    </div>
-                </div>
-
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/stone.jpg" alt="Cover of Harry Potter" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Harry Potter (series)</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Rodayna Ahmed - Grade 10C (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "As someone who practically grew up with the Harry Potter books glued to my hands, the series has always played a huge role in my childhood. It was all about magic spells, brooms, mystical creatures, and the idea that an owl could possibly show up at my window with a Hogwarts letter. Reading and rereading these books always entertains me, and I never get bored of them. Every time I open one of these books, it feels like escaping into a place where everything is magical."
-                            
-                        </div>
-                    </div>
-                </div>
-
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/help.jpg" alt="Cover of The Help" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Help</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fa-solid fa-star-half-stroke"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Nada Hamdy - Grade 11C
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "The Help is a story about two Black maids and a young white woman who writes a book about their lives. It shows how unfair life was in the 1960s and how brave the women were to speak up. As a student, it’s a good book because it’s emotional, easy to follow, and teaches you about kindness, courage, and treating people equally. And finally its an inspiring and meaningful book"
-                        </div>
-                    </div>
-                </div>
-
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/Prey.webp" alt="Cover of Prey" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Prey: Michael Crichton</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Asem Osama - Grade 11F
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "It's Probably the best book I have ever read it's full of plot twists and it's a book that raises awareness about a problem we are facing now which is the terrifyingly fast speed at which ai is evolving even though it's a relatively long book its 100% worth reading and the end was amazing."
-                        </div>
-                    </div>
-                </div>
-
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/american.jpg" alt="Cover of A History of American Literature" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">A History of American Literature</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fa-solid fa-star-half-stroke"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Mehesty Mohamed - Grade 10E
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            "'This book explains how American literature developed from the past to modern times. It talks about important writers, ideas, and movements. The author shows how history and culture influenced the writing. It is easy to understand and helpful for students learning about American literature."
-                        </div>
-                    </div>
-                </div>
-
-
-
-
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/animalfarm.jpg" alt="Cover of Animal Farm" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Animal Farm</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Adam Diab (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;basically a bunch of farm animals kick out the humans so they can finally have an equal society, but then the pigs end up taking over and turning into the same tyrants they got rid of, which kind of proves power corrupts no matter who has it. my favorite parts were the actual rebellion against Mr. Jones and how hopeful everyone was in the beginning before things went wrong. the worst part was definitely Boxer getting betrayed and then realizing at the end that nothing actually changed. favorite quote: &#39;All animals are equal, but some animals are more equal than others.&#39; genuinely one of the best books I&#39;ve read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/80days.jpg" alt="Cover of Around the World in Eighty Days" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Around the World in Eighty Days</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Hana Mohamed – Grade 11B (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Jules Verne&#39;s Around the World in Eighty Days follows Phileas Fogg, an English gentleman who bets he can circle the globe in eighty days, bringing servant Passepartout for a trip full of one disaster after another, including a detective named Fix convinced Fogg is a criminal. Along the way they rescue a woman named Aouda who joins them, and Fogg wins the bet because he forgot he gained a day traveling east. My favorite parts were rescuing Aouda and that final win. The worst parts were Fix&#39;s wrongful arrest and the missed trains and ships. Favorite line: &#39;Fortune favors the bold.&#39; The best book I&#39;ve read, a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/atomichabits.jpg" alt="Cover of Atomic Habits" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Atomic Habits</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Hamza Elbishery – Grade 11A (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Atomic Habits is basically about how tiny changes to your daily routine add up to huge results if you stick with them long enough, and it walks you through building good habits while dropping bad ones. What I liked most was seeing how those small 1% improvements actually compound, and the way it breaks down the habit loop clearly. My only complaint is some sections got a little repetitive and didn&#39;t feel super backed by science. Favorite lines: &#39;Habits are the compound of self improvements,&#39; and &#39;Every action you take is a vote for the type of person you wish to be.&#39; Solid, practical read for lasting change.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/theoutsiders.webp" alt="Cover of The Outsiders" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Outsiders</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Aya Samir – Grade 11A (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Told from Ponyboy Curtis&#39;s point of view, a fourteen year old Greaser from the rough side of town, this book is about the tension between Greasers and rich Socs who get away with everything. My favorite moment was Ponyboy and Johnny running into a burning church to save kids, showing that being brave and good has nothing to do with social class. The worst parts were Johnny getting stabbed, Ponyboy nearly failing school, and the endless Soc vs Greaser drama. Favorite lines: &#39;Stay gold, Ponyboy. Stay gold,&#39; &#39;Things are rough all over,&#39; and &#39;I lie to myself all the time, but I never believe me.&#39; Definitely a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/deadpoetssociety.jpg" alt="Cover of Dead Poets Society" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Dead Poets Society</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Reem Sherif – Grade 11A (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;This one follows Mr. Keating, a teacher who pushes his students to &#39;seize the day&#39; and actually means it. My favorite moments were him introducing Carpe Diem in his very first class, the students secretly bringing back the Dead Poets Society, and the ending where the boys stand on their desks for him. What bothered me was the school&#39;s strict rules crushing everyone&#39;s freedom, Neil being forced by his dad to quit acting, and Keating getting blamed and fired unfairly. Favorite quotes: &#39;Carpe diem. Seize the day,&#39; &#39;Words and ideas can change the world,&#39; and &#39;Poetry speaks to the human spirit.&#39;&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/thebigthree.png" alt="Cover of The Big Three" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Big Three</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Mahmoud Gad – Grade 11C (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Robert Glazer&#39;s The Big Three breaks life into three pillars, your partner, your vocation, and your community, arguing real satisfaction comes when all three line up with your actual values. I loved the sections on the peace of that alignment, the turning point of reclaiming your agency, and the value of a supportive community. The rough parts were the &#39;Four Horsemen,&#39; terror, bewilderment, frustration, and despair, plus how draining it is to live against your true self or force a career or relationship that doesn&#39;t fit. Favorite lines: &#39;Adversity truly introduces us to ourselves,&#39; and &#39;It is always my choice.&#39; Best book I&#39;ve read, easily.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/themountainisyou.webp" alt="Cover of The Mountain Is You" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Mountain Is You</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Menna ElMouafy – Grade 11F (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Brianna Wiest digs into self-sabotage here, why our fears, habits, and negative thoughts keep getting in the way of our own growth, and why we repeat harmful patterns even when we know better. My favorite takeaways were realizing discipline and self-trust are what actually create change, and that healing yourself matters more than proving anything to other people. My only issue is some ideas repeat a bit too much, though the message still lands. Favorite lines: &#39;Your new life is going to cost you your old one,&#39; and &#39;The mountain you are trying to climb is yourself.&#39; Honest and motivating, I&#39;d recommend it.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/thealchemist.webp" alt="Cover of The Alchemist" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Alchemist</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Omar Abdo – Grade 11E (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Santiago is a young shepherd chasing a dream of hidden treasure, and his trip from Spain all the way to Egypt teaches him a lot about courage, patience, and actually following your dreams. My favorite parts were him leaving his old life behind, crossing the desert, and slowly learning to trust his own heart. A few sections dragged a little and some ideas felt kind of confusing. Favorite quote: &#39;When you want something, all the universe conspires in helping you to achieve it.&#39; Easily the best book I&#39;ve read, truly a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/thelittleprince.webp" alt="Cover of The Little Prince" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Little Prince</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Mostafa – Grade 11 (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;The Little Prince follows a young prince hopping from planet to planet, meeting all these different characters and picking up little lessons about life, love, and people along the way. It&#39;s such a simple story but it&#39;s packed with meaning underneath. I loved the emotional lessons each character teaches and how easy the language is to follow. My only issue is a couple parts felt confusing and younger readers might miss the deeper message. Favorite quote: &#39;It is only with the heart that one can see rightly; what is essential is invisible to the eye.&#39; A genuinely beautiful book, highly recommend.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/janeeyre.webp" alt="Cover of Jane Eyre" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Jane Eyre</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Khadiga Ayman – Grade 11 (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Jane Eyre grows up as an orphan facing hardship after hardship but comes out strong and independent. She suffers through Lowood School but still stands up for herself, and later works as a governess at Thornfield Hall where she falls for Mr. Rochester. My favorite parts were her courage at Lowood, the romance with Rochester, and her choosing independence and self respect over everything else. The hardest parts were her rough childhood and the dark secrets at Thornfield. Favorite lines: &#39;I am no bird; and no net ensnares me,&#39; and &#39;I am a free human being with an independent will.&#39; This book made me cry, definitely a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/thepursuitofhappyness.webp" alt="Cover of The Pursuit of Happyness" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Pursuit of Happyness</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Eyad Amr Bahnasi – Grade 11F (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;This is the true story of Chris Gardner, a salesman who becomes homeless while raising his son. With all that hardship he never gives up, and through hard work lands an internship at a brokerage firm and builds a life for them both. My favorite parts were him getting the job, his bond with his son, and his joy when it paid off. The hardest parts were sleeping in a subway bathroom, struggling with rent, and watching his son suffer. Favorite lines: &#39;Don&#39;t ever let somebody tell you you can&#39;t do something,&#39; and &#39;You got a dream, you gotta protect it.&#39; This one made me cry, a must watch.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/egoistheenemy.webp" alt="Cover of Ego Is the Enemy" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Ego Is the Enemy</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Ammar Nassar – Grade 11F (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Ryan Holiday&#39;s Ego Is the Enemy is all about managing your own ego, both with yourself and with everyone around you. Honestly I think every athlete, entrepreneur, leader, or just anyone trying to do something with their life should read it. My favorite part was realizing how to actually deal with high ego coworkers, and there wasn&#39;t really a bad moment for me in this one. Favorite quote: &#39;I don&#39;t like work, no man does, but I like what is in the work: the chance to find yourself.&#39; Truly a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/AddresstotheWomenofAmerica.jpg" alt="Cover of Address to the Women of America" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Address to the Women of America</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Jana Amr Abdel Razik &amp; Tala Hamed – Grade 11F (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Gloria Steinem gave this speech in 1971 at the founding of the National Women&#39;s Political Caucus, and it&#39;s a powerful call for equality. She frames the fight for women&#39;s rights not as a small reform but as a full revolution toward a fairer, humanist society free from roles based on sex or race. My favorite moment was hearing her say &#39;This is no simple reform. It really is a revolution,&#39; and the impact of launching such a major advocacy group. The hardest part was realizing how strict the limits on women were in the 1970s. This speech pushed intersectional revolution forward and still feels relevant today, a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/greatexpectations.webp" alt="Cover of Great Expectations" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Great Expectations</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Peter Antoun – Grade 11E (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Pip is an orphan raised by his strict older sister and her kinder husband Joe, and everything changes after he helps an escaped convict and starts visiting Miss Havisham and Estella. Once he receives money from a mystery benefactor he moves to London to become a gentleman, assuming Miss Havisham is behind it. My favorite parts were finding out Magwitch was the real benefactor, Pip realizing who his friends are, and his loyalty to Joe. What I didn&#39;t love was Pip treating Joe badly once he got money, and how cruelly Estella treats him. Favorite line: &#39;I loved her against reason, against promise, against peace.&#39; Best book I&#39;ve read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/insideout.webp" alt="Cover of Inside Out" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Inside Out</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Nadine Hatem – Grade 11 (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Inside Out follows Riley, a young girl adjusting to a move to a new city, guided by the five emotions running her mind, Joy, Sadness, Anger, Fear, and Disgust. It&#39;s a good lesson in dealing with change and accepting yourself. My favorite moments were Joy realizing how important Sadness is, and Bing Bong&#39;s sacrifice near the end. The hardest parts were watching Riley feel lost and unhappy, and saying goodbye to Bing Bong. Favorite line: &#39;Do you ever look at someone and wonder, what is going on inside their head?&#39; Best animated movie I&#39;ve seen, super emotional, must watch.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/iamlegend.webp" alt="Cover of I Am Legend" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">I Am Legend</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Jana Mohamed Ahmed – Grade 11F (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Robert Neville is a U.S. Army virologist who seems to be the last immune person in a post apocalyptic New York after a man made virus turns everyone else into nocturnal mutants called Darkseekers. Alone except for his dog, he spends his days searching for a cure while trying to survive the nights. My favorite parts were his determination to keep hoping, his bond with his dog, and the sacrifice he makes to save humanity. The hardest parts were his isolation and how heavy the loneliness gets. Favorite line: &#39;Hope is what keeps us alive.&#39; Best book I&#39;ve read, truly a must watch.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/hardtimes.webp" alt="Cover of Hard Times" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Hard Times</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Omar Karim Kamal Ibrahim – Grade 11 (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Hard Times is Dickens taking aim at Victorian industrialization and the obsession with cold facts over imagination. Set in the grim town of Coketown, it shows what happens when people value material gain over compassion. My favorite parts were Louisa realizing how empty her upbringing left her, Stephen Blackpool holding onto his integrity, and Gradgrind letting go of his rigid worldview. The worst parts were the bleak setting, the harsh treatment of workers, and an ending that didn&#39;t feel satisfying. Favorite line: &#39;Now, what I want is Facts. Teach these boys and girls nothing but Facts.&#39; Heavy read, but powerful, recommended for anyone into social critique.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/pi.jpg" alt="Cover of Life of Pi" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Life of Pi</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Malak Mohamed Gaser Morad – Grade 11B (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Life of Pi is about a boy named Pi who survives a shipwreck and ends up stranded on a lifeboat with a Bengal tiger, Richard Parker. Between storms, hunger, and loneliness he learns to survive alongside the tiger, and after 227 days at sea he reaches land and tells two versions of what happened, leaving you to decide which is true. My favorite parts were his life in India, his bond with family and animals, and what he learns about faith. The hardest parts were losing his family and the weight of that grief. Favorite line: &#39;It is how we understand it, no?&#39; Favorite movie, deeply moving, must watch.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/marketing.png" alt="Cover of Marketing" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Marketing</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Yassin Moataz – Grade 10A (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Philip Kotler&#39;s Marketing lays out marketing as creating value and building relationships with customers that actually last, using the 4Ps, Product, Price, Place, and Promotion, as the foundation for every strategic decision. It also gets into consumer behavior and ethical marketing. My favorite parts were seeing how the 4Ps work together and understanding what drives people&#39;s buying decisions. My only complaint is some sections got dense with business jargon. Favorite line: &#39;Every action you take is a vote for the type of person you wish to become.&#39; Practical and genuinely useful, must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/meditations.webp" alt="Cover of Meditations" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Meditations</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Abdelrahman Ziad – Grade 11F (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Meditations is Marcus Aurelius&#39;s private journal written during his military campaigns, full of timeless Stoic philosophy. It&#39;s not a polished treatise, just raw personal notes and exercises in self discipline, which makes it feel like philosophy you can actually practice daily. My favorite parts were his honesty, his reflections on nature and the universe, and how he insists self improvement must serve the greater good. The style gets repetitive and fragmented at times, but that&#39;s the point since it was never meant to be published. Favorite line: &#39;You have power over your mind, not outside events. Realize this, and you will find strength.&#39; Profound and intimate, a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/abronxtale.webp" alt="Cover of A Bronx Tale" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">A Bronx Tale</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Omar Ahmed Atef – Grade 10E (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;A Bronx Tale follows Calogero growing up in the Bronx in the 1960s, torn between his hardworking honest father and Sonny, a powerful gangster who ends up becoming his mentor. As he gets older he has to actually choose between a life of crime and the values his dad taught him. My favorite parts were Sonny teaching him about respect, the biker bar scene, and his bond with his father. The rough parts were the violence, the racial tension, and Sonny&#39;s ending. Favorite lines: &#39;The saddest thing in life is wasted talent,&#39; and &#39;Now yous can&#39;t leave.&#39; Best movie I&#39;ve ever watched, easily a must watch.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/theconfidencecodeforteens.jpe" alt="Cover of The Confidence Code for Teens" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Confidence Code for Teens</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Tala Hamed – Grade 11F (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;This book argues confidence isn&#39;t something you&#39;re just born with, it&#39;s a skill you build through taking risks, messing up, and trying again. Katty Kay and Claire Shipman really dig into how fear of failure and overthinking hold teenagers back, and how confidence actually grows from small consistent actions. My favorite parts were the honest tone, the focus on progress over perfection, and the reminder that action always comes before confidence. My only complaint is some parts felt a little generic and could&#39;ve used more personal stories. Favorite lines: &#39;Confidence is something you build,&#39; and &#39;Action comes before confidence, not the other way around.&#39; Realistic, empowering, relevant, must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/surroundedbyphsycopaths.webp" alt="Cover of Surrounded by Psychopaths" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Surrounded by Psychopaths</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Hana El Garhy – Grade 11F (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Thomas Erikson&#39;s Surrounded by Psychopaths teaches you how to spot subtle manipulation in everyday interactions so people can&#39;t emotionally control you as easily. My favorite parts were learning how manipulators size up your personality first, recognizing subtle guilt tripping, and just feeling stronger once you start setting real boundaries. What got old was the repetitive explanations, the constant stream of manipulative people stories, and advice that sometimes felt kind of obvious. Favorite lines: &#39;Not everyone who smiles at you has good intentions,&#39; and &#39;Setting boundaries isn&#39;t rude, it&#39;s self respect.&#39; Useful lessons overall but felt uneven, I&#39;ve read better books on this.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/thebookthief.webp" alt="Cover of The Book Thief" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Book Thief</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Yusuf Walid – Grade 11B (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Set in Nazi Germany, The Book Thief follows Liesel Meminger, a young girl who finds comfort stealing and reading books despite the war, hunger, and fear. Through her friendship with Rudy Steiner and Max, a Jewish man her family is hiding, she learns about courage, loss, and how words can hurt or heal. My favorite parts were her first stolen book, her loyalty to Rudy, and Max&#39;s hopeful handwritten stories. The hardest parts were the bombing scenes and the deaths of people she loves. Favorite line: &#39;I have hated the words and I have loved them, and I hope I have made them right.&#39; Emotional and powerful, unforgettable.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/thescorpioraces.webp" alt="Cover of The Scorpio Races" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Scorpio Races</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Nurai Tarek M. Weheba – Grade 11 (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;On the island of Thisby, riders risk their lives every November racing deadly water horses out of the sea. The story follows Sean Kendrick, a returning champion, and Puck Connolly, the first girl to ever enter the race, as Sean chases freedom and Puck fights to keep her family together. My favorite parts were Sean teaching Puck how to connect with a water horse, the tense final race, and the quiet respect between them. The rough parts were a brutal beach attack, the constant hostility toward Puck, and a rushed subplot with her brother. Favorite line: &#39;I am so very tired of being afraid.&#39; Gripping and atmospheric, must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/thetelltaleheart.webp" alt="Cover of The Tell-Tale Heart" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Tell-Tale Heart</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Ahmed Ashraf – Grade 11B (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;This one follows a man haunted by the pale blue eye of the old man he lives with, and driven by fear and obsession he ends up murdering him and hiding the body under the floorboards. When the police show up his guilt builds until he hears a heartbeat getting louder and louder, and finally confesses. My favorite parts were the murder itself, the investigation, and that terrifying heartbeat. The worst parts were dismembering the body and the narrator losing it at the end. Favorite line: &#39;It grew louder, louder, louder!&#39; Best book I&#39;ve read, genuinely a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/itstartswithus.jpe" alt="Cover of It Starts With Us" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">It Starts With Us</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Maryem Mohamed Gaber – Grade 11D (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;This is the sequel to It Ends With Us, picking up with Lily Bloom&#39;s life after her divorce from Ryle as she reconnects with her first love, Atlas Corrigan. Told from both Lily and Atlas&#39;s perspectives, it reveals how hard Atlas&#39;s childhood was and how deep his feelings for Lily still run. My favorite parts were Lily&#39;s courage to break the cycle of abuse, finding love again, and the hopeful new start with Atlas. The hardest parts were the painful memories of her past and facing that trauma. The biggest lesson was that choosing yourself comes first. Emotional, empowering, heartfelt, a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/prideandprejudice.webp" alt="Cover of Pride and Prejudice" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Pride and Prejudice</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Nouray Mohamed – Grade 11 (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Jane Austen&#39;s classic follows Elizabeth Bennet, sharp and independent, and Mr. Darcy, a wealthy but prideful gentleman, as they clash before slowly falling for each other in early 19th century England. My favorite parts were Elizabeth&#39;s wit and confidence, Darcy&#39;s growth through real self reflection, and that pivotal letter scene that changes everything between them. The only slow parts were some of the social event descriptions, though they capture the culture of the time well. Favorite line: &#39;Till this moment I never knew myself.&#39; Timeless and beautifully written, truly a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/secretgarden.jpg" alt="Cover of The Secret Garden" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Secret Garden</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Hanna Wael – Grade 11C (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Mary Lennox is a lonely, spoiled girl sent to live with her uncle in Yorkshire after her parents die, and she discovers a hidden garden that transforms her life along with everyone around her. My favorite parts were her finding the key to the garden, Colin taking his first steps, and the garden finally blooming with life. The harder parts were Mary&#39;s neglected childhood and Colin&#39;s sadness and anger from being sick so long. Favorite line: &#39;Where you tend a rose, my lad, a thistle cannot grow.&#39; Best book I&#39;ve read, truly a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/thelottery.webp" alt="Cover of The Lottery" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Lottery</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Yousef Osama – Grade 11A (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;This chilling short story follows a village that blindly keeps up an old tradition every single year, and it all seems pretty normal until the shocking ending reveals just how cruel following tradition without question can be. My favorite part was that twist at the very end, it really makes you sit and think about human behavior. The worst part was obviously the brutal outcome of the lottery itself. Favorite line: &#39;Lottery in June, corn be heavy soon.&#39; Thought provoking and honestly unsettling, truly a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/ratatoiulle.webp" alt="Cover of Ratatouille" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Ratatouille</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Loujy Elsalmly – Grade 11E (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Ratatouille follows Remy, a rat who dreams of becoming a chef in Paris despite everyone&#39;s fear of rats, and he forms an unlikely partnership with Linguini, a young kitchen worker, proving talent can come from anywhere. My favorite parts were Remy secretly cooking in the restaurant, the final dish served to the food critic, and Anton Ego&#39;s childhood memory that changes his review. The harder parts were Remy&#39;s separation from his family and the tension when his secret almost got out. Favorite line: &#39;Not everyone can become a great artist, but a great artist can come from anywhere.&#39; Inspiring and heartfelt, a must watch.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/theronclarkstory.webp" alt="Cover of The Ron Clark Story" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Ron Clark Story</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Zeyad – Grade 11 (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;This 2006 biographical drama is based on the real life of Ron Clark, a teacher who leaves a comfortable job in North Carolina to teach unmotivated, disruptive students in Harlem. He wins them over with patience, creativity, and empathy, from songs and chants to visiting their homes. My favorite parts were his creative teaching methods, his refusal to give up on any student, and the class winning a national academic competition. A few scenes felt overly dramatic, but they still landed the emotional point. Favorite line: &#39;I believe that if someone tells you that you can do something, you will.&#39; Realistic and deeply motivating, must watch.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/HarrietTubmanConductorontheUndergroundRailroad.jpe" alt="Cover of Harriet Tubman: Conductor on the Underground Railroad" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Harriet Tubman: Conductor on the Underground Railroad</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Malak Karim – Grade 8 (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;This book tells the true story of Harriet Tubman, born into slavery in the early 1820s, who despite a severe childhood injury escaped to freedom and became a conductor on the Underground Railroad, risking her life to lead others out. She later worked as a scout, spy, and nurse for the Union Army during the Civil War. My favorite parts were her escape, her courage helping others, and how her legacy is remembered today. The hardest parts were her injury and the cruelty of slavery. Favorite line: &#39;I never ran my train off the track, and I never lost a passenger.&#39; Best book I&#39;ve read, truly a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/littlewomen.jpeg" alt="Cover of Little Women" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Little Women</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Hamza Mohamed – Grade 8 (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Little Women follows the four March sisters, Meg, Jo, Beth, and Amy, growing up in New England during the Civil War while their father is away fighting. Guided by their mother, each learns kindness, patience, and hard work while chasing her own dreams. My favorite parts were the sisters helping poorer families despite having little themselves, Jo pursuing her dream of becoming a writer, and her friendship with Laurie. The hardest parts were Beth&#39;s illness and the emotional weight of that storyline. Favorite line: &#39;I am not afraid of storms, for I am learning how to sail my ship.&#39; Best book I&#39;ve read, truly a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                   <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/greatexpectations.webp" alt="Cover of Roll of Thunder, Hear My Cry" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Great Expectations</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                 Sarah Amr - Grade 11D (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Great Expecatations by Charles Dickens is a novel about a poor orphan named Pip who unexpectedly gains wealth and hopes to become a gentleman only to learn that true worth comes from loyalty, love, and moral growth rather than social status. The best parts are when Pip helps the escaped convict Magwitch and when he learns the truth about his benefactor. Favorite line: "Suffering has been stronger than all other teachings." It's a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/thedarkisrising.webp" alt="Cover of The Dark Is Rising" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Dark Is Rising</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Karma Ahmed – Grade 8 (2026)
-                            </div>
-                        </div>
-                   </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Will Stanton discovers on his 11th birthday that he&#39;s the last of the Old Ones, immortal guardians of the Light, and has to travel through time gathering six magical Signs, Iron, Bronze, Wood, Stone, Fire, and Water, before the Dark can plunge the world into endless winter. My favorite parts were the magical, snowy English countryside and the moment all six Signs finally come together. The scarier parts were the threat of being hunted by the Rider, Will&#39;s isolation from his family, and the eerie pressure over the whole village. Favorite line: &#39;Fear is a ghost, Will Stanton. It is not a thing.&#39; Haunting and unforgettable.&quot;
-                        </div>
-                    </div>
-                </div>
-                    <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/images.jpg" alt="Cover of The Dark Is Rising" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Pursuit of Happyness</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Kenzy Hossam – Grade 11D (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;A touching story of Chris Gardner, a struggling salesman who never gives up on his dream of a better life for his son. I think the best moments are Chris getting the job and all the father-son bonding. My favorite quote is "Don't ever let somebody tell you you can't do something. Not even me." &quot;
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/rollofthunderhearmycry.webp" alt="Cover of Roll of Thunder, Hear My Cry" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Roll of Thunder, Hear My Cry</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Miza Adel – Grade 8 (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Set in 1930s Mississippi, this follows the Logan family fighting for their land against systemic racism, seen through Cassie Logan as she loses her innocence witnessing the harsh realities of the Jim Crow South. It builds to Papa setting fire to the cotton fields to save T.J. from a lynch mob, showing resilience and courage. My favorite part was the sacrifice Papa makes for T.J. The hardest parts were the Berry family&#39;s burning and Cassie&#39;s encounter in Strawberry. Favorite line: &#39;All that belongs to you, as long as you live, you look even at the sky and know that you are somebody.&#39; Emotional and moving, a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/twocities.jpg" alt="Cover of The Dark Is Rising" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Tale of Two Cities</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Mayar Hany – Grade 11D (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Tale of Two Cities by Charles Dickens tells the story of love, sacrifice, and redemption during the French Revolution. It follows Charles Darnay, who flees France to escape persecution, and Sydney Carton, a disillusioned lawyer who finds purpose through selfless sacrifice. The novel explores themes of justice, revenge, and resurrection against the backdrop of social upheaval in London and Paris. Why it’s unique: It’s set during the French Revolution and mixes history with unforgettable characters, showing themes like love, sacrifice, and redemption. What I like: The characters are deep, the story is emotional, and it teaches about courage and human nature. What I don’t like: Some parts are slow with long descriptions, and the old-fashioned language can be tricky. Favorite part: Sydney Carton’s sacrifice at the guillotine—it’s heartbreaking but inspiring. Why I picked it: I love stories with history, adventure, and strong moral lessons.&quot;
-                        </div>
-                    </div>
-                </div>
-                                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/thealchemist.webp" alt="Cover of The Dark Is Rising" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Alchemist</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Logine Yousef – Grade 11 (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;The Alchemist tells the story of a young shepherd named Santiago who dreams of discovering a hidden treasure near the pyramids of Egypt. Encouraged by a recurring dream and a wise king named Melchizedek, Santiago decides to leave his comfortable life in Spain and follow his dream. During his journey, Santiago faces many challenges, including losing his money, working at a crystal shop, and traveling across the desert. Along the way, he meets different people who teach him valuable lessons about patience, faith, and listening to his heart. He also learns about the concept of the “Personal Legend,” which represents one’s true purpose in life. In the end, Santiago realizes that the real treasure is not just gold, but the wisdom and self-discovery he gains throughout his journey. The story teaches readers that following their dreams leads to personal growth and fulfillment When Santiago meets King Melchizedek and learns about the “Personal Legend” When he decides not to give up after losing his money When he understands that the true treasure was within himself When he feels lost and close to giving up his dream When Santiago is robbed when he first arrives in Africa “When you want something, all the universe conspires in helping you to achieve it.” “It’s the possibility of having a dream come true that makes life interesting.”&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/thesilent.webp" alt="Cover of The Dark Is Rising" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Silent Patient</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Rahma Bassem – Grade 11A (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;The Silent Patient by Alex Michaelides is a psychological thriller that revolves around mystery, trauma, and the hidden truths of the human mind. The novel begins with a shocking crime: Alicia Berenson, a talented and well-known painter, murders her husband, Gabriel Berenson, by shooting him multiple times. After the incident, Alicia completely stops speaking and never explains her actions. Her silence turns her into a disturbing mystery and leads to her placement in a psychiatric institution. Years later, Theo Faber, a psychotherapist with a strong interest in criminal psychology, becomes fascinated by Alicia’s case. He believes that understanding her silence is the key to uncovering the truth behind the murder. Determined to help her and satisfy his own curiosity, Theo secures a position at the mental health facility where Alicia is being held. As Theo works with Alicia, the story explores her past through therapy sessions and personal diary entries written before the crime. These entries reveal Alicia’s emotional struggles, her troubled childhood, and her growing sense of fear and paranoia within her marriage. At the same time, Theo’s personal life and mental state begin to show cracks, suggesting that he, too, is affected by unresolved trauma. The novel slowly builds tension as secrets emerge and characters reveal their true selves. In a shocking twist near the end, the truth about the murder is revealed, completely changing the reader’s perception of both Alicia and Theo. The ending explains Alicia’s silence and highlights how guilt, manipulation, and psychological damage can drive people to extreme actions. Overall, The Silent Patient is a suspenseful and intense novel that keeps readers questioning reality until the final pages.&quot;
-                        </div>
-                    </div>
-                </div>
-                                <div class="review-card">
-                    <div class="review-header">
-                    <img src="images/thealchemist.webp" alt="Cover of The Dark Is Rising" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Alchemist</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Ahmed Tork (2025)
-                            </div>
-                        </div>
-                    </div>
-
-                     <div class="review-text">
-                        <div class="review-quote">
-                            &quot;The Alchemist tells the story of Santiago, a young shepherd who follows his dream of finding a hidden treasure near the Egyptian pyramids. During his journey, he meets different people who teach him important lessons about life, courage, and faith. The story focuses on self-discovery and shows that the journey is often more important than the destination. Main Themes: Following dreams, self-discovery, faith and perseverance, courage and destiny. What Makes the Book Unique: The book combines a simple story with deep life lessons. It inspires readers to believe in themselves and shows how dreams can guide us toward our purpose. Personal Opinion & Reflection: What I liked: The book is inspiring and motivational. What I disliked: Some parts were slow. Favorite lesson: Fear should not stop us from chasing our dreams. Why I chose this book: It gives hope and confidence. Important Quote & Recommendation: “When you want something, all the universe conspires in helping you to achieve it.” Recommendation: This book is suitable for teenagers and students looking for motivation and life lessons.&quot;
-                    </div>
+                <div class="reviews-toolbar">
+                    <div class="review-search-wrap">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <label class="visually-hidden" for="review-search">Search student reviews</label>
+                        <input type="search" id="review-search" placeholder="Search reviews or books..." autocomplete="off">
+                    </div>
+                    <button type="button" class="primary-action-btn" data-modal-target="reviewModal">
+                        <i class="fas fa-pen-nib" aria-hidden="true"></i> Write a Review
+                    </button>
                 </div>
             </div>
 
-                                    
-            <div class="review-card">
-                <div class="review-header"> 
-                    <img src="images/thealchemist.webp" alt="Cover of Roll of Thunder, Hear My Cry" class="book-cover-small"> 
-                    <div class="review-meta"> 
-                        <h3 class="book-title-review">The Alchemist</h3> 
-                        <div class="rating"> 
-                            <i class="fas fa-star"></i> 
-                            <i class="fas fa-star"></i> 
-                            <i class="fas fa-star"></i> 
-                            <i class="fas fa-star"></i> 
-                            <i class="fas fa-star empty"></i>
-                        </div> <div class="student-name"> 
-                            <i class="fa-solid fa-book"></i> Malak Ahmed – Grade 11D (2025) 
-                        </div> 
-                    </div> 
-                </div>
-                
-                <div class="review-text"> <div class="review-quote"> &quot;The Alchemist is a novel written by Paulo Coelho that tells the story of a young shepherd named Santiago who lives in Spain. Santiago enjoys his simple life with his sheep, but he always feels that there is something more waiting for him. He often thinks about traveling and discovering the world. One night, he starts having the same dream many times about a treasure hidden near the pyramids in Egypt. This dream makes him confused at first, but later it becomes the reason he decides to change his life. Santiago meets an old man named Melchizedek, who tells him about the idea of a “Personal Legend,” which means a person’s true dream or purpose in life. The old man explains that many people give up on their dreams because of fear, comfort, or doubt. After this conversation, Santiago feels motivated and decides to sell his sheep and follow his dream, even though he feels scared and unsure about what will happen next. When Santiago travels to Africa, his journey does not go as planned. He is robbed as soon as he arrives and loses all his money. This moment makes him feel lonely and disappointed, and he even thinks about giving up and going back home. However, he decides to stay strong and look for a job instead of quitting. He starts working at a crystal shop, where he learns important lessons about patience, responsibility, and hard work. Over time, Santiago helps the shop become more successful, which makes him believe in himself again. After leaving the crystal shop, Santiago continues his journey across the desert. During this part of the story, he faces fear, danger, and uncertainty. He meets an Englishman who is searching for knowledge and later meets the Alchemist, a wise man who changes the way Santiago thinks. The Alchemist teaches him to listen to his heart, trust the signs around him, and not allow fear to control his decisions. As Santiago gets closer to the pyramids, he becomes more confident and mature. When he finally reaches them, he is surprised to learn that the treasure is not there. Instead, he discovers that the real treasure is buried back in Spain, near the place where his journey began. Santiago realizes that the journey itself helped him grow, learn, and understand himself better. In the end, the story shows that dreams are important and that the path to achieving them teaches valuable life lessons. Santiago’s journey proves that believing in yourself and following your dreams can change your life completely. Best Moments: • Santiago deciding to follow his dream. • Santiago working at the crystal shop. • Santiago meeting the Alchemist. Worst Moments: • Santiago getting robbed in Africa. • The desert journey was long and boring. • Santiago feeling afraid and confused. Favorite Quotes: • “When you want something, the universe helps you.” • “Fear is the biggest enemy of dreams.” • “Follow your heart.” • “Your treasure is where your heart is.” &quot; 
-                            </div> 
-                        </div> 
-                    </div>
-                           
-                                <div class="review-card">
-                    <div class="review-header">
-                    <img src="images/thealchemist.webp" alt="Cover of The Dark Is Rising" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Alchemist</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star empty"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Mazen Islam - Grade 11C (2025)
-                            </div>
-                        </div>
-                    </div>
-                                    
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;The Alchemist is a novel about a young shepherd named Santiago who has a dream about finding a treasure near the pyramids of Egypt. He leaves his home in Spain and travels to many places. During his journey, he meets different people and faces many challenges. In the end, Santiago learns important lessons about following his dreams and believing in himself. Best Moments: Santiago deciding to follow his dream. Meeting new people during his journey. Worst Moments: When he loses his money. When he feels afraid. Favourite Quotes: "When you want something, all the universe conspires in helping you to achieve it." "It's the possibility of having a dream come true that makes life interesting." "People learn, early in their lives, what is their reason for being." "There is only one thing that makes a dream impossible to achieve: the fear of failure." I liked this book because it is interesting and inspiring. It teaches us not to give up on our dreams. I recommend this book to students of my age.&quot;
-                    </div>
-                </div>
-             </div>
-                                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/littleprince.webp" alt="Cover of The Dark Is Rising" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Little Prince</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Remas Mahrous – Grade 11 (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;A young prince travels to different planets. He meets many characters and learns important life lessons. The story focuses on love, friendship, and responsibility. My Feelings About This Book: Best book I've ever read. A must-read for everyone. The story is emotional and touching. Best Moments: Meeting the fox and learning about true friendship. The special bond between the prince and his rose. Worst / Saddest Moments: When the Little Prince decides to leave the pilot. Saying goodbye at the end of the story. Favourite Quotes: “It is only with the heart that one can see rightly.” “You become responsible, forever, for what you have tamed.”&quot;
-                        </div>
-                    </div>
-                </div>
-                                      <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/littleprince.webp" alt="Cover of The Dark Is Rising" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Little Prince</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Rahaf Wael – Grade 11C (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;The Little Prince is a famous novel written by the French author Antoine de Saint-Exupéry. It is a short story, but it has deep meanings and important life lessons. Summary: The story is about a young prince who travels from his small planet to different planets in space. During his journey, he meets many strange adults, such as a king, a businessman, and a geographer. Each character represents a problem in human behavior. When the Little Prince arrives on Earth, he meets a fox who teaches him the true meaning of friendship and love. Themes: The main themes of the book are friendship, love, responsibility, and seeing with the heart instead of the eyes. One of the most famous messages in the book is that “what is essential is invisible to the eye.” Opinion: I like this book because it is simple to read but very meaningful. It teaches important lessons about life, relationships, and how adults sometimes forget what truly matters. Both children and adults can enjoy this book. Recommendations: I strongly recommend The Little Prince to students because it is short, easy to understand, and full of valuable lessons.&quot;
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/mockingbird.jpg" alt="Cover of The Dark Is Rising" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">To Kill a Mockingbird</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Shaza Hussam – Grade 11C (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;To Kill a Mockingbird tells the story of Scout Finch, a young girl in 1930s Alabama. Scout and her brother Jem learn about morality, justice, and empathy as their father, Atticus Finch, defends Tom Robinson, a Black man falsely accused of raping a white woman. The novel explores racism, prejudice, and courage, showing the importance of standing up for what is right. Best Moments: Atticus defending Tom Robinson in court. Meeting Boo Radley and realizing he is kind. Lessons Scout learns about empathy and understanding others. Worst Moments: The unfair trial of Tom Robinson. The death of Tom Robinson. Witnessing townspeople's prejudice and hatred. Favourite Quotes: "You never really understand a person until you consider things from his point of view." "The one thing that doesn't abide by majority rule is a person's conscience." "People generally see what they look for, and hear what they listen for." "Real courage is when you know you're licked before you begin, but you begin anyway and see it through no matter what."&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/interestellar.jpg" alt="Cover of The Dark Is Rising" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">Interstellar</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Yaseen Tarek – Grade 11 (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Interstellar is a science-fiction movie set in a future where Earth is slowly becoming uninhabitable due to dust storms and lack food food. Cooper, a former NASA pilot, joins a space mission to find a new planet for humanity by traveling through a wormhole near Saturn. As he journeys through space, time passes differently, creating emotional and painful separations between him and his family. The movie explores survival, sacrifice, love, time, and humanity's hope for the future. Best Moments: Cooper watching years of messages from his children. The docking scene with intense music and tension. Cooper falling into the black hole to save humanity. Worst Moments: Emotional pain caused by time passing on Earth. Dr. Mann's betrayal. Cooper missing his children growing up. Favourite Quotes: "Love is the one thing we're capable of perceiving that transcends dimensions of time and space." "Do not go gentle into that good night." "We used to look up at the sky and wonder at our place in the stars."&quot;
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/startswithus.jpg" alt="Cover of The Dark Is Rising" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">It Starts With Us</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Maryam Mohamed Gaber – Grade 11D (2025)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;It Starts with Us continues Lily Bloom's story after leaving an abusive relationship. The novel focuses on healing, motherhood, and rebuilding love with Atlas Corrigan. It shows that real love should be safe, respectful, and supportive. Best Moments: Lily reconnecting with Atlas. Lily choosing a healthy future. Atlas standing up for Lily. Worst Moments: Ryle's anger and how it affects Lily. Lily's emotional struggle with her past. Favourite Quotes: "You can stop swimming now, Lily. We finally reached the shore." "You are not bad for wanting good things for yourself.&quot;
-                        </div>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="images/theroadnottaken.webp" alt="Cover of The Road Not Taken" class="book-cover-small">
-                        <div class="review-meta">
-                            <h3 class="book-title-review">The Road Not Taken</h3>
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="student-name">
-                                <i class="fa-solid fa-book"></i>
-                                Omar Alaa – Grade 8 (2026)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="review-text">
-                        <div class="review-quote">
-                            &quot;Robert Frost&#39;s classic poem is about a traveler who reaches a fork in a yellow wood and has to choose between two paths, eventually picking the one &#39;less traveled by,&#39; knowing it will shape his life forever. My favorite part was him pausing to reflect before making that bold choice, and realizing later how much that decision mattered. The hardest part was the sadness of knowing he could never go back and try the other path. Favorite line: &#39;And that has made all the difference.&#39; Timeless and deeply meaningful, a must read.&quot;
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div id="reviews-grid" class="reviews-grid"></div>
+            <div id="reviews-pagination" class="see-more-container"></div>
         </section>
-        
+
         <section class="library-info">
             <h2>ZAS Library Information</h2>
             <div class="info-cards">
-                <a href="#rulesModal" class="info-card info-card-clickable modal-trigger">
-                    <i class="fas fa-book-reader"></i>
+                <button type="button" class="info-card info-card-clickable" data-modal-target="rulesModal">
+                    <i class="fas fa-book-reader" aria-hidden="true"></i>
                     <h3>Library Rules</h3>
-                    <p>Click here to view library rules and borrowing guidelines</p>
-                    <div class="click-hint">
-                        <i class="fa-regular fa-hand-point-up"></i> Click to view
-                    </div>
-                </a>
+                    <p>Click here to view library rules and borrowing guidelines.</p>
+                    <span class="click-hint"><i class="fa-regular fa-hand-point-up" aria-hidden="true"></i> View rules</span>
+                </button>
                 <div class="info-card">
-                    <i class="fas fa-book-reader"></i>
-                    <h3>Remember to bring the books back!</h3>
-                    <p>It's necessary to keep them in good shape.</p>
+                    <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
+                    <h3>Remember to Return Books</h3>
+                    <p>Return borrowed books within the school year and keep them in great shape for other readers.</p>
                 </div>
                 <div class="info-card">
-                    <i class="fas fa-question-circle"></i>
+                    <i class="fas fa-headset" aria-hidden="true"></i>
                     <h3>Need Help?</h3>
-                    <p>Ask Mrs. Agnis, our librarian!</p>
-                    <p>+20 10 25747714</p>
+                    <p>Ask <strong>Ms. Agnis</strong>, our librarian, during break time.</p>
+                    <p class="info-phone"><i class="fas fa-phone" aria-hidden="true"></i> +20 10 25747714</p>
                 </div>
             </div>
         </section>
     </main>
 
-    
     <footer>
         <div class="footer-content">
             <div class="footer-section">
                 <h3>ZAS Library</h3>
-                <p>"If you don't like reading, Then you just haven't found the right book!"</p>
-                <img src="images/images.png" alt="ZAS Logo" class="footer-logo">
+                <p class="footer-quote">"If you don't like reading, then you just haven't found the right book!"</p>
+                <img src="images/zas-logo.png" alt="ZAS Logo" class="footer-logo" loading="lazy">
             </div>
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <ul>
-                    <li><a href="https://www.facebook.com/ElZahraaAmericanDivision?locale" target="_blank">School Facebook</a></li>
-                    <li><a href="https://schooleverywhere-elzahraa.com/schooleverywhere/" target="_blank">School System</a></li>
-                    <li><button type="button" class="footer-link modal-trigger">Borrowing &amp; Library Rules</button></li>
+                    <li><a href="https://www.facebook.com/ElZahraaAmericanDivision?locale" target="_blank" rel="noopener noreferrer">School Facebook</a></li>
+                    <li><a href="https://schooleverywhere-elzahraa.com/schooleverywhere/" target="_blank" rel="noopener noreferrer">School System</a></li>
+                    <li><button type="button" class="footer-link" data-modal-target="rulesModal">Borrowing &amp; Library Rules</button></li>
+                    <li><button type="button" class="footer-link" data-modal-target="reviewModal">Submit a Book Review</button></li>
+                    <li><button type="button" class="footer-link" data-modal-target="suggestModal">Suggest a Book</button></li>
+                    <li><button type="button" class="footer-link" data-modal-target="accountModal">My Account &amp; Reviews</button></li>
                 </ul>
             </div>
             <div class="footer-section">
                 <h3>Contact</h3>
-                <p><i class="fas fa-map-marker-alt"></i> Zahraa American School Library</p>
-                <p><i class="fas fa-phone"></i> Ms.Agnis: 01025747714</p>
-                <p><i class="fas fa-envelope"></i> yehia8735@gmail.com </p>
-                <p><i class="fas fa-envelope"></i> farida.metwally.01@gmail.com </p>
+                <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Zahraa American School Library</p>
+                <p><i class="fas fa-phone" aria-hidden="true"></i> Ms. Agnis: 01025747714</p>
+                <p><i class="fas fa-envelope" aria-hidden="true"></i> yehia8735@gmail.com</p>
+                <p><i class="fas fa-envelope" aria-hidden="true"></i> farida.metwally.01@gmail.com</p>
+                <p><i class="fas fa-envelope" aria-hidden="true"></i> midoabdalla291@gmail.com</p>
             </div>
         </div>
-               <div class="footer-bottom">
+        <div class="footer-bottom">
             <p>&copy; 2026 Zahraa American School Library.</p>
-            <!-- Elfsight Visitor Counter | Untitled Visitor Counter -->
-            <div class="elfsight-app-bc393cb5-f38b-4202-8616-42ee68596444" data-elfsight-app-lazy></div>
         </div>
     </footer>
 
-    <div class="modal-overlay" id="rulesModal" aria-hidden="true">
-    <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title" tabindex="-1">
-        <div class="modal-header">
-            <h2 id="rules-modal-title"><i class="fas fa-book-open" aria-hidden="true"></i> ZAS Library Rules</h2>
-            <button type="button" class="modal-close" aria-label="Close library rules">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        <div class="modal-content">
-            <ul class="rules-list">
-                <li>
-                    <i class="fas fa-clock rule-icon"></i>
-                    <span class="rule-text">Return borrowed books within the school year.</span>
-                </li>
-                <li>
-                    <i class="fas fa-hand-holding-heart rule-icon"></i>
-                    <span class="rule-text">Handle all books with care. Don't play with them and don't fold them for bookmarking</span>
-                </li>
-                <li>
-                    <i class="fas fa-volume-mute rule-icon"></i>
-                    <span class="rule-text">Maintain a quiet atmosphere in the library. Use indoor voices for discussions.</span>
-                </li>
-                <li>
-                    <i class="fas fa-utensils rule-icon"></i>
-                    <span class="rule-text">No food or drinks are allowed near books</span>
-                </li>
-                <li>
-                    <i class="fas fa-chair rule-icon"></i>
-                    <span class="rule-text">Return chairs to their original positions before leaving.</span>
-                </li>
-                <li>
-                    <i class="fas fa-user-friends rule-icon"></i>
-                    <span class="rule-text">Respect other students' space and keep it quiet</span>
-                </li>
-            </ul>
+    <!-- Account Modal (Sign In / Create Account / Profile & My Reviews) -->
+    <div class="modal-overlay" id="accountModal" aria-hidden="true">
+        <div class="modal-container modal-form" role="dialog" aria-modal="true" aria-labelledby="account-modal-title" tabindex="-1">
+            <div class="modal-header">
+                <h2 id="account-modal-title"><i class="fas fa-user-circle" aria-hidden="true"></i> My Library Account</h2>
+                <button type="button" class="modal-close" aria-label="Close account dialog">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <!-- Logged Out View -->
+                <div id="account-logged-out">
+                    <p class="form-intro">Create an account to log your book reviews and check when they're approved and published.</p>
+                    <div class="account-tabs" role="tablist" aria-label="Account options">
+                        <button type="button" class="account-tab active" data-auth-tab="signin" role="tab" aria-selected="true">Sign In</button>
+                        <button type="button" class="account-tab" data-auth-tab="signup" role="tab" aria-selected="false">Create Account</button>
+                    </div>
+
+                    <form id="account-signin-form" class="modal-form-fields" novalidate>
+                        <div class="form-group">
+                            <label for="signin-email">Email <span class="req">*</span></label>
+                            <input type="email" id="signin-email" autocomplete="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signin-password">Password <span class="req">*</span></label>
+                            <input type="password" id="signin-password" autocomplete="current-password" placeholder="Enter your password" required>
+                        </div>
+                        <div id="signin-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+                        <div class="form-actions">
+                            <button type="submit" id="signin-submit-btn" class="submit-btn">
+                                <i class="fas fa-right-to-bracket" aria-hidden="true"></i> Sign In
+                            </button>
+                        </div>
+                    </form>
+
+                    <form id="account-signup-form" class="modal-form-fields" novalidate hidden>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="signup-name">Full Name <span class="req">*</span></label>
+                                <input type="text" id="signup-name" autocomplete="name" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signup-grade">Grade / Class <span class="req">*</span></label>
+                                <input type="text" id="signup-grade" placeholder="Your grade or class" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email <span class="req">*</span></label>
+                            <input type="email" id="signup-email" autocomplete="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password <span class="req">*</span></label>
+                            <input type="password" id="signup-password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required>
+                        </div>
+                        <div id="signup-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+                        <div class="form-actions">
+                            <button type="submit" id="signup-submit-btn" class="submit-btn">
+                                <i class="fas fa-user-plus" aria-hidden="true"></i> Create Account
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Logged In View -->
+                <div id="account-logged-in" hidden>
+                    <div class="profile-summary">
+                        <div class="profile-avatar"><i class="fas fa-user" aria-hidden="true"></i></div>
+                        <div class="profile-info">
+                            <h3 id="profile-name">Student Name</h3>
+                            <p id="profile-meta" class="field-hint"></p>
+                            <span id="profile-admin-badge" class="admin-chip" hidden>
+                                <i class="fas fa-user-shield" aria-hidden="true"></i> Library Admin
+                            </span>
+                        </div>
+                        <button type="button" id="account-signout-btn" class="btn-outline-sm">
+                            <i class="fas fa-right-from-bracket" aria-hidden="true"></i> Sign Out
+                        </button>
+                    </div>
+
+                    <div id="profile-admin-bar" class="profile-admin-bar" hidden>
+                        <a href="dashboard.html" class="submit-btn admin-open-btn">
+                            <i class="fas fa-user-shield" aria-hidden="true"></i> Open Admin Dashboard
+                        </a>
+                    </div>
+
+                    <div class="my-reviews-section">
+                        <h4><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> My Submitted Reviews</h4>
+                        <div id="my-reviews-list" class="my-reviews-list"></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-</div>
 
-   
-       <script src="books.js"></script>
+    <!-- In-Browser PDF Reader Modal -->
+    <div class="modal-overlay" id="pdfReaderModal" aria-hidden="true">
+        <div class="modal-container modal-reader" role="dialog" aria-modal="true" aria-labelledby="pdf-reader-title" tabindex="-1">
+            <div class="modal-header reader-header">
+                <div class="reader-title-group">
+                    <h2 id="pdf-reader-title"><i class="fas fa-book-open" aria-hidden="true"></i> Book Title</h2>
+                    <p id="pdf-reader-author" class="reader-author"></p>
+                </div>
+                <div class="reader-actions">
+                    <button type="button" id="pdf-fullscreen-btn" class="reader-btn" title="Toggle fullscreen">
+                        <i class="fas fa-expand" aria-hidden="true"></i> <span>Fullscreen</span>
+                    </button>
+                    <a id="pdf-open-newtab" class="reader-btn" href="#" target="_blank" rel="noopener noreferrer" title="Open in a new tab">
+                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> <span>New Tab</span>
+                    </a>
+                    <a id="pdf-download-link" class="reader-btn reader-btn-primary" href="#" target="_blank" rel="noopener noreferrer" title="Download PDF">
+                        <i class="fas fa-download" aria-hidden="true"></i> <span>Download</span>
+                    </a>
+                    <button type="button" class="modal-close" aria-label="Close PDF reader">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="reader-body">
+                <div id="pdf-loading" class="reader-loading">
+                    <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                    <p>Loading book preview from Google Drive...</p>
+                </div>
+                <iframe id="pdf-reader-frame" title="PDF Book Reader" allow="fullscreen; autoplay"></iframe>
+            </div>
+            <div class="reader-footer">
+                <p><i class="fas fa-circle-info" aria-hidden="true"></i> If the preview doesn't load on your browser, click <strong>New Tab</strong> or <strong>Download</strong> above.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Student Review Modal -->
+    <div class="modal-overlay" id="reviewModal" aria-hidden="true">
+        <div class="modal-container modal-form" role="dialog" aria-modal="true" aria-labelledby="review-modal-title" tabindex="-1">
+            <div class="modal-header">
+                <h2 id="review-modal-title"><i class="fas fa-pen-nib" aria-hidden="true"></i> Write a Book Review</h2>
+                <button type="button" class="modal-close" aria-label="Close review form">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <p class="form-intro">Share what you loved about any book! Reviews appear on the website after a quick approval from our library team.</p>
+                <p id="review-account-hint" class="account-hint-inline">
+                    <i class="fas fa-bookmark" aria-hidden="true"></i>
+                    Want to save &amp; track your reviews?
+                    <button type="button" class="inline-link-btn" data-modal-target="accountModal">Sign in (optional)</button>.
+                </p>
+
+                <form id="review-form" class="modal-form-fields" novalidate>
+                    <div class="form-group">
+                        <label for="review-book-title">Book Title <span class="req">*</span></label>
+                        <div class="book-picker-input-row">
+                            <input type="text" id="review-book-title" placeholder="Type any book title to search..." autocomplete="off" required>
+                            <button type="button" id="review-book-search-btn" class="picker-search-btn" title="Search books">
+                                <i class="fas fa-search" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <input type="hidden" id="review-book-cover" value="">
+                        <input type="hidden" id="review-book-author" value="">
+                        <small id="review-book-search-status" class="field-hint" role="status" aria-live="polite">Type a book name and click one of the matching options below.</small>
+
+                        <!-- Visual API Book Picker Results -->
+                        <div id="review-book-options" class="review-book-options" hidden></div>
+
+                        <!-- Selected Book Confirmation Chip -->
+                        <div id="review-selected-book" class="selected-book-chip" hidden>
+                            <img id="review-selected-cover" src="" alt="">
+                            <div class="selected-book-meta">
+                                <strong id="review-selected-title"></strong>
+                                <span id="review-selected-author"></span>
+                            </div>
+                            <button type="button" id="review-clear-selection" class="chip-clear-btn">Change</button>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="review-student-name">Your Name <span class="req">*</span></label>
+                            <input type="text" id="review-student-name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="review-student-grade">Grade / Class <span class="req">*</span></label>
+                            <input type="text" id="review-student-grade" placeholder="Grade / Class" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="review-rating-label">Your Rating <span class="req">*</span></label>
+                        <div class="star-picker" role="radiogroup" aria-labelledby="review-rating-label">
+                            <button type="button" class="star-btn active" data-value="1" role="radio" aria-checked="false" aria-label="1 star"><i class="fas fa-star" aria-hidden="true"></i></button>
+                            <button type="button" class="star-btn active" data-value="2" role="radio" aria-checked="false" aria-label="2 stars"><i class="fas fa-star" aria-hidden="true"></i></button>
+                            <button type="button" class="star-btn active" data-value="3" role="radio" aria-checked="false" aria-label="3 stars"><i class="fas fa-star" aria-hidden="true"></i></button>
+                            <button type="button" class="star-btn active" data-value="4" role="radio" aria-checked="false" aria-label="4 stars"><i class="fas fa-star" aria-hidden="true"></i></button>
+                            <button type="button" class="star-btn active" data-value="5" role="radio" aria-checked="true" aria-label="5 stars"><i class="fas fa-star" aria-hidden="true"></i></button>
+                            <span id="review-rating-text" class="rating-text">5 / 5 stars</span>
+                        </div>
+                        <input type="hidden" id="review-rating-value" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="review-quote">Your Review <span class="req">*</span></label>
+                        <textarea id="review-quote" rows="5" placeholder="What was it about? Your favorite moment or quote? Would you recommend it?" minlength="20" required></textarea>
+                        <div class="textarea-meta">
+                            <small class="field-hint">Minimum 20 characters</small>
+                            <small id="review-char-count" class="char-count">0 chars</small>
+                        </div>
+                    </div>
+
+                    <div id="review-form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="review-submit-btn" class="submit-btn">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Submit Review
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Suggest a Book Modal -->
+    <div class="modal-overlay" id="suggestModal" aria-hidden="true">
+        <div class="modal-container modal-form" role="dialog" aria-modal="true" aria-labelledby="suggest-modal-title" tabindex="-1">
+            <div class="modal-header">
+                <h2 id="suggest-modal-title"><i class="fas fa-lightbulb" aria-hidden="true"></i> Suggest a Book</h2>
+                <button type="button" class="modal-close" aria-label="Close suggest a book form">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <p class="form-intro">Is there a book you'd love to see in the ZAS Library? Send us a suggestion and our library team will check it out!</p>
+                <form id="suggest-form" class="modal-form-fields" novalidate>
+                    <div class="form-group">
+                        <label for="suggest-title">Book Title <span class="req">*</span></label>
+                        <input type="text" id="suggest-title" placeholder="Book title" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="suggest-author">Author <span class="opt">(optional)</span></label>
+                            <input type="text" id="suggest-author" placeholder="Author name">
+                        </div>
+                        <div class="form-group">
+                            <label for="suggest-student">Your Name &amp; Grade <span class="opt">(optional)</span></label>
+                            <input type="text" id="suggest-student" placeholder="Your name &amp; grade">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="suggest-notes">Why should we add it? <span class="opt">(optional)</span></label>
+                        <textarea id="suggest-notes" rows="3" placeholder="Tell us what makes this book great or which edition/part you want..."></textarea>
+                    </div>
+
+                    <div id="suggest-form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="suggest-submit-btn" class="submit-btn">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Suggestion
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Library Rules Modal -->
+    <div class="modal-overlay" id="rulesModal" aria-hidden="true">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title" tabindex="-1">
+            <div class="modal-header">
+                <h2 id="rules-modal-title"><i class="fas fa-book-open" aria-hidden="true"></i> ZAS Library Rules</h2>
+                <button type="button" id="rules-close-btn" class="modal-close" aria-label="Close library rules">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <ul class="rules-list">
+                    <li>
+                        <i class="fas fa-clock rule-icon" aria-hidden="true"></i>
+                        <span class="rule-text">Return borrowed books within the school year.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-hand-holding-heart rule-icon" aria-hidden="true"></i>
+                        <span class="rule-text">Handle all books with care. Don't play with them and don't fold pages for bookmarking.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-volume-mute rule-icon" aria-hidden="true"></i>
+                        <span class="rule-text">Maintain a quiet atmosphere in the library. Use indoor voices for discussions.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-utensils rule-icon" aria-hidden="true"></i>
+                        <span class="rule-text">No food or drinks are allowed near books.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-chair rule-icon" aria-hidden="true"></i>
+                        <span class="rule-text">Return chairs to their original positions before leaving.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-user-friends rule-icon" aria-hidden="true"></i>
+                        <span class="rule-text">Respect other students' space and keep it quiet.</span>
+                    </li>
+                </ul>
+                <div id="rules-agree-footer" class="rules-agree-footer" hidden>
+                    <p class="rules-agree-note">Please take a moment to read the library rules before continuing.</p>
+                    <button type="button" id="rules-agree-btn" class="submit-btn rules-agree-btn" disabled>
+                        <i class="fas fa-clock" aria-hidden="true"></i> <span>I Agree (5s)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="books.js"></script>
+    <script src="reviews.js"></script>
+    <script src="data-service.js"></script>
     <script src="logic.js"></script>
-    <script src="https://elfsightcdn.com/platform.js" async></script>
 </body>
+
 </html>
-
-
-
