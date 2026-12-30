@@ -1,295 +1,1385 @@
-const INITIAL_BOOK_COUNT = 16;
+/* ==========================================================================
+   ZAS Library Catalogue — Main Client Logic
+   Lazy rendering, live search/filters, Drive PDF reader, student accounts,
+   hidden admin access, and interactive API book picker for reviews
+   ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
-    const catalogue = createCatalogue();
-    catalogue.renderHome();
-    setupReviewDisplay();
-    setupModal();
-});
+(function () {
+    'use strict';
 
-function createCatalogue() {
-    const section = document.querySelector('.featured-books');
-    const title = section.querySelector('h2');
-    const grid = document.getElementById('collection-grid');
-    const status = document.getElementById('search-status');
-    const form = document.getElementById('search-form');
-    const input = document.getElementById('search-input');
-    const category = document.getElementById('category-filter');
-    const clearButton = document.getElementById('clear-search');
+    const INITIAL_BOOKS = 16;
+    const BOOKS_STEP = 24;
+    const INITIAL_REVIEWS = 9;
+    const REVIEWS_STEP = 12;
+    const RULES_AGREED_KEY = 'zas_rules_agreed_v2';
 
-    const removeSupplementaryCatalogue = () => {
-        section.querySelector('.see-more-container')?.remove();
-        section.querySelector('.hidden-books')?.remove();
+    const FALLBACK_COVER_SVG = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+            <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1e3a8a"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+            </defs>
+            <rect width="200" height="300" fill="url(#g)"/>
+            <rect x="20" y="20" width="160" height="260" rx="8" fill="none" stroke="rgba(147,197,253,0.4)" stroke-width="2"/>
+            <text x="100" y="142" text-anchor="middle" fill="#93c5fd" font-family="Arial, sans-serif" font-size="38">📖</text>
+            <text x="100" y="182" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="13" font-weight="bold">ZAS Library</text>
+        </svg>`
+    )}`;
+
+    const CATEGORY_ALIASES = {
+        reference: ['reference', 'education', 'educational', 'academic', 'textbook'],
+        self: ['self-help', 'self help', 'self', 'motivation', 'personal development', 'inspirational'],
+        ps: ['psychology', 'ps'],
+        memoir: ['memoir', 'biography', 'autobiography'],
+        mystery: ['mystery', 'thriller'],
+        children: ['children', "children's"]
     };
 
-    const renderCards = (container, bookList) => {
-        container.replaceChildren(...bookList.map(createBookCard));
+    const state = {
+        allBooks: [],
+        filteredBooks: [],
+        shownBooks: INITIAL_BOOKS,
+        allReviews: [],
+        filteredReviews: [],
+        shownReviews: INITIAL_REVIEWS,
+        currentUser: { authenticated: false, isAdmin: false }
     };
 
-    const renderHome = () => {
-        removeSupplementaryCatalogue();
-        title.textContent = 'Library Book Collection';
-        status.textContent = `Showing ${books.length} books.`;
-        clearButton.hidden = true;
+    let modalManager = null;
+    let rulesGateActive = false;
 
-        renderCards(grid, books.slice(0, INITIAL_BOOK_COUNT));
-        const remainingBooks = books.slice(INITIAL_BOOK_COUNT);
-        if (remainingBooks.length === 0) return;
+    document.addEventListener('DOMContentLoaded', () => {
+        setupMobileNav();
+        modalManager = setupModals();
+        setupPdfReaderControls();
+        setupCatalogueEvents();
+        setupReviewEvents();
+        setupAccountModal();
+        setupReviewBookPicker();
+        setupReviewForm();
+        setupSuggestForm();
 
-        const controls = document.createElement('div');
-        controls.className = 'see-more-container';
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'see-more-btn';
-        button.setAttribute('aria-expanded', 'false');
-        button.innerHTML = `<i class="fas fa-chevron-down" aria-hidden="true"></i> See More Books (${remainingBooks.length} more)`;
-        controls.append(button);
+        // Instant first paint from bundled static data
+        const staticBooks = (typeof books !== 'undefined' && Array.isArray(books))
+            ? books.map((b, i) => ({ ...b, id: `static-book-${i + 1}`, source: 'static', createdAtMs: 0 }))
+            : [];
+        const staticReviews = (typeof initialReviews !== 'undefined' && Array.isArray(initialReviews))
+            ? initialReviews.map((r) => ({ ...r, source: 'static', createdAtMs: 0 }))
+            : [];
 
-        const hiddenBooks = document.createElement('div');
-        hiddenBooks.className = 'book-grid hidden-books';
-        hiddenBooks.id = 'hiddenBooks';
-        hiddenBooks.hidden = true;
-        renderCards(hiddenBooks, remainingBooks);
+        state.allBooks = staticBooks;
+        state.allReviews = staticReviews;
+        updateHeroStats();
+        applyBookFilters(true);
+        applyReviewFilter(true);
 
-        button.addEventListener('click', () => {
-            const isOpen = button.getAttribute('aria-expanded') === 'true';
-            button.setAttribute('aria-expanded', String(!isOpen));
-            hiddenBooks.hidden = isOpen;
-            hiddenBooks.classList.toggle('show', !isOpen);
-            button.innerHTML = isOpen
-                ? `<i class="fas fa-chevron-down" aria-hidden="true"></i> See More Books (${remainingBooks.length} more)`
-                : '<i class="fas fa-chevron-up" aria-hidden="true"></i> Show Less';
-        });
-
-        grid.after(controls, hiddenBooks);
-    };
-
-    const search = () => {
-        const searchText = input.value.trim().toLowerCase();
-        const selectedCategory = category.value.toLowerCase();
-
-        if (!searchText && !selectedCategory) {
-            renderHome();
-            return;
+        if (window.ZASData) {
+            window.ZASData.onAuthChange(handleAuthChange);
         }
 
-        const results = books.filter((book) => {
-            const searchableText = `${book.title} ${book.author} ${book.genre}`.toLowerCase();
-            const matchesText = !searchText || searchableText.includes(searchText);
-            const matchesCategory = !selectedCategory || book.genre.toLowerCase().includes(selectedCategory);
-            return matchesText && matchesCategory;
-        });
+        hydrateLiveData();
+        setupFirstVisitRulesGate();
+    });
 
-        removeSupplementaryCatalogue();
-        title.textContent = 'Search Results';
-        clearButton.hidden = false;
-        status.textContent = `${results.length} ${results.length === 1 ? 'book' : 'books'} found.`;
-
-        if (results.length === 0) {
-            const message = document.createElement('p');
-            message.textContent = 'No books match your search criteria. Please try again.';
-            grid.replaceChildren(message);
-        } else {
-            renderCards(grid, results);
+    async function hydrateLiveData() {
+        if (!window.ZASData) return;
+        try {
+            const [mergedBooks, mergedReviews] = await Promise.all([
+                window.ZASData.getBooks(),
+                window.ZASData.getApprovedReviews()
+            ]);
+            state.allBooks = mergedBooks;
+            state.allReviews = mergedReviews;
+            updateHeroStats();
+            applyBookFilters(false);
+            applyReviewFilter(false);
+        } catch (err) {
+            console.warn('Could not load dynamic library updates:', err);
         }
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        section.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-    };
-
-    form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        search();
-    });
-
-    clearButton.addEventListener('click', () => {
-        form.reset();
-        renderHome();
-        input.focus();
-    });
-
-    return { renderHome };
-}
-
-function createBookCard(book) {
-    const card = document.createElement('article');
-    card.className = 'book-card';
-
-    const cover = document.createElement('div');
-    cover.className = 'book-cover';
-    const image = document.createElement('img');
-    image.src = book.coverImage;
-    image.alt = `Cover of ${book.title}`;
-    cover.append(image);
-
-    const description = document.createElement('div');
-    description.className = 'book-description';
-    const descriptionText = document.createElement('p');
-    descriptionText.textContent = book.description;
-    description.append(descriptionText);
-    cover.append(description);
-    const descriptionToggle = document.createElement('button');
-    descriptionToggle.type = 'button';
-    descriptionToggle.className = 'book-description-toggle';
-    descriptionToggle.setAttribute('aria-label', `Show description of ${book.title}`);
-    descriptionToggle.setAttribute('aria-expanded', 'false');
-    descriptionToggle.addEventListener('click', () => {
-        const isOpen = descriptionToggle.getAttribute('aria-expanded') === 'true';
-        descriptionToggle.setAttribute('aria-expanded', String(!isOpen));
-        descriptionToggle.setAttribute('aria-label', `${isOpen ? 'Show' : 'Hide'} description of ${book.title}`);
-        cover.classList.toggle('description-open', !isOpen);
-    });
-    cover.append(descriptionToggle);
-
-    const info = document.createElement('div');
-    info.className = 'book-info';
-    const bookTitle = document.createElement('h3');
-    bookTitle.textContent = book.title;
-    const author = document.createElement('p');
-    author.className = 'author';
-    author.textContent = book.author;
-    const genre = document.createElement('p');
-    genre.className = 'genre';
-    genre.textContent = `Genre: ${book.genre}`;
-    info.append(bookTitle, author, genre);
-
-    const actions = document.createElement('div');
-    actions.className = 'book-actions';
-    const detailsLink = document.createElement('a');
-    detailsLink.className = 'view-details';
-    detailsLink.href = book.detailsUrl;
-    detailsLink.target = '_blank';
-    detailsLink.textContent = 'View Details';
-    actions.append(detailsLink);
-
-    if (book.downloadUrl) {
-        const downloadLink = document.createElement('a');
-        downloadLink.className = 'download-book';
-        downloadLink.href = book.downloadUrl;
-        downloadLink.target = '_blank';
-        downloadLink.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i> Download';
-        actions.append(downloadLink);
     }
 
-    info.append(actions);
-    card.append(cover, info);
-    return card;
-}
+    function updateHeroStats() {
+        const booksCountEl = document.getElementById('stat-books');
+        const ebooksCountEl = document.getElementById('stat-ebooks');
+        const reviewsCountEl = document.getElementById('stat-reviews');
 
-function setupModal() {
-    const modal = document.getElementById('rulesModal');
-    const dialog = modal.querySelector('.modal-container');
-    const closeButton = modal.querySelector('.modal-close');
-    const triggers = document.querySelectorAll('.modal-trigger');
-    let opener = null;
+        if (booksCountEl) booksCountEl.textContent = String(state.allBooks.length);
+        if (ebooksCountEl) {
+            const count = state.allBooks.filter((b) => window.ZASDrive && window.ZASDrive.isReadable(b.downloadUrl)).length;
+            ebooksCountEl.textContent = String(count);
+        }
+        if (reviewsCountEl) reviewsCountEl.textContent = String(state.allReviews.length);
+    }
 
-    const getFocusableElements = () => [...dialog.querySelectorAll(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    )];
+    function attachImageFallback(img, src) {
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.src = src || FALLBACK_COVER_SVG;
+        img.addEventListener('error', () => {
+            if (img.src !== FALLBACK_COVER_SVG) {
+                img.src = FALLBACK_COVER_SVG;
+            }
+        }, { once: true });
+    }
 
-    const close = () => {
-        modal.classList.remove('active');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('modal-open');
-        opener?.focus();
-    };
+    // =========================================================================
+    // Accounts, Auth State & Secret Admin Dashboard Visibility
+    // =========================================================================
+    function handleAuthChange(user) {
+        state.currentUser = user || { authenticated: false, isAdmin: false };
+        const adminNavItem = document.getElementById('nav-admin-item');
+        const accountLabel = document.getElementById('nav-account-label');
+        const loggedOut = document.getElementById('account-logged-out');
+        const loggedIn = document.getElementById('account-logged-in');
+        const reviewAccountHint = document.getElementById('review-account-hint');
+        const profileName = document.getElementById('profile-name');
+        const profileMeta = document.getElementById('profile-meta');
+        const profileAdminBadge = document.getElementById('profile-admin-badge');
+        const profileAdminBar = document.getElementById('profile-admin-bar');
 
-    const open = (trigger) => {
-        opener = trigger;
-        modal.classList.add('active');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('modal-open');
-        closeButton.focus();
-    };
+        const isAuth = Boolean(state.currentUser.authenticated);
+        const isAdmin = Boolean(isAuth && state.currentUser.isAdmin);
 
-    triggers.forEach((trigger) => trigger.addEventListener('click', (event) => {
-        event.preventDefault();
-        open(trigger);
-    }));
-    closeButton.addEventListener('click', close);
-    modal.addEventListener('click', (event) => {
-        if (event.target === modal) close();
-    });
-    document.addEventListener('keydown', (event) => {
-        if (!modal.classList.contains('active')) return;
-        if (event.key === 'Escape') {
-            close();
+        // Secret admin dashboard link only appears for signed-in admins
+        if (adminNavItem) adminNavItem.hidden = !isAdmin;
+
+        if (accountLabel) {
+            if (isAuth) {
+                const firstName = String(state.currentUser.name || state.currentUser.email || 'Account').split(/\s+/)[0];
+                accountLabel.textContent = firstName;
+            } else {
+                accountLabel.textContent = 'Sign In';
+            }
+        }
+
+        if (reviewAccountHint) reviewAccountHint.hidden = isAuth;
+
+        if (loggedOut && loggedIn) {
+            loggedOut.hidden = isAuth;
+            loggedIn.hidden = !isAuth;
+        }
+
+        if (isAuth) {
+            if (profileName) profileName.textContent = state.currentUser.name || state.currentUser.email;
+            if (profileMeta) {
+                profileMeta.textContent = [state.currentUser.grade, state.currentUser.email].filter(Boolean).join(' • ');
+            }
+            if (profileAdminBadge) profileAdminBadge.hidden = !isAdmin;
+            if (profileAdminBar) profileAdminBar.hidden = !isAdmin;
+
+            // Convenience: pre-fill name & grade inside Write a Review if blank
+            const nameInput = document.getElementById('review-student-name');
+            const gradeInput = document.getElementById('review-student-grade');
+            if (nameInput && !nameInput.value && state.currentUser.name) {
+                nameInput.value = state.currentUser.name;
+            }
+            if (gradeInput && !gradeInput.value && state.currentUser.grade && state.currentUser.grade !== 'Admin') {
+                gradeInput.value = state.currentUser.grade;
+            }
+
+            renderMyReviews();
+        }
+    }
+
+    function setupAccountModal() {
+        const tabs = [...document.querySelectorAll('[data-auth-tab]')];
+        const signInForm = document.getElementById('account-signin-form');
+        const signUpForm = document.getElementById('account-signup-form');
+        const signInFeedback = document.getElementById('signin-feedback');
+        const signUpFeedback = document.getElementById('signup-feedback');
+        const signInBtn = document.getElementById('signin-submit-btn');
+        const signUpBtn = document.getElementById('signup-submit-btn');
+        const signOutBtn = document.getElementById('account-signout-btn');
+
+        if (!signInForm || !signUpForm) return;
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const mode = tab.dataset.authTab;
+                tabs.forEach((t) => {
+                    const active = t === tab;
+                    t.classList.toggle('active', active);
+                    t.setAttribute('aria-selected', String(active));
+                });
+                signInForm.hidden = mode !== 'signin';
+                signUpForm.hidden = mode !== 'signup';
+                signInFeedback.hidden = true;
+                signUpFeedback.hidden = true;
+            });
+        });
+
+        signInForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            signInFeedback.hidden = true;
+            const email = document.getElementById('signin-email').value.trim();
+            const password = document.getElementById('signin-password').value;
+
+            signInBtn.disabled = true;
+            signInBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Signing in...';
+            try {
+                await window.ZASData.signIn(email, password);
+                signInForm.reset();
+            } catch (err) {
+                showFeedback(signInFeedback, 'error', err.message || 'Could not sign in.');
+            } finally {
+                signInBtn.disabled = false;
+                signInBtn.innerHTML = '<i class="fas fa-right-to-bracket" aria-hidden="true"></i> Sign In';
+            }
+        });
+
+        signUpForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            signUpFeedback.hidden = true;
+            const name = document.getElementById('signup-name').value.trim();
+            const grade = document.getElementById('signup-grade').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+
+            signUpBtn.disabled = true;
+            signUpBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Creating...';
+            try {
+                await window.ZASData.signUp({ name, grade, email, password });
+                signUpForm.reset();
+            } catch (err) {
+                showFeedback(signUpFeedback, 'error', err.message || 'Could not create account.');
+            } finally {
+                signUpBtn.disabled = false;
+                signUpBtn.innerHTML = '<i class="fas fa-user-plus" aria-hidden="true"></i> Create Account';
+            }
+        });
+
+        if (signOutBtn) {
+            signOutBtn.addEventListener('click', async () => {
+                await window.ZASData.signOut();
+            });
+        }
+    }
+
+    async function renderMyReviews() {
+        const container = document.getElementById('my-reviews-list');
+        if (!container || !window.ZASData) return;
+
+        container.replaceChildren();
+        const loading = document.createElement('p');
+        loading.className = 'my-reviews-empty';
+        loading.textContent = 'Loading your reviews...';
+        container.append(loading);
+
+        const reviews = await window.ZASData.getUserReviews(state.currentUser);
+        if (reviews.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'my-reviews-empty';
+            empty.textContent = "You haven't logged any reviews yet. Click 'Write a Review' to add your first one!";
+            container.replaceChildren(empty);
             return;
         }
-        if (event.key !== 'Tab') return;
 
-        const focusable = getFocusableElements();
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (!first) {
-            event.preventDefault();
-            dialog.focus();
-        } else if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-        }
-    });
-}
+        const fragment = document.createDocumentFragment();
+        const labelMap = {
+            pending: 'Pending Approval',
+            approved: 'Published',
+            rejected: 'Rejected'
+        };
 
-function setupReviewDisplay() {
-    const grid = document.querySelector('.reviews-grid');
-    if (!grid) return;
+        reviews.forEach((rev) => {
+            const item = document.createElement('article');
+            item.className = 'my-review-item';
 
-    const cards = [...grid.querySelectorAll('.review-card')];
-    if (cards.length === 0) return;
+            const img = document.createElement('img');
+            img.alt = '';
+            attachImageFallback(img, rev.coverImage || window.ZASData.findCoverForBook(rev.bookTitle, state.allBooks));
 
-    grid.id = 'reviews-grid';
-    const controls = document.createElement('div');
-    controls.className = 'see-more-container reviews-see-more-container';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'see-more-btn';
-    button.setAttribute('aria-controls', grid.id);
-    controls.append(button);
-    grid.after(controls);
+            const body = document.createElement('div');
+            body.className = 'my-review-body';
 
-    let expanded = false;
-    let resizeFrame = null;
+            const top = document.createElement('div');
+            top.className = 'my-review-top';
+            const title = document.createElement('strong');
+            title.textContent = rev.bookTitle;
+            const pill = document.createElement('span');
+            const status = rev.status || 'pending';
+            pill.className = `status-pill ${status}`;
+            pill.textContent = labelMap[status] || status;
+            top.append(title, pill);
 
-    const updateButton = (hiddenCount) => {
-        button.setAttribute('aria-expanded', String(expanded));
-        button.innerHTML = expanded
-            ? '<i class="fas fa-chevron-up" aria-hidden="true"></i> Show Less'
-            : `<i class="fas fa-chevron-down" aria-hidden="true"></i> See More Reviews (${hiddenCount} more)`;
-    };
+            const stars = document.createElement('div');
+            stars.className = 'my-review-stars';
+            stars.textContent = `${'★'.repeat(Math.floor(Number(rev.rating) || 0))} (${rev.rating}/5)`;
 
-    const collapse = () => {
-        cards.forEach((card) => card.classList.remove('review-hidden'));
-        const rowTops = [...new Set(cards.map((card) => card.offsetTop))];
-        const thirdRowTop = rowTops[2];
-        const hiddenCards = thirdRowTop === undefined
-            ? []
-            : cards.filter((card) => card.offsetTop > thirdRowTop);
+            const quote = document.createElement('p');
+            quote.className = 'my-review-quote';
+            quote.textContent = rev.quote;
 
-        hiddenCards.forEach((card) => card.classList.add('review-hidden'));
-        controls.hidden = hiddenCards.length === 0;
-        updateButton(hiddenCards.length);
-    };
-
-    button.addEventListener('click', () => {
-        expanded = !expanded;
-        if (expanded) {
-            cards.forEach((card) => card.classList.remove('review-hidden'));
-            updateButton(0);
-        } else {
-            collapse();
-            controls.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-    });
-
-    collapse();
-    window.addEventListener('resize', () => {
-        if (expanded || resizeFrame) return;
-        resizeFrame = window.requestAnimationFrame(() => {
-            resizeFrame = null;
-            collapse();
+            body.append(top, stars, quote);
+            item.append(img, body);
+            fragment.append(item);
         });
-    });
-}
+
+        container.replaceChildren(fragment);
+    }
+
+    // =========================================================================
+    // Mobile Navigation
+    // =========================================================================
+    function setupMobileNav() {
+        const toggle = document.getElementById('nav-toggle');
+        const nav = document.getElementById('main-nav');
+        if (!toggle || !nav) return;
+
+        const closeNav = () => {
+            nav.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            const icon = toggle.querySelector('i');
+            if (icon) icon.className = 'fas fa-bars';
+        };
+
+        toggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = toggle.querySelector('i');
+            if (icon) icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+        });
+
+        nav.querySelectorAll('a, button').forEach((item) => {
+            item.addEventListener('click', () => {
+                if (window.innerWidth <= 960) closeNav();
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 960) closeNav();
+        });
+    }
+
+    // =========================================================================
+    // Book Catalogue: Live Search, Filter, Sort & Incremental Rendering
+    // =========================================================================
+    function setupCatalogueEvents() {
+        const form = document.getElementById('search-form');
+        const input = document.getElementById('search-input');
+        const category = document.getElementById('category-filter');
+        const format = document.getElementById('format-filter');
+        const sort = document.getElementById('sort-filter');
+        const clearBtn = document.getElementById('clear-search');
+        const collectionSection = document.getElementById('book-collection');
+
+        let debounceTimer = null;
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            clearTimeout(debounceTimer);
+            applyBookFilters(true);
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            collectionSection.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        });
+
+        input.addEventListener('input', () => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => applyBookFilters(true), 180);
+        });
+
+        [category, format, sort].forEach((el) => {
+            el.addEventListener('change', () => applyBookFilters(true));
+        });
+
+        clearBtn.addEventListener('click', () => {
+            form.reset();
+            applyBookFilters(true);
+            input.focus();
+        });
+    }
+
+    function matchesCategory(bookGenre, selectedCategory) {
+        if (!selectedCategory) return true;
+        const lowerGenre = String(bookGenre || '').toLowerCase();
+        const terms = CATEGORY_ALIASES[selectedCategory] || [selectedCategory];
+        return terms.some((term) => lowerGenre.includes(term));
+    }
+
+    function applyBookFilters(resetCount) {
+        const input = document.getElementById('search-input');
+        const category = document.getElementById('category-filter');
+        const format = document.getElementById('format-filter');
+        const sort = document.getElementById('sort-filter');
+        const clearBtn = document.getElementById('clear-search');
+        const titleEl = document.getElementById('collection-title');
+        const statusEl = document.getElementById('search-status');
+
+        const query = input.value.trim().toLowerCase();
+        const selectedCategory = category.value.toLowerCase();
+        const selectedFormat = format.value;
+        const selectedSort = sort.value;
+
+        const hasFilter = Boolean(query || selectedCategory || selectedFormat !== 'all' || selectedSort !== 'featured');
+        clearBtn.hidden = !hasFilter;
+
+        let filtered = state.allBooks.filter((book) => {
+            const searchable = `${book.title || ''} ${book.author || ''} ${book.genre || ''}`.toLowerCase();
+            if (query && !searchable.includes(query)) return false;
+            if (!matchesCategory(book.genre, selectedCategory)) return false;
+            const readable = window.ZASDrive ? window.ZASDrive.isReadable(book.downloadUrl) : Boolean(book.downloadUrl);
+            if (selectedFormat === 'pdf' && !readable) return false;
+            if (selectedFormat === 'print' && readable) return false;
+            return true;
+        });
+
+        if (selectedSort === 'title-asc') {
+            filtered = [...filtered].sort((a, b) => String(a.title || '').localeCompare(String(b.title || '')));
+        } else if (selectedSort === 'author-asc') {
+            filtered = [...filtered].sort((a, b) => String(a.author || '').localeCompare(String(b.author || '')));
+        } else if (selectedSort === 'newest') {
+            filtered = [...filtered].sort((a, b) => {
+                if ((b.createdAtMs || 0) !== (a.createdAtMs || 0)) {
+                    return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+                }
+                if (a.source === 'dynamic' && b.source !== 'dynamic') return -1;
+                if (b.source === 'dynamic' && a.source !== 'dynamic') return 1;
+                return 0;
+            });
+        }
+
+        state.filteredBooks = filtered;
+        if (resetCount) {
+            state.shownBooks = INITIAL_BOOKS;
+        }
+
+        const isSearching = Boolean(query || selectedCategory || selectedFormat !== 'all');
+        titleEl.textContent = isSearching ? 'Search Results' : 'Library Book Collection';
+
+        const showingNow = Math.min(state.shownBooks, filtered.length);
+        if (filtered.length === 0) {
+            statusEl.textContent = 'No books match your filters.';
+        } else if (isSearching) {
+            statusEl.textContent = `Showing ${showingNow} of ${filtered.length} matching ${filtered.length === 1 ? 'book' : 'books'}.`;
+        } else {
+            statusEl.textContent = `Showing ${showingNow} of ${filtered.length} books.`;
+        }
+
+        renderBooksGrid(filtered.slice(0, state.shownBooks));
+        renderBooksPagination();
+    }
+
+    function renderBooksGrid(bookList) {
+        const grid = document.getElementById('collection-grid');
+        if (!grid) return;
+
+        if (bookList.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-state';
+            const icon = document.createElement('i');
+            icon.className = 'fas fa-book-open';
+            icon.setAttribute('aria-hidden', 'true');
+            const msg = document.createElement('p');
+            msg.textContent = 'No books match your search. Try another title, author, or category.';
+            empty.append(icon, msg);
+            grid.replaceChildren(empty);
+            return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        bookList.forEach((book) => fragment.append(createBookCard(book)));
+        grid.replaceChildren(fragment);
+    }
+
+    function appendMoreBooks(count) {
+        const grid = document.getElementById('collection-grid');
+        if (!grid) return;
+        const start = state.shownBooks;
+        const nextEnd = count === Infinity
+            ? state.filteredBooks.length
+            : Math.min(start + count, state.filteredBooks.length);
+        if (nextEnd <= start) return;
+
+        const fragment = document.createDocumentFragment();
+        state.filteredBooks.slice(start, nextEnd).forEach((book) => fragment.append(createBookCard(book)));
+        grid.append(fragment);
+        state.shownBooks = nextEnd;
+
+        const statusEl = document.getElementById('search-status');
+        if (statusEl) {
+            statusEl.textContent = `Showing ${state.shownBooks} of ${state.filteredBooks.length} books.`;
+        }
+        renderBooksPagination();
+    }
+
+    function renderBooksPagination() {
+        const container = document.getElementById('books-pagination');
+        if (!container) return;
+        container.replaceChildren();
+
+        const remaining = state.filteredBooks.length - state.shownBooks;
+        if (remaining > 0) {
+            const loadMoreBtn = document.createElement('button');
+            loadMoreBtn.type = 'button';
+            loadMoreBtn.className = 'see-more-btn';
+            const nextBatch = Math.min(BOOKS_STEP, remaining);
+            loadMoreBtn.innerHTML = `<i class="fas fa-chevron-down" aria-hidden="true"></i> Load ${nextBatch} More Books (${remaining} left)`;
+            loadMoreBtn.addEventListener('click', () => appendMoreBooks(BOOKS_STEP));
+            container.append(loadMoreBtn);
+
+            if (remaining > BOOKS_STEP) {
+                const showAllBtn = document.createElement('button');
+                showAllBtn.type = 'button';
+                showAllBtn.className = 'see-more-btn ghost';
+                showAllBtn.textContent = `Show All (${state.filteredBooks.length})`;
+                showAllBtn.addEventListener('click', () => appendMoreBooks(Infinity));
+                container.append(showAllBtn);
+            }
+        } else if (state.filteredBooks.length > INITIAL_BOOKS) {
+            const collapseBtn = document.createElement('button');
+            collapseBtn.type = 'button';
+            collapseBtn.className = 'see-more-btn ghost';
+            collapseBtn.innerHTML = '<i class="fas fa-chevron-up" aria-hidden="true"></i> Show Fewer Books';
+            collapseBtn.addEventListener('click', () => {
+                state.shownBooks = INITIAL_BOOKS;
+                applyBookFilters(false);
+                document.getElementById('book-collection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            container.append(collapseBtn);
+        }
+    }
+
+    function createBookCard(book) {
+        const card = document.createElement('article');
+        card.className = 'book-card';
+
+        const readable = window.ZASDrive ? window.ZASDrive.isReadable(book.downloadUrl) : false;
+
+        const cover = document.createElement('div');
+        cover.className = 'book-cover';
+
+        const image = document.createElement('img');
+        image.alt = `Cover of ${book.title}`;
+        attachImageFallback(image, book.coverImage);
+        cover.append(image);
+
+        if (readable) {
+            const pdfBadge = document.createElement('span');
+            pdfBadge.className = 'pdf-badge';
+            pdfBadge.innerHTML = '<i class="fas fa-file-pdf" aria-hidden="true"></i> PDF';
+            cover.append(pdfBadge);
+        }
+
+        if (book.source === 'dynamic' && !book.isStaticOverride) {
+            const newBadge = document.createElement('span');
+            newBadge.className = 'new-badge';
+            newBadge.textContent = 'New';
+            cover.append(newBadge);
+        }
+
+        const descHint = document.createElement('span');
+        descHint.className = 'desc-hint';
+        descHint.setAttribute('aria-hidden', 'true');
+        descHint.innerHTML = '<i class="fas fa-info"></i>';
+        cover.append(descHint);
+
+        const descOverlay = document.createElement('div');
+        descOverlay.className = 'book-description';
+        const descText = document.createElement('p');
+        descText.textContent = book.description || 'No description available for this book yet.';
+        descOverlay.append(descText);
+        cover.append(descOverlay);
+
+        const descToggle = document.createElement('button');
+        descToggle.type = 'button';
+        descToggle.className = 'book-description-toggle';
+        descToggle.setAttribute('aria-label', `Show description of ${book.title}`);
+        descToggle.setAttribute('aria-expanded', 'false');
+        descToggle.addEventListener('click', () => {
+            const isOpen = descToggle.getAttribute('aria-expanded') === 'true';
+            descToggle.setAttribute('aria-expanded', String(!isOpen));
+            descToggle.setAttribute('aria-label', `${isOpen ? 'Show' : 'Hide'} description of ${book.title}`);
+            cover.classList.toggle('description-open', !isOpen);
+        });
+        cover.append(descToggle);
+
+        const info = document.createElement('div');
+        info.className = 'book-info';
+
+        const titleEl = document.createElement('h3');
+        titleEl.textContent = book.title;
+        titleEl.title = book.title;
+
+        const authorEl = document.createElement('p');
+        authorEl.className = 'author';
+        authorEl.textContent = book.author || 'Unknown Author';
+
+        info.append(titleEl, authorEl);
+
+        const tags = String(book.genre || '')
+            .split(',')
+            .map((g) => g.trim())
+            .filter(Boolean)
+            .slice(0, 2);
+        if (tags.length > 0) {
+            const tagsWrap = document.createElement('div');
+            tagsWrap.className = 'genre-tags';
+            tags.forEach((tag) => {
+                const chip = document.createElement('span');
+                chip.className = 'genre-tag';
+                chip.textContent = tag;
+                tagsWrap.append(chip);
+            });
+            info.append(tagsWrap);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'book-actions';
+
+        if (readable) {
+            const readBtn = document.createElement('button');
+            readBtn.type = 'button';
+            readBtn.className = 'action-btn read-online-btn';
+            readBtn.innerHTML = '<i class="fas fa-book-open" aria-hidden="true"></i> Read Online';
+            readBtn.addEventListener('click', () => openPdfReader(book, readBtn));
+            actions.append(readBtn);
+        }
+
+        const secondaryRow = document.createElement('div');
+        secondaryRow.className = 'book-actions-secondary';
+
+        if (book.detailsUrl) {
+            const detailsLink = document.createElement('a');
+            detailsLink.className = 'action-btn view-details-btn';
+            detailsLink.href = book.detailsUrl;
+            detailsLink.target = '_blank';
+            detailsLink.rel = 'noopener noreferrer';
+            detailsLink.innerHTML = '<i class="fas fa-circle-info" aria-hidden="true"></i> Details';
+            secondaryRow.append(detailsLink);
+        }
+
+        if (readable) {
+            const dlUrl = window.ZASDrive.getDownloadUrl(book.downloadUrl);
+            const downloadLink = document.createElement('a');
+            downloadLink.className = 'action-btn download-btn';
+            downloadLink.href = dlUrl;
+            downloadLink.target = '_blank';
+            downloadLink.rel = 'noopener noreferrer';
+            downloadLink.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i> PDF';
+            downloadLink.title = 'Download PDF';
+            secondaryRow.append(downloadLink);
+        }
+
+        if (secondaryRow.children.length > 0) {
+            actions.append(secondaryRow);
+        }
+
+        info.append(actions);
+        card.append(cover, info);
+        return card;
+    }
+
+    // =========================================================================
+    // In-Browser Google Drive PDF Reader
+    // =========================================================================
+    function setupPdfReaderControls() {
+        const frame = document.getElementById('pdf-reader-frame');
+        const loading = document.getElementById('pdf-loading');
+        const fsBtn = document.getElementById('pdf-fullscreen-btn');
+        const readerContainer = document.querySelector('#pdfReaderModal .modal-reader');
+
+        if (frame && loading) {
+            frame.addEventListener('load', () => {
+                if (frame.src && frame.src !== 'about:blank') {
+                    loading.hidden = true;
+                }
+            });
+        }
+
+        if (fsBtn && readerContainer) {
+            fsBtn.addEventListener('click', async () => {
+                try {
+                    if (!document.fullscreenElement) {
+                        await readerContainer.requestFullscreen();
+                    } else {
+                        await document.exitFullscreen();
+                    }
+                } catch {
+                    // Ignore fullscreen errors on unsupported devices
+                }
+            });
+        }
+    }
+
+    function openPdfReader(book, opener) {
+        const modal = document.getElementById('pdfReaderModal');
+        const titleEl = document.getElementById('pdf-reader-title');
+        const authorEl = document.getElementById('pdf-reader-author');
+        const frame = document.getElementById('pdf-reader-frame');
+        const loading = document.getElementById('pdf-loading');
+        const newTabLink = document.getElementById('pdf-open-newtab');
+        const downloadLink = document.getElementById('pdf-download-link');
+
+        if (!modal || !frame || !window.ZASDrive) return;
+
+        const previewUrl = window.ZASDrive.getPreviewUrl(book.downloadUrl);
+        const downloadUrl = window.ZASDrive.getDownloadUrl(book.downloadUrl);
+        const openUrl = window.ZASDrive.getOpenUrl(book.downloadUrl) || downloadUrl;
+
+        titleEl.innerHTML = '';
+        const icon = document.createElement('i');
+        icon.className = 'fas fa-book-open';
+        icon.setAttribute('aria-hidden', 'true');
+        titleEl.append(icon, document.createTextNode(` ${book.title}`));
+        authorEl.textContent = book.author || '';
+
+        newTabLink.href = openUrl;
+        downloadLink.href = downloadUrl;
+        loading.hidden = false;
+        frame.src = previewUrl;
+
+        modalManager.open('pdfReaderModal', opener);
+    }
+
+    // =========================================================================
+    // Student Reviews Section: Search & Incremental Rendering
+    // =========================================================================
+    function setupReviewEvents() {
+        const searchInput = document.getElementById('review-search');
+        if (!searchInput) return;
+        let timer = null;
+        searchInput.addEventListener('input', () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => applyReviewFilter(true), 180);
+        });
+    }
+
+    function applyReviewFilter(resetCount) {
+        const searchInput = document.getElementById('review-search');
+        const statusEl = document.getElementById('reviews-status');
+        const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+        state.filteredReviews = state.allReviews.filter((review) => {
+            if (!query) return true;
+            const hay = `${review.bookTitle || ''} ${review.studentName || ''} ${review.quote || ''}`.toLowerCase();
+            return hay.includes(query);
+        });
+
+        if (resetCount) {
+            state.shownReviews = INITIAL_REVIEWS;
+        }
+
+        if (statusEl) {
+            const shown = Math.min(state.shownReviews, state.filteredReviews.length);
+            statusEl.textContent = state.filteredReviews.length === 0
+                ? 'No reviews match your search.'
+                : `Showing ${shown} of ${state.filteredReviews.length} student ${state.filteredReviews.length === 1 ? 'review' : 'reviews'}.`;
+        }
+
+        renderReviewsGrid(state.filteredReviews.slice(0, state.shownReviews));
+        renderReviewsPagination();
+    }
+
+    function renderReviewsGrid(reviewList) {
+        const grid = document.getElementById('reviews-grid');
+        if (!grid) return;
+
+        if (reviewList.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-state';
+            empty.textContent = 'No student reviews found.';
+            grid.replaceChildren(empty);
+            return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        reviewList.forEach((review) => fragment.append(createReviewCard(review)));
+        grid.replaceChildren(fragment);
+    }
+
+    function appendMoreReviews(count) {
+        const grid = document.getElementById('reviews-grid');
+        if (!grid) return;
+        const start = state.shownReviews;
+        const nextEnd = Math.min(start + count, state.filteredReviews.length);
+        if (nextEnd <= start) return;
+
+        const fragment = document.createDocumentFragment();
+        state.filteredReviews.slice(start, nextEnd).forEach((review) => fragment.append(createReviewCard(review)));
+        grid.append(fragment);
+        state.shownReviews = nextEnd;
+
+        const statusEl = document.getElementById('reviews-status');
+        if (statusEl) {
+            statusEl.textContent = `Showing ${state.shownReviews} of ${state.filteredReviews.length} student reviews.`;
+        }
+        renderReviewsPagination();
+    }
+
+    function renderReviewsPagination() {
+        const container = document.getElementById('reviews-pagination');
+        if (!container) return;
+        container.replaceChildren();
+
+        const remaining = state.filteredReviews.length - state.shownReviews;
+        if (remaining > 0) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'see-more-btn';
+            const nextBatch = Math.min(REVIEWS_STEP, remaining);
+            btn.innerHTML = `<i class="fas fa-chevron-down" aria-hidden="true"></i> See ${nextBatch} More Reviews (${remaining} left)`;
+            btn.addEventListener('click', () => appendMoreReviews(REVIEWS_STEP));
+            container.append(btn);
+        } else if (state.filteredReviews.length > INITIAL_REVIEWS) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'see-more-btn ghost';
+            btn.innerHTML = '<i class="fas fa-chevron-up" aria-hidden="true"></i> Show Fewer Reviews';
+            btn.addEventListener('click', () => {
+                state.shownReviews = INITIAL_REVIEWS;
+                applyReviewFilter(false);
+                document.getElementById('student-reviews').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            container.append(btn);
+        }
+    }
+
+    function createStarElements(rating) {
+        const wrap = document.createElement('div');
+        wrap.className = 'rating';
+        wrap.setAttribute('aria-label', `Rated ${rating} out of 5 stars`);
+        const numeric = Math.max(0, Math.min(5, Number(rating) || 0));
+
+        for (let i = 1; i <= 5; i += 1) {
+            const star = document.createElement('i');
+            if (numeric >= i) {
+                star.className = 'fas fa-star';
+            } else if (numeric >= i - 0.5) {
+                star.className = 'fa-solid fa-star-half-stroke';
+            } else {
+                star.className = 'fas fa-star empty';
+            }
+            star.setAttribute('aria-hidden', 'true');
+            wrap.append(star);
+        }
+        return wrap;
+    }
+
+    function createReviewCard(review) {
+        const card = document.createElement('article');
+        card.className = 'review-card';
+
+        const header = document.createElement('div');
+        header.className = 'review-header';
+
+        const cover = document.createElement('img');
+        cover.className = 'book-cover-small';
+        cover.alt = `Cover of ${review.bookTitle}`;
+        const coverSrc = review.coverImage
+            || (window.ZASData ? window.ZASData.findCoverForBook(review.bookTitle, state.allBooks) : '');
+        attachImageFallback(cover, coverSrc);
+
+        const meta = document.createElement('div');
+        meta.className = 'review-meta';
+
+        const title = document.createElement('h3');
+        title.className = 'book-title-review';
+        title.textContent = review.bookTitle;
+
+        const stars = createStarElements(review.rating);
+
+        const student = document.createElement('div');
+        student.className = 'student-name';
+        const studentIcon = document.createElement('i');
+        studentIcon.className = review.icon === 'graduate' ? 'fas fa-user-graduate' : 'fa-solid fa-book';
+        studentIcon.setAttribute('aria-hidden', 'true');
+        student.append(studentIcon, document.createTextNode(` ${review.studentName}`));
+
+        meta.append(title, stars, student);
+        header.append(cover, meta);
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'review-text';
+
+        const quoteText = String(review.quote || '').trim();
+        const quote = document.createElement('div');
+        quote.className = 'review-quote';
+        quote.textContent = `"${quoteText}"`;
+        textWrap.append(quote);
+
+        if (quoteText.length > 260) {
+            quote.classList.add('clamped');
+            const toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'quote-toggle';
+            toggle.textContent = 'Read more';
+            toggle.addEventListener('click', () => {
+                const isClamped = quote.classList.toggle('clamped');
+                toggle.textContent = isClamped ? 'Read more' : 'Show less';
+            });
+            textWrap.append(toggle);
+        }
+
+        card.append(header, textWrap);
+        return card;
+    }
+
+    // =========================================================================
+    // Write a Review — Interactive API Book Picker
+    // =========================================================================
+    function clearPickedBook() {
+        const coverInput = document.getElementById('review-book-cover');
+        const authorInput = document.getElementById('review-book-author');
+        const selectedChip = document.getElementById('review-selected-book');
+        if (coverInput) coverInput.value = '';
+        if (authorInput) authorInput.value = '';
+        if (selectedChip) selectedChip.hidden = true;
+    }
+
+    function setupReviewBookPicker() {
+        const titleInput = document.getElementById('review-book-title');
+        const searchBtn = document.getElementById('review-book-search-btn');
+        const optionsBox = document.getElementById('review-book-options');
+        const statusEl = document.getElementById('review-book-search-status');
+        const coverInput = document.getElementById('review-book-cover');
+        const authorInput = document.getElementById('review-book-author');
+        const selectedChip = document.getElementById('review-selected-book');
+        const selectedCover = document.getElementById('review-selected-cover');
+        const selectedTitle = document.getElementById('review-selected-title');
+        const selectedAuthor = document.getElementById('review-selected-author');
+        const clearBtn = document.getElementById('review-clear-selection');
+
+        if (!titleInput || !optionsBox || !window.ZASBooksAPI) return;
+
+        let debounceTimer = null;
+        let searchSeq = 0;
+
+        const runLookup = async (rawQuery) => {
+            const query = String(rawQuery || '').trim();
+            if (query.length < 3) {
+                optionsBox.hidden = true;
+                optionsBox.replaceChildren();
+                statusEl.textContent = 'Type at least 3 letters to see matching books.';
+                return;
+            }
+
+            const mySeq = ++searchSeq;
+            statusEl.textContent = `Searching books for "${query}"...`;
+
+            // Grab up to 2 instant matches from our local library catalogue first
+            const normQuery = window.ZASData.normalizeTitle(query);
+            const localMatches = state.allBooks
+                .filter((b) => window.ZASData.normalizeTitle(`${b.title} ${b.author}`).includes(normQuery))
+                .slice(0, 2)
+                .map((b) => ({
+                    title: b.title,
+                    author: b.author || 'Unknown',
+                    coverImage: b.coverImage || '',
+                    year: '',
+                    isLocal: true
+                }));
+
+            let apiMatches = [];
+            try {
+                const res = await window.ZASBooksAPI.searchBooks(query, { maxResults: 6 });
+                apiMatches = res.results || [];
+            } catch (err) {
+                console.warn('Book picker search error:', err);
+            }
+
+            if (mySeq !== searchSeq) return; // Discard stale response
+
+            // Deduplicate by normalized title + author
+            const combined = [];
+            const seen = new Set();
+            [...localMatches, ...apiMatches].forEach((item) => {
+                const key = `${window.ZASData.normalizeTitle(item.title)}|${window.ZASData.normalizeTitle(item.author)}`;
+                if (!item.title || seen.has(key)) return;
+                seen.add(key);
+                combined.push(item);
+            });
+
+            if (combined.length === 0) {
+                optionsBox.hidden = true;
+                optionsBox.replaceChildren();
+                statusEl.textContent = 'No cover matches found — you can still submit with the title you typed.';
+                return;
+            }
+
+            statusEl.textContent = `Found ${combined.length} options. Click your book to select it:`;
+
+            const fragment = document.createDocumentFragment();
+            combined.forEach((book) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'review-option-card';
+
+                const img = document.createElement('img');
+                img.alt = '';
+                attachImageFallback(img, book.coverImage);
+
+                const info = document.createElement('div');
+                info.className = 'review-option-info';
+                const strong = document.createElement('strong');
+                strong.textContent = book.title;
+                const author = document.createElement('span');
+                author.textContent = [book.author, book.year].filter(Boolean).join(' • ');
+                info.append(strong, author);
+
+                if (book.isLocal) {
+                    const tag = document.createElement('small');
+                    tag.className = 'review-option-tag';
+                    tag.textContent = 'In Library';
+                    info.append(tag);
+                }
+
+                btn.append(img, info);
+                btn.addEventListener('click', () => {
+                    titleInput.value = book.title;
+                    coverInput.value = book.coverImage || '';
+                    authorInput.value = book.author || '';
+
+                    attachImageFallback(selectedCover, book.coverImage);
+                    selectedTitle.textContent = book.title;
+                    selectedAuthor.textContent = [book.author, book.year].filter(Boolean).join(' • ') || 'Selected book';
+                    selectedChip.hidden = false;
+                    optionsBox.hidden = true;
+                    optionsBox.replaceChildren();
+                    statusEl.textContent = 'Book selected!';
+                });
+
+                fragment.append(btn);
+            });
+
+            optionsBox.replaceChildren(fragment);
+            optionsBox.hidden = false;
+        };
+
+        titleInput.addEventListener('input', () => {
+            clearPickedBook();
+            clearTimeout(debounceTimer);
+            const val = titleInput.value.trim();
+            if (val.length < 3) {
+                searchSeq += 1;
+                optionsBox.hidden = true;
+                optionsBox.replaceChildren();
+                statusEl.textContent = 'Type a book name and click one of the matching options below.';
+                return;
+            }
+            debounceTimer = setTimeout(() => runLookup(val), 450);
+        });
+
+        if (searchBtn) {
+            searchBtn.addEventListener('click', () => {
+                clearTimeout(debounceTimer);
+                runLookup(titleInput.value);
+            });
+        }
+
+        if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+                clearPickedBook();
+                titleInput.focus();
+                runLookup(titleInput.value);
+            });
+        }
+    }
+
+    // =========================================================================
+    // Write a Review Form Modal
+    // =========================================================================
+    function setupReviewForm() {
+        const form = document.getElementById('review-form');
+        const starBtns = [...document.querySelectorAll('#reviewModal .star-btn')];
+        const ratingInput = document.getElementById('review-rating-value');
+        const ratingText = document.getElementById('review-rating-text');
+        const quoteInput = document.getElementById('review-quote');
+        const charCount = document.getElementById('review-char-count');
+        const feedback = document.getElementById('review-form-feedback');
+        const submitBtn = document.getElementById('review-submit-btn');
+
+        if (!form) return;
+
+        const setRating = (val) => {
+            ratingInput.value = String(val);
+            ratingText.textContent = `${val} / 5 ${val === 1 ? 'star' : 'stars'}`;
+            starBtns.forEach((btn) => {
+                const btnVal = Number(btn.dataset.value);
+                btn.classList.toggle('active', btnVal <= val);
+                btn.setAttribute('aria-checked', String(btnVal === val));
+            });
+        };
+
+        starBtns.forEach((btn) => {
+            btn.addEventListener('click', () => setRating(Number(btn.dataset.value)));
+        });
+
+        quoteInput.addEventListener('input', () => {
+            charCount.textContent = `${quoteInput.value.trim().length} chars`;
+        });
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            feedback.hidden = true;
+
+            const bookTitle = document.getElementById('review-book-title').value.trim();
+            const bookAuthor = document.getElementById('review-book-author').value.trim();
+            const coverImage = document.getElementById('review-book-cover').value.trim();
+            const studentName = document.getElementById('review-student-name').value.trim();
+            const grade = document.getElementById('review-student-grade').value.trim();
+            const rating = Number(ratingInput.value) || 5;
+            const quote = quoteInput.value.trim();
+
+            if (!bookTitle || !studentName || !grade || quote.length < 20) {
+                showFeedback(feedback, 'error', 'Please fill in all fields (and write at least 20 characters for your review).');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Sending...';
+
+            try {
+                await window.ZASData.submitReview({
+                    bookTitle,
+                    bookAuthor,
+                    coverImage,
+                    rating,
+                    studentName,
+                    grade,
+                    quote
+                });
+                const accountNote = state.currentUser.authenticated
+                    ? 'You can track its approval status anytime under My Account.'
+                    : 'Our library team will review and publish it shortly.';
+                showFeedback(feedback, 'success', `Thank you, ${studentName}! Your review for "${bookTitle}" was submitted for approval. ${accountNote}`);
+                form.reset();
+                clearPickedBook();
+                document.getElementById('review-book-options').hidden = true;
+                document.getElementById('review-book-search-status').textContent = 'Type a book name and click one of the matching options below.';
+                setRating(5);
+                charCount.textContent = '0 chars';
+
+                // Re-fill account details if logged in & refresh My Reviews
+                if (state.currentUser.authenticated) {
+                    if (state.currentUser.name) document.getElementById('review-student-name').value = state.currentUser.name;
+                    if (state.currentUser.grade && state.currentUser.grade !== 'Admin') {
+                        document.getElementById('review-student-grade').value = state.currentUser.grade;
+                    }
+                    renderMyReviews();
+                }
+            } catch (err) {
+                showFeedback(feedback, 'error', err.message || 'Could not submit your review. Please try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane" aria-hidden="true"></i> Submit Review';
+            }
+        });
+    }
+
+    // =========================================================================
+    // Suggest a Book Form Modal
+    // =========================================================================
+    function setupSuggestForm() {
+        const form = document.getElementById('suggest-form');
+        const feedback = document.getElementById('suggest-form-feedback');
+        const submitBtn = document.getElementById('suggest-submit-btn');
+
+        if (!form) return;
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            feedback.hidden = true;
+
+            const title = document.getElementById('suggest-title').value.trim();
+            const author = document.getElementById('suggest-author').value.trim();
+            const studentName = document.getElementById('suggest-student').value.trim();
+            const notes = document.getElementById('suggest-notes').value.trim();
+
+            if (!title) {
+                showFeedback(feedback, 'error', 'Please enter the book title you would like to suggest.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Sending...';
+
+            try {
+                await window.ZASData.submitSuggestion({ title, author, studentName, notes });
+                showFeedback(feedback, 'success', `Thanks! "${title}" has been sent to our library team.`);
+                form.reset();
+            } catch (err) {
+                showFeedback(feedback, 'error', err.message || 'Could not send suggestion. Please try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane" aria-hidden="true"></i> Send Suggestion';
+            }
+        });
+    }
+
+    function showFeedback(el, type, message) {
+        el.className = `form-feedback ${type}`;
+        el.textContent = message;
+        el.hidden = false;
+    }
+
+    // =========================================================================
+    // Unified Accessible Modal Manager
+    // =========================================================================
+    function setupModals() {
+        let activeModal = null;
+        let lastOpener = null;
+
+        const getFocusable = (container) => [...container.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )].filter((el) => el.offsetParent !== null);
+
+        const open = (modalId, opener) => {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            if (activeModal && activeModal !== modal) {
+                close(false);
+            }
+            activeModal = modal;
+            lastOpener = opener || document.activeElement;
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-open');
+
+            if (modalId === 'accountModal' && state.currentUser.authenticated) {
+                renderMyReviews();
+            }
+
+            const dialog = modal.querySelector('.modal-container');
+            const closeBtn = modal.querySelector('.modal-close');
+            const firstInput = modal.querySelector('input:not([type="hidden"])');
+            if (firstInput && firstInput.offsetParent !== null) {
+                firstInput.focus();
+            } else if (closeBtn) {
+                closeBtn.focus();
+            } else if (dialog) {
+                dialog.focus();
+            }
+        };
+
+        const close = (restoreFocus = true) => {
+            if (!activeModal) return;
+            if (activeModal.id === 'rulesModal' && rulesGateActive) return;
+            const modal = activeModal;
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-open');
+
+            if (modal.id === 'pdfReaderModal') {
+                const frame = document.getElementById('pdf-reader-frame');
+                const loading = document.getElementById('pdf-loading');
+                if (frame) frame.src = 'about:blank';
+                if (loading) loading.hidden = false;
+                if (document.fullscreenElement) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            }
+
+            activeModal = null;
+            if (restoreFocus && lastOpener && typeof lastOpener.focus === 'function') {
+                lastOpener.focus();
+            }
+            lastOpener = null;
+        };
+
+        document.querySelectorAll('[data-modal-target]').forEach((trigger) => {
+            trigger.addEventListener('click', (event) => {
+                event.preventDefault();
+                open(trigger.dataset.modalTarget, trigger);
+            });
+        });
+
+        document.querySelectorAll('.modal-overlay').forEach((overlay) => {
+            const closeBtn = overlay.querySelector('.modal-close');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => close());
+            }
+            overlay.addEventListener('click', (event) => {
+                if (event.target === overlay) close();
+            });
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (!activeModal) return;
+            if (event.key === 'Escape') {
+                close();
+                return;
+            }
+            if (event.key !== 'Tab') return;
+
+            const dialog = activeModal.querySelector('.modal-container');
+            if (!dialog) return;
+            const focusable = getFocusable(dialog);
+            if (focusable.length === 0) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
+
+        return { open, close };
+    }
+
+    // =========================================================================
+    // First-Visit Library Rules Gate (5-second countdown, shown once)
+    // =========================================================================
+    function setupFirstVisitRulesGate() {
+        try {
+            window.localStorage.removeItem('zas_rules_agreed');
+        } catch {
+            // Ignore storage errors
+        }
+        let alreadyAgreed = false;
+        try {
+            alreadyAgreed = window.localStorage.getItem(RULES_AGREED_KEY) === 'true';
+        } catch {
+            alreadyAgreed = false;
+        }
+        if (alreadyAgreed) return;
+
+        const closeBtn = document.getElementById('rules-close-btn');
+        const footer = document.getElementById('rules-agree-footer');
+        const agreeBtn = document.getElementById('rules-agree-btn');
+        if (!footer || !agreeBtn || !modalManager) return;
+
+        rulesGateActive = true;
+        if (closeBtn) closeBtn.hidden = true;
+        footer.hidden = false;
+        agreeBtn.disabled = true;
+
+        let remaining = 5;
+        const renderCountdown = () => {
+            agreeBtn.innerHTML = `<i class="fas fa-clock" aria-hidden="true"></i> <span>I Agree (${remaining}s)</span>`;
+        };
+        renderCountdown();
+        modalManager.open('rulesModal', null);
+
+        const timer = window.setInterval(() => {
+            remaining -= 1;
+            if (remaining > 0) {
+                renderCountdown();
+            } else {
+                window.clearInterval(timer);
+                agreeBtn.disabled = false;
+                agreeBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> <span>I Agree &amp; Continue</span>';
+                agreeBtn.focus();
+            }
+        }, 1000);
+
+        agreeBtn.addEventListener('click', () => {
+            if (agreeBtn.disabled) return;
+            window.clearInterval(timer);
+            try {
+                window.localStorage.setItem(RULES_AGREED_KEY, 'true');
+            } catch {
+                // Ignore storage errors; still let user proceed
+            }
+            rulesGateActive = false;
+            if (closeBtn) closeBtn.hidden = false;
+            footer.hidden = true;
+            modalManager.close(false);
+        });
+    }
+})();
