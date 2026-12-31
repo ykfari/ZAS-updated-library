@@ -15,7 +15,7 @@ const books = [
         "genre": "Novel, Fantasy Fiction, Adventure",
         "description": "In his second year at Hogwarts, Harry investigates a mysterious message about the Chamber of Secrets being opened, endangering students with a hidden monster inside the school.",
         "coverImage": "images/chamber.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets#:~:text=The%20plot%20follows%20Harry's,come%20from%20all%2Dmagical%20families.",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1o9BQx53WemT1DKW1WFo7JREHtEXpKxc5"
     },
     {
@@ -69,7 +69,7 @@ const books = [
         "genre": "Dystopian, Fiction, Classic",
         "description": "In a totalitarian future society, a man struggles to maintain his identity under an oppressive regime that controls information and manipulates truth.",
         "coverImage": "images/1984.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four",
+        "detailsUrl": "https://en.wikipedia.org/wiki/1984_(play)",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1NqRcHcEJI3ukmZq3nzEmVkOHeoMiCqcP"
     },
     {
@@ -78,7 +78,7 @@ const books = [
         "genre": "Literary Criticism, Reference, Academic",
         "description": "Comprehensive overview of American literary traditions from colonial times to the present, examining diverse voices and cultural movements.",
         "coverImage": "images/american.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/A_History_of_American_Literature",
+        "detailsUrl": "https://openlibrary.org/books/OL16795227M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1dtLeFij3RhpgEpVTZhWq4xp4AeJSbktW"
     },
     {
@@ -87,7 +87,7 @@ const books = [
         "genre": "Historical Fiction, Classic, Drama",
         "description": "Young Francie Nolan grows up amid poverty in early 1900s Brooklyn, finding strength in family, education, and her own resilience.",
         "coverImage": "images/tree.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/A_Tree_Grows_in_Brooklyn",
+        "detailsUrl": "https://en.wikipedia.org/wiki/A_Tree_Grows_in_Brooklyn_(novel)",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1XV4m21ds5eMCxcRoYA8zy-X3He3KWT1B"
     },
     {
@@ -168,7 +168,7 @@ const books = [
         "genre": "Reference, Writing, Educational",
         "description": "Practical guide for writers on developing memorable fictional characters with authentic motivations, conflicts, and personal histories.",
         "coverImage": "images/creatingcharacters.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/Creating_Characters",
+        "detailsUrl": "https://openlibrary.org/books/OL8273005M",
         "downloadUrl": ""
     },
     {
@@ -231,7 +231,7 @@ const books = [
         "genre": "Business, Reference, Educational",
         "description": "Practical guide for improving business communication, covering emails, reports, and international correspondence with clarity and precision.",
         "coverImage": "images/businessenglish.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/How_to_Write_Effective_Business_English",
+        "detailsUrl": "https://openlibrary.org/books/OL58627886M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1rqK-otj_7s2uMiaKHY_pl_rFjOx1U6IH"
     },
     {
@@ -240,7 +240,7 @@ const books = [
         "genre": "Adventure, Classic, Fiction",
         "description": "Professor Lidenbrock and his nephew discover an ancient manuscript detailing a path to Earth's center, leading to extraordinary underground adventures.",
         "coverImage": "images/journey.webp",
-        "detailsUrl": "https://en.wikipedia.org/wiki/Journey_to_the_Center_of_the_Earth",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Journey_to_the_Centre_of_the_Earth",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1hXxm0ArDL2d15pwnUKp7zIICnK4-fmLg"
     },
     {
@@ -267,7 +267,7 @@ const books = [
         "genre": "Textbook, Reference, Academic",
         "description": "Comprehensive high school textbook presenting American literary works from various periods with historical context and analytical guidance.",
         "coverImage": "images/mcdougal.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/McDougal_Littell_Literature:_American_Literature",
+        "detailsUrl": "https://openlibrary.org/books/OL60312072M",
         "downloadUrl": ""
     },
     {
@@ -285,7 +285,7 @@ const books = [
         "genre": "Autobiography, Memoir, Historical",
         "description": "Former slave's powerful memoir recounting his journey from bondage to freedom, exposing the brutal reality of American slavery.",
         "coverImage": "images/douglass.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/Narrative_of_the_Life_of_Frederick_Douglass,_an_American_Slave",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Narrative_of_the_Life_of_Frederick_Douglass",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=10m5_JnceCJoYmYXBXRQzcD6WR8LObrXE"
     },
     {
@@ -294,7 +294,7 @@ const books = [
         "genre": "Reference, Educational, Writing",
         "description": "Accessible guide to reading, writing, and appreciating poetry, covering forms, techniques, and poetic traditions for beginners.",
         "coverImage": "images/poetryfor.jfif",
-        "detailsUrl": "https://en.wikipedia.org/wiki/Poetry_For_Dummies",
+        "detailsUrl": "https://openlibrary.org/books/OL22984219M",
         "downloadUrl": ""
     },
     {
@@ -303,7 +303,7 @@ const books = [
         "genre": "Reference, Educational, Academic",
         "description": "Collection of critical analyses of frequently studied poems, providing historical context, themes, and interpretations for students.",
         "coverImage": "images/poetryforstudents.webp",
-        "detailsUrl": "https://en.wikipedia.org/wiki/Poetry_for_Students",
+        "detailsUrl": "https://openlibrary.org/books/OL8145674M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1VmlONygb_gb-UAIADVMRnbAoUzeHBMEl"
     },
     {
@@ -321,7 +321,7 @@ const books = [
         "genre": "Romance, Fiction, Drama",
         "description": "Holly receives letters from her deceased husband guiding her through grief toward a new beginning.",
         "coverImage": "images/psilove.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/P.S._I_Love_You_(novel)",
+        "detailsUrl": "https://en.wikipedia.org/wiki/PS,_I_Love_You_(novel)",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1JUjVYUSHtA1lqAbdEyP4Y2uaLC8sToF_"
     },
     {
@@ -339,7 +339,7 @@ const books = [
         "genre": "Self-Help, Spiritual, Fiction",
         "description": "Jonathan embarks on an international adventure discovering ancient wisdom from letters left by Julian Mantle, unlocking secrets to transformation.",
         "coverImage": "images/secretletters.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/The_Secret_Letters_of_the_Monk_Who_Sold_His_Ferrari",
+        "detailsUrl": "https://openlibrary.org/books/OL26533242M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1PufOWSk7v6n4y64BM4pPVSmAmlyJfner"
     },
     {
@@ -465,7 +465,7 @@ const books = [
         "genre": "Religious, Fiction, Short Story",
         "description": "Fourth Magi Artaban spends his life seeking the Messiah, unknowingly fulfilling his mission through acts of compassion along the way.",
         "coverImage": "images/wiseman.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/The_Story_of_the_Other_Wise_Man",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Other_Wise_Man",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1BS0pBCFnr-MfYvSq_gJXxc6luvTlSFeh"
     },
     {
@@ -663,7 +663,7 @@ const books = [
         "genre": "Self-Help, Motivation",
         "description": "A collection of strategies to inspire action and boost motivation in daily life.",
         "coverImage": "images/100.jpg",
-        "detailsUrl": "https://www.amazon.com/100-Ways-Motivate-Yourself-Forever/dp/1564147754",
+        "detailsUrl": "https://openlibrary.org/books/OL24261814M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1qkgZG8MpC5YAqQsPfFrTQ8sK8Cpmp8XY"
     },
     {
@@ -672,7 +672,7 @@ const books = [
         "genre": "Self-Help, Personal Development",
         "description": "Daily exercises and insights to build confidence and improve self-esteem.",
         "coverImage": "images/365.jpg",
-        "detailsUrl": "https://www.amazon.com/365-Steps-Self-confidence-Programme-Transformation/dp/1845282485",
+        "detailsUrl": "https://openlibrary.org/books/OL31927426M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1bQcEsOQj7fMrZ2RqwnLkmh4V0JQlNfWH"
     },
     {
@@ -681,7 +681,7 @@ const books = [
         "genre": "Philosophy, Self-Help",
         "description": "Insights into cultivating wisdom and mindfulness in everyday life.",
         "coverImage": "images/profound.jpg",
-        "detailsUrl": "https://www.amazon.com/Profound-Mind-Cultivating-Wisdom-Everyday/dp/0385514689",
+        "detailsUrl": "https://openlibrary.org/books/OL25138225M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1uIjfD7YxJYb88CSYl_XAxqQvKimAsABO"
     },
     {
@@ -690,7 +690,7 @@ const books = [
         "genre": "Psychology, Self-Help",
         "description": "Exercises and strategies to manage anxiety and depression effectively.",
         "coverImage": "images/anxiety.jpg",
-        "detailsUrl": "https://www.amazon.com/Anxiety-Depression-Workbook-Effective-Techniques/dp/1684036143",
+        "detailsUrl": "https://openlibrary.org/books/OL8052140M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1EcVSkmEHROi4aBP_VLxnTW-QT1RmcNaG"
     },
     {
@@ -699,7 +699,7 @@ const books = [
         "genre": "Self-Help, Inspirational",
         "description": "Stories of love, learning, and personal growth for teens.",
         "coverImage": "images/chickensoup.jpg",
-        "detailsUrl": "https://www.amazon.com/Chicken-Soup-Teenage-Soul-IV/dp/1623610230",
+        "detailsUrl": "https://openlibrary.org/books/OL22714179M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1pZE32pkfswPlBs6lAgZH3Jx0AC9Z6SS8"
     },
     {
@@ -708,7 +708,7 @@ const books = [
         "genre": "Self-Help, Business",
         "description": "Techniques for effective self-presentation and communication skills.",
         "coverImage": "images/sell.jfif",
-        "detailsUrl": "https://www.amazon.com/How-Sell-Yourself-Joe-Girard/dp/0446385018",
+        "detailsUrl": "https://openlibrary.org/books/OL34186138M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=15_C_6CN5lT-PN64CznVDGX6czmpFIF5u"
     },
     {
@@ -726,7 +726,7 @@ const books = [
         "genre": "Self-Help, Motivation",
         "description": "Guidance on building resilience and turning failures into stepping stones.",
         "coverImage": "images/fts.jpg",
-        "detailsUrl": "https://www.amazon.com/Failure-Success-Exercises-Resilience-Successes/dp/1976283310",
+        "detailsUrl": "https://openlibrary.org/books/OL40082288M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1OsvIq5v_MOqmNhwQLfUrA-auRKmNMuwC"
     },
     {
@@ -735,7 +735,7 @@ const books = [
         "genre": "Self-Help, Business, Psychology",
         "description": "Explores mental habits and strategies that drive success in personal and professional life.",
         "coverImage": "images/peoplethink.jpg",
-        "detailsUrl": "https://www.amazon.com/How-Successful-People-Think-Your/dp/1599951681",
+        "detailsUrl": "https://openlibrary.org/books/OL24312536M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1bNS36tnfU7gRjcohTX1QtZHODPF58jRb"
     },
     {
@@ -753,7 +753,7 @@ const books = [
         "genre": "Self-Help, Psychology, Creativity",
         "description": "Offers techniques to cultivate creative thinking and develop a balanced, insightful mind.",
         "coverImage": "images/beautifulmind.jpg",
-        "detailsUrl": "https://www.amazon.com/How-Have-Beautiful-Mind-Edward/dp/0091894603",
+        "detailsUrl": "https://openlibrary.org/books/OL23117057M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1v5lms15KEoN_t_Fnl0gyya0ZvQMytI9p"
     },
     {
@@ -762,7 +762,7 @@ const books = [
         "genre": "Psychology, Communication, Self-Help",
         "description": "A guide to interpreting body language for improved interpersonal communication.",
         "coverImage": "images/book.jpg",
-        "detailsUrl": "https://www.amazon.com/How-Read-Person-Like-Book/dp/0671735578",
+        "detailsUrl": "https://openlibrary.org/books/OL9863980M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1RzmPkHYtoHgcoR13V-YKhHTpXpuB-UUp"
     },
     {
@@ -789,7 +789,7 @@ const books = [
         "genre": "Self-Help, Communication, Debate",
         "description": "Provides techniques and logical approaches to counter any argument effectively.",
         "coverImage": "images/argument.jpg",
-        "detailsUrl": "https://www.amazon.com/How-Win-Every-Argument-Abuse/dp/0826498949",
+        "detailsUrl": "https://openlibrary.org/books/OL48656798M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1I8FmPMkXrEmQ3TX1xzS0D5W_mcq_ij82"
     },
     {
@@ -807,7 +807,7 @@ const books = [
         "genre": "Self-Help, Psychology, Alternative",
         "description": "Explores hypnosis as a tool for personal transformation and self-improvement.",
         "coverImage": "images/hypnosis.webp",
-        "detailsUrl": "https://www.amazon.com/Hypnosis-Program-Self-Improvement-Changing-Self-Improvement/dp/156718359X",
+        "detailsUrl": "https://openlibrary.org/books/OL8004738M",
         "downloadUrl": ""
     },
     {
@@ -834,7 +834,7 @@ const books = [
         "genre": "Self-Help, Health, Spirituality",
         "description": "A beginner's guide to meditation techniques for improved mental and physical well-being.",
         "coverImage": "images/meditation.jpg",
-        "detailsUrl": "https://www.amazon.com/Meditation-Dummies-Stephan-Bodian/dp/1119251168",
+        "detailsUrl": "https://openlibrary.org/books/OL27222113M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1KwCu1nD8G646ICVgyOK2A8DO98TVJJyy"
     },
     {
@@ -843,7 +843,7 @@ const books = [
         "genre": "Self-Help, Psychology, Spirituality",
         "description": "Explores how harnessing the subconscious mind can unlock hidden potential and transform life.",
         "coverImage": "images/sub.webp",
-        "detailsUrl": "https://en.wikipedia.org/wiki/The_Power_of_Your_Subconscious_Mind",
+        "detailsUrl": "https://openlibrary.org/search?q=Power%20of%20The%20Subconscious%20Mind%20Joseph%20Murphy&language=eng",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1liCqvaVeIOeWrdrJAXroQHJMcNIIAyfx"
     },
     {
@@ -861,7 +861,7 @@ const books = [
         "genre": "Self-Help, Motivation, Personal Development",
         "description": "A motivational guide encouraging personal growth and the pursuit of success.",
         "coverImage": "images/top.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/See_You_at_the_Top",
+        "detailsUrl": "https://openlibrary.org/books/OL4698081M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1YETL9-bUOO-WkdcgIXP-zRThMtHZnfzv"
     },
     {
@@ -870,7 +870,7 @@ const books = [
         "genre": "Self-Help, Personal Development, Biography",
         "description": "Profiles of top experts offering insights and advice for personal growth.",
         "coverImage": "images/101.jpg",
-        "detailsUrl": "https://www.amazon.com/Self-Improvement-Experts-Improve-Their-Lives/dp/097456723X",
+        "detailsUrl": "https://openlibrary.org/search?q=Self-Improvement%20The%20Top%20101%20Experts&language=eng",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1Uki0QvlmxknprkG60r78jJKeiow__-s5"
     },
     {
@@ -879,7 +879,7 @@ const books = [
         "genre": "Self-Help, Spirituality, Psychology",
         "description": "Offers guidance on mindfulness and compassion to overcome life’s challenges.",
         "coverImage": "images/start.jpg",
-        "detailsUrl": "https://www.amazon.com/Start-Where-You-Are-Compassionate/dp/1590301420",
+        "detailsUrl": "https://openlibrary.org/books/OL21055401M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1SRCRqVirr7YmW2cILqHbtlG0_I-VB8KX"
     },
     {
@@ -897,7 +897,7 @@ const books = [
         "genre": "Self-Help, Young Adult, Personal Development",
         "description": "A practical guide for teens to develop habits for success and personal growth.",
         "coverImage": "images/7.jpg",
-        "detailsUrl": "https://www.amazon.com/Habits-Highly-Effective-Teens/dp/1476764662",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_Teens",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1OIY-zcajcNtvkLET8QKk6IgqKwn1-Gju"
     },
     {
@@ -915,7 +915,7 @@ const books = [
         "genre": "Self-Help, Psychology, Business",
         "description": "Identifies common cognitive biases and offers strategies to improve decision-making.",
         "coverImage": "images/thinking.jpg",
-        "detailsUrl": "https://www.amazon.com/Art-Thinking-Clearly-Better-Decisions/dp/0062219693",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Art_of_Thinking_Clearly",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1IytT5CcfDJJybQ_Vu6oHUzkvR5O9q5cU"
     },
     {
@@ -924,7 +924,7 @@ const books = [
         "genre": "Self-Help, Spirituality, Philosophy",
         "description": "Conversations on finding joy and meaning despite life’s inevitable challenges.",
         "coverImage": "images/joy.jpg",
-        "detailsUrl": "https://www.amazon.com/Book-Joy-Lasting-Happiness-Changing/dp/0399185046",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Book_of_Joy",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1YMzRRoeEvUlkleRUWhR5heX8dQxsvr4n"
     },
     {
@@ -933,7 +933,7 @@ const books = [
         "genre": "Self-Help, Communication, Psychology",
         "description": "Explains non-verbal cues and body language to improve everyday communication.",
         "coverImage": "images/thedefin.jpg",
-        "detailsUrl": "https://www.amazon.com/Definitive-Book-Body-Language/dp/0553804723",
+        "detailsUrl": "https://openlibrary.org/books/OL7850583M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1bI5jU0ZMDAecILyCFkaNl1MnXOVLq41n"
     },
     {
@@ -942,7 +942,7 @@ const books = [
         "genre": "Self-Help, Psychology, Inspirational",
         "description": "Encourages embracing imperfections to foster self-worth and authentic living.",
         "coverImage": "images/imperfect.jpg",
-        "detailsUrl": "https://www.amazon.com/Gifts-Imperfection-Think-Supposed-Embrace/dp/159285849X",
+        "detailsUrl": "https://openlibrary.org/books/OL24913849M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1vbgXINeSYQasybvJ22ZDkM_qs_Qu0n0C"
     },
     {
@@ -951,7 +951,7 @@ const books = [
         "genre": "Self-Help, Adventure, Inspirational",
         "description": "Inspires readers to pursue meaningful quests that lead to a fulfilling life.",
         "coverImage": "images/happiness.jpg",
-        "detailsUrl": "https://www.amazon.com/Happiness-Pursuit-Finding-Quest-Purpose/dp/0385348843",
+        "detailsUrl": "https://openlibrary.org/books/OL27170176M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1wHvwGpM2mOgyc9EuGSJAwF1n8qT1KmOg"
     },
     {
@@ -978,7 +978,7 @@ const books = [
         "genre": "Self-Help, Health, Science",
         "description": "Examines how time in nature boosts well-being, creativity, and overall health.",
         "coverImage": "images/nature.jpg",
-        "detailsUrl": "https://www.amazon.com/Nature-Fix-Happier-Healthier-Creative/dp/0393242714",
+        "detailsUrl": "https://openlibrary.org/books/OL27226516M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1SqA1yhGl_hH08b8hHy5ZAZiw6827VYRD"
     },
     {
@@ -1005,7 +1005,7 @@ const books = [
         "genre": "Spirituality, Self-Help, Philosophy",
         "description": "Guides readers to live in the present moment and achieve spiritual clarity.",
         "coverImage": "images/powerofnow.webp",
-        "detailsUrl": "https://www.amazon.com/Power-Now-Guide-Spiritual-Enlightenment/dp/1577314808",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Power_of_Now",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1BC-mGLMHh6zso03S9XoxRaOCOZ8LFMZ7"
     },
     {
@@ -1014,7 +1014,7 @@ const books = [
         "genre": "Self-Help, Psychology, Personal Development",
         "description": "Discusses the vital role of self-esteem in achieving success and personal fulfillment.",
         "coverImage": "images/selfesteem.jpg",
-        "detailsUrl": "https://www.amazon.com/Power-Self-Esteem-Inspiring-Important-Psychological/dp/1558742131",
+        "detailsUrl": "https://openlibrary.org/books/OL26419508M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1sY1b2DhOeQGzncDVVLK7Hir1tysIRDTy"
     },
     {
@@ -1023,7 +1023,7 @@ const books = [
         "genre": "Self-Help, Communication, Business",
         "description": "Provides simple techniques for improving public speaking and persuasive communication.",
         "coverImage": "images/quick.jpg",
-        "detailsUrl": "https://www.amazon.com/Quick-Easy-Way-Effective-Speaking/dp/0671724002",
+        "detailsUrl": "https://openlibrary.org/books/OL46943037M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=10pTlDudAFBFmQdelni4CRuXPM6zLlQaq"
     },
     {
@@ -1032,7 +1032,7 @@ const books = [
         "genre": "Self-Help, Psychology, Spirituality",
         "description": "Combines psychological insights with spiritual wisdom to encourage personal growth.",
         "coverImage": "images/road.jpg",
-        "detailsUrl": "https://www.amazon.com/Road-Less-Traveled-Timeless-Traditional/dp/0743243153",
+        "detailsUrl": "https://openlibrary.org/books/OL7927970M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1U-J0BYreewHvys8zqDrvK9glXLOPgoLp"
     },
     {
@@ -1041,7 +1041,7 @@ const books = [
         "genre": "Self-Help, Business, Personal Development",
         "description": "A classic guide to achieving wealth and success through the power of positive thinking.",
         "coverImage": "images/rich.jpg",
-        "detailsUrl": "https://en.wikipedia.org/wiki/Think_and_Grow_Rich?utm_source=chatgpt.com",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Think_and_Grow_Rich",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1RElPziqlqqGE3tScqVnBCS9CxQPkHE3U"
     },
     {
@@ -1050,7 +1050,7 @@ const books = [
         "genre": "Self-Help, Motivation, Personal Development",
         "description": "A motivational call to action encouraging proactive thinking and life changes.",
         "coverImage": "images/think.jpg",
-        "detailsUrl": "https://www.amazon.com/Think-Before-Its-Too-Late/dp/009192409X?utm_source=chatgpt.com",
+        "detailsUrl": "https://openlibrary.org/books/OL25008558M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1buQhAsSY6tGWVnKIHig7wyYHrumBxgjD"
     },
     {
@@ -1077,7 +1077,7 @@ const books = [
         "genre": "Self-Help, Psychology, Personal Development",
         "description": "Encourages self-reflection to understand and redefine one’s identity and purpose.",
         "coverImage": "images/who.jpg",
-        "detailsUrl": "https://www.amazon.com/s?k=Who+Do+You+Think+You+Are",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Who_Do_You_Think_You_Are%3F_(book)",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZciXFCyzl5OCKDb80u7LvJqyO_uy5kJn"
     },
     {
@@ -1095,7 +1095,7 @@ const books = [
         "genre": "Self-Help, Personal Development, Motivation",
         "description": "A blunt, humorous guide to overcoming self-doubt and achieving personal success.",
         "coverImage": "images/badass.jpg",
-        "detailsUrl": "https://www.amazon.com/You-Are-Badass-Doubting-Greatness/dp/0762447699",
+        "detailsUrl": "https://openlibrary.org/books/OL25672551M",
         "downloadUrl": "https://drive.google.com/uc?export=download&id=1osXVs73-ixGkzeNzaWPpuf8uZtQ4VDaa"
     },
     {
@@ -1104,7 +1104,7 @@ const books = [
         "genre": "Business, Motivation",
         "description": "A beginner-friendly coding book that teaches kids how to build browser-based 3D games and interactive worlds using real JavaScript.",
         "coverImage": "images/cheese.jpg",
-        "detailsUrl": "https://www.oreilly.com/library/view/3d-game-programming/9781941222430/",
+        "detailsUrl": "https://openlibrary.org/books/OL26838552M",
         "downloadUrl": "https://drive.google.com/file/d/1WmYHj5JRE2L0vKZXtUH0XkjcTDVxwhsN/view?usp=drivesdk"
     },
     {
@@ -1122,7 +1122,7 @@ const books = [
         "genre": "Young Adult",
         "description": "13-year-old Salamanca \"Sal\" Tree Hiddle taking a cross-country road trip with her grandparents from Ohio to Lewiston, Idaho, to reach her mother's grave by her birthday.",
         "coverImage": "images/cheese.jpg",
-        "detailsUrl": "https://www.goodreads.com/book/show/742238.Walk_Two_Moons",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Walk_Two_Moons",
         "downloadUrl": "https://drive.google.com/file/d/1adhndbp8UC4h5bW7jg5drh31jNEk9cJU/view?usp=drivesdk"
     },
     {
@@ -1158,7 +1158,7 @@ const books = [
         "genre": "Education",
         "description": "About twelve billion years ago an unimaginably violent explosion occurred.",
         "coverImage": "https://covers.openlibrary.org/b/id/179528-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5843079W",
+        "detailsUrl": "https://openlibrary.org/search?q=Philosophy%20Stephen%20Law&language=eng",
         "downloadUrl": ""
     },
     {
@@ -1167,7 +1167,7 @@ const books = [
         "genre": "Education",
         "description": "A education book by Paul Kleinman, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/13017262-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL21059472W",
+        "detailsUrl": "https://openlibrary.org/books/OL28508676M",
         "downloadUrl": ""
     },
     {
@@ -1176,7 +1176,7 @@ const books = [
         "genre": "Education",
         "description": "IF YOU look at a map of Europe you will observe that Greece is a skeleton-like hand stretching its crooked fingers out into the Mediterranean Sea.",
         "coverImage": "https://covers.openlibrary.org/b/id/405360-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1073898W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Story_of_Philosophy",
         "downloadUrl": ""
     },
     {
@@ -1185,7 +1185,7 @@ const books = [
         "genre": "Education",
         "description": "Philosophy is a singularly expansive enterprise, a fascinating outgrowth of a human nature that demands we question who and why we are.",
         "coverImage": "https://covers.openlibrary.org/b/id/123169-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1851027W",
+        "detailsUrl": "https://openlibrary.org/books/OL780709M",
         "downloadUrl": ""
     },
     {
@@ -1194,7 +1194,7 @@ const books = [
         "genre": "Education, Self-Help",
         "description": "\"Socrates famously said that the unconsidered life is not worth living. As the phrase suggests, the 'considered life' is a life enriched by thinking about things that are important -- values, aims, society, the enemies of human flourishing, and the meanings...",
         "coverImage": "https://covers.openlibrary.org/b/id/10309417-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2628823W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Meaning_of_Things",
         "downloadUrl": ""
     },
     {
@@ -1203,7 +1203,7 @@ const books = [
         "genre": "Education, Self-Help",
         "description": "Knowledge is a great treasure, but there is one thing higher than knowledge, and that is understanding.",
         "coverImage": "https://covers.openlibrary.org/b/id/501746-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2628836W",
+        "detailsUrl": "https://openlibrary.org/books/OL7988571M",
         "downloadUrl": ""
     },
     {
@@ -1212,7 +1212,7 @@ const books = [
         "genre": "Self-Help",
         "description": "A self-help book by Rhonda Byrne, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/13904798-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20036137W",
+        "detailsUrl": "https://openlibrary.org/books/OL27216177M",
         "downloadUrl": ""
     },
     {
@@ -1221,7 +1221,7 @@ const books = [
         "genre": "Education",
         "description": "A education book by Julia Lupton Skalka, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/809264-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2689783W",
+        "detailsUrl": "https://openlibrary.org/books/OL8672852M",
         "downloadUrl": ""
     },
     {
@@ -1230,7 +1230,7 @@ const books = [
         "genre": "Psychology",
         "description": "A psychology book by Linda Goodman, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/6979281-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL4791464W",
+        "detailsUrl": "https://openlibrary.org/search?q=Relationship%20Signs%20Linda%20Goodman&language=eng",
         "downloadUrl": ""
     },
     {
@@ -1239,7 +1239,7 @@ const books = [
         "genre": "Psychology",
         "description": "A psychology book by Benjamin B. Lahey, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/5028032-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL3371326W",
+        "detailsUrl": "https://openlibrary.org/books/OL9968502M",
         "downloadUrl": ""
     },
     {
@@ -1248,7 +1248,7 @@ const books = [
         "genre": "Psychology",
         "description": "A psychology book by Spencer A. Rathus, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/7046066-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2035732W",
+        "detailsUrl": "https://openlibrary.org/books/OL4114853M",
         "downloadUrl": ""
     },
     {
@@ -1257,7 +1257,7 @@ const books = [
         "genre": "Young Adult, Romance, Fiction",
         "description": "The story of a teenage girl who's literally allergic to the outside world. When a new family moves in next door, she begins a complicated romance that challenges everything she's ever known.",
         "coverImage": "https://covers.openlibrary.org/b/id/8140499-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17843967W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Everything,_Everything_(novel)",
         "downloadUrl": ""
     },
     {
@@ -1266,7 +1266,7 @@ const books = [
         "genre": "Self-Help, Psychology",
         "description": "Do you want to be more successful at work? Do you want to improve your chances of promotion? Do you want to get on better with your colleagues? Daniel Goleman draws on unparalleled access to business leaders around the world and the thorough research that is...",
         "coverImage": "https://covers.openlibrary.org/b/id/6426034-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1878297W",
+        "detailsUrl": "https://openlibrary.org/books/OL28951595M",
         "downloadUrl": ""
     },
     {
@@ -1275,7 +1275,7 @@ const books = [
         "genre": "Self-Help",
         "description": "This is the handbook to the greatest power in the universe - The Power to have everything you want. Without The Power, you would not have been born. Without The Power, there wouldn't be a single.human being in the planet.",
         "coverImage": "https://covers.openlibrary.org/b/id/6460802-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15344147W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Power_(self-help_book)",
         "downloadUrl": ""
     },
     {
@@ -1284,7 +1284,7 @@ const books = [
         "genre": "Self-Help, Psychology",
         "description": "No matter your goals, Atomic Habits offers a proven framework for improving every day. James Clear, one of the world's leading experts on habit formation, reveals practical strategies that will teach you exactly how to form good habits, break bad ones, and...",
         "coverImage": "images/atomichabits.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17930368W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Atomic_Habits",
         "downloadUrl": ""
     },
     {
@@ -1293,7 +1293,7 @@ const books = [
         "genre": "Self-Help",
         "description": "\"Existe algo especial en ti. Naciste para ser y hacer algo que ninguno de los otros siete mil milliones de nosotros puede ser o hacer. Hay una a vida que estás llamado a vivir; hay una jornada que estás llamado a emprender. Este libro trata sobre esa jornada.",
         "coverImage": "https://covers.openlibrary.org/b/id/10658516-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19972738W",
+        "detailsUrl": "https://openlibrary.org/books/OL28226818M",
         "downloadUrl": ""
     },
     {
@@ -1302,7 +1302,7 @@ const books = [
         "genre": "Self-Help",
         "description": "A self-help book by Steve Harvey, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/14297738-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL21103089W",
+        "detailsUrl": "https://openlibrary.org/books/OL37403217M",
         "downloadUrl": ""
     },
     {
@@ -1311,7 +1311,7 @@ const books = [
         "genre": "Self-Help",
         "description": "A self-help book by Richard Templar, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/2347132-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5734327W",
+        "detailsUrl": "https://openlibrary.org/books/OL10288178M",
         "downloadUrl": ""
     },
     {
@@ -1320,7 +1320,7 @@ const books = [
         "genre": "Education",
         "description": "Aus Factfulness spricht meint seine, so als hätte ich es alleine verfasst, und es erzählt viele Geschichten aus meinem Leben.",
         "coverImage": "https://covers.openlibrary.org/b/id/8186237-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17877260W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Factfulness",
         "downloadUrl": ""
     },
     {
@@ -1329,7 +1329,7 @@ const books = [
         "genre": "Self-Help",
         "description": "Fragments of a Great Secret have been found in the oral traditions, in literature, in religions and philosophies throughout the centuries.",
         "coverImage": "https://covers.openlibrary.org/b/id/845815-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15839737W",
+        "detailsUrl": "https://openlibrary.org/books/OL62577750M",
         "downloadUrl": ""
     },
     {
@@ -1338,7 +1338,7 @@ const books = [
         "genre": "Self-Help",
         "description": "A self-help book by Rhonda Byrne, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/7239250-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16362526W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Magic_(book)",
         "downloadUrl": ""
     },
     {
@@ -1347,7 +1347,7 @@ const books = [
         "genre": "Psychology",
         "description": "Examines cutting edge theories on the science of emotion and interviews with people presumed to be \"happy\" to investigate where happiness comes from, why humans need it so much, and what it has to do with the human brain.",
         "coverImage": "https://covers.openlibrary.org/b/id/11732445-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19745207W",
+        "detailsUrl": "https://openlibrary.org/books/OL26958272M",
         "downloadUrl": ""
     },
     {
@@ -1356,7 +1356,7 @@ const books = [
         "genre": "Self-Help, Psychology",
         "description": "Argues that all human beings have the power within them to overcome predisposed beliefs and habits to make significant changes in one's life, and provides step-by-step tools to make such changes using understandings between science and spirituality.",
         "coverImage": "https://covers.openlibrary.org/b/id/11348192-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16215950W",
+        "detailsUrl": "https://openlibrary.org/books/OL58608015M",
         "downloadUrl": ""
     },
     {
@@ -1365,7 +1365,7 @@ const books = [
         "genre": "Self-Help",
         "description": "A self-help book by Norman Vincent Peale, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/14937902-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL11689349W",
+        "detailsUrl": "https://openlibrary.org/books/OL22028618M",
         "downloadUrl": ""
     },
     {
@@ -1374,7 +1374,7 @@ const books = [
         "genre": "Self-Help",
         "description": "A self-help book by Dale Carnegie, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/13512491-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL34774207W",
+        "detailsUrl": "https://openlibrary.org/books/OL47124767M",
         "downloadUrl": ""
     },
     {
@@ -1383,7 +1383,7 @@ const books = [
         "genre": "Self-Help",
         "description": "A self-help book by Jack Canfield, Mark Victor Hansen, et al., available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/works/OL25147656W",
+        "detailsUrl": "https://openlibrary.org/books/OL33464101M",
         "downloadUrl": ""
     },
     {
@@ -1392,7 +1392,7 @@ const books = [
         "genre": "Self-Help",
         "description": "This book is full of short stories about real teen oriented events. There are topics such as eating disorders, death, love, bullying, divorce, dates, etc. All these stories seem to have some sort of moral at the ending, however not all endings are perfect.",
         "coverImage": "https://covers.openlibrary.org/b/id/6605048-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15393455W",
+        "detailsUrl": "https://openlibrary.org/books/OL24370501M",
         "downloadUrl": ""
     },
     {
@@ -1401,7 +1401,7 @@ const books = [
         "genre": "Self-Help",
         "description": "Once upon a time, untold ages ago, men and women were peaceful partners in a hostile and dangerous world.",
         "coverImage": "https://covers.openlibrary.org/b/id/40219-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL263482W",
+        "detailsUrl": "https://openlibrary.org/books/OL28374907M",
         "downloadUrl": ""
     },
     {
@@ -1410,7 +1410,7 @@ const books = [
         "genre": "Self-Help",
         "description": "Robbins and McClendon here provide the inspiration and tools to help African American readers overcome any societal/personal roadblocks and cultural conditioning that might keep them from enjoying the life of their dreams.",
         "coverImage": "https://covers.openlibrary.org/b/id/4166860-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2715466W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Unlimited_Power_(book)",
         "downloadUrl": ""
     },
     {
@@ -1419,7 +1419,7 @@ const books = [
         "genre": "Self-Help",
         "description": "As publisher of SUCCESS magazine, author Darren Hardy has heard it all, seen it all, and tried most of it. This book reveals the core principles that drive success.",
         "coverImage": "https://covers.openlibrary.org/b/id/7115046-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16118274W",
+        "detailsUrl": "https://openlibrary.org/books/OL27195681M",
         "downloadUrl": ""
     },
     {
@@ -1428,7 +1428,7 @@ const books = [
         "genre": "Self-Help, Psychology",
         "description": "A self-help book by Sharon Jones, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/7721274-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17509768W",
+        "detailsUrl": "https://openlibrary.org/books/OL33019072M",
         "downloadUrl": ""
     },
     {
@@ -1437,7 +1437,7 @@ const books = [
         "genre": "Self-Help",
         "description": "This book is about self sabotage. Why we do it, when we do it, and how to stop doing it-for good. Coexisting but conflicting needs create self-sabotaging behaviors. This is why we resist efforts to change, often until they feel completely futile.",
         "coverImage": "images/themountainisyou.webp",
-        "detailsUrl": "https://openlibrary.org/works/OL25436364W",
+        "detailsUrl": "https://openlibrary.org/books/OL47766934M",
         "downloadUrl": ""
     },
     {
@@ -1446,7 +1446,7 @@ const books = [
         "genre": "Self-Help",
         "description": "A collection of more than 45 short pieces on healing and personal change by the author of 101 Essays That Will Change the Way You Think.",
         "coverImage": "https://covers.openlibrary.org/b/id/15000579-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL26085514W",
+        "detailsUrl": "https://openlibrary.org/search?q=This%20Is%20How%20You%20Heal%20Brianna%20Wiest&language=eng",
         "downloadUrl": ""
     },
     {
@@ -1455,7 +1455,7 @@ const books = [
         "genre": "Self-Help",
         "description": "A self-help book by Brian Tracy, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/works/OL27237602W",
+        "detailsUrl": "https://openlibrary.org/search?q=No%20Excuses%20The%20Power%20of%20Self-Discipline%20Brian%20Tracy&language=eng",
         "downloadUrl": ""
     },
     {
@@ -1464,7 +1464,7 @@ const books = [
         "genre": "Self-Help, Psychology",
         "description": "A self-help book by Vex King, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/11549145-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL24788940W",
+        "detailsUrl": "https://openlibrary.org/books/OL34706528M",
         "downloadUrl": ""
     },
     {
@@ -1473,7 +1473,7 @@ const books = [
         "genre": "Education",
         "description": "The Ethics, Demonstrated in Geometrical Order, usually known as the Ethics, is a philosophical treatise written in Latin by Baruch Spinoza and was first published posthumously in 1677.",
         "coverImage": "https://covers.openlibrary.org/b/id/15275326-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL40673804W",
+        "detailsUrl": "https://openlibrary.org/books/OL55291443M",
         "downloadUrl": ""
     },
     {
@@ -1482,7 +1482,7 @@ const books = [
         "genre": "Self-Help",
         "description": "When you have a problem, one that is especially difficult and baffling, perhaps terribly discouraging, there is one basic principle to apply and keep on applying.",
         "coverImage": "https://covers.openlibrary.org/b/id/11030442-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2917248W",
+        "detailsUrl": "https://openlibrary.org/books/OL5423351M",
         "downloadUrl": ""
     },
     {
@@ -1491,7 +1491,7 @@ const books = [
         "genre": "Self-Help",
         "description": "Piero Ferrucci warns against the dangers of \"global cooling.\" As the pace of living grows faster and the impact of new technologies more insistent, communications become hurried and impersonal. The drive for profit overrides the heart.",
         "coverImage": "https://covers.openlibrary.org/b/id/1952251-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2296931W",
+        "detailsUrl": "https://openlibrary.org/books/OL8816604M",
         "downloadUrl": ""
     },
     {
@@ -1500,7 +1500,7 @@ const books = [
         "genre": "Psychology, Self-Help",
         "description": "A psychology book by Kam Knight, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/11064971-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL24461728W",
+        "detailsUrl": "https://openlibrary.org/books/OL32402843M",
         "downloadUrl": ""
     },
     {
@@ -1509,7 +1509,7 @@ const books = [
         "genre": "Self-Help, Psychology",
         "description": "Do you ever think you’re the only one making any sense? Or tried to reason with your partner with disastrous results? Do long, rambling answers drive you crazy? Or does your colleague’s abrasive manner rub you the wrong way? You are not alone.",
         "coverImage": "images/surroundedbyphsycopaths.webp",
-        "detailsUrl": "https://openlibrary.org/works/OL20806514W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Surrounded_by_Idiots",
         "downloadUrl": ""
     },
     {
@@ -1518,7 +1518,7 @@ const books = [
         "genre": "Self-Help",
         "description": "Talking is like playing golf, driving a car, or owning a store-the more you do it, the better you get at it, and the more fun you have doing it.",
         "coverImage": "https://covers.openlibrary.org/b/id/5397900-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14933020W",
+        "detailsUrl": "https://openlibrary.org/books/OL7707825M",
         "downloadUrl": ""
     },
     {
@@ -1527,7 +1527,7 @@ const books = [
         "genre": "Self-Help",
         "description": "“You’ll not only break the ice, you’ll melt it away with your new skills.” — Larry King“The lost art of verbal communication may be revitalized by Leil Lowndes.” — Harvey McKay, author of “How to Swim with the Sharks Without Being Eaten Alive”What is that...",
         "coverImage": "https://covers.openlibrary.org/b/id/58950-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1874705W",
+        "detailsUrl": "https://openlibrary.org/books/OL56423697M",
         "downloadUrl": ""
     },
     {
@@ -1536,7 +1536,7 @@ const books = [
         "genre": "Education",
         "description": "A education book by Seth M. Scheiner & Tilden G. Edelstein, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/8365792-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL6608666W",
+        "detailsUrl": "https://openlibrary.org/books/OL5185898M",
         "downloadUrl": ""
     },
     {
@@ -1545,7 +1545,7 @@ const books = [
         "genre": "Education",
         "description": "The Egyptian delegation to the Eight International Congress of Orientalists, held in Stockholm in the summer of 1889, travelled to Sweden via Paris and paused there to visit the World Exhibition.",
         "coverImage": "https://covers.openlibrary.org/b/id/324840-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL4086356W",
+        "detailsUrl": "https://openlibrary.org/books/OL7709649M",
         "downloadUrl": ""
     },
     {
@@ -1554,7 +1554,7 @@ const books = [
         "genre": "Education",
         "description": "A education book by Henley & Bolster, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/search?q=Is%20Assessment%20Puzzling%20You%3F%20...%20Rubric%20Solutions%20Henley%20%26%20Bolster",
+        "detailsUrl": "https://openlibrary.org/search?q=Is%20Assessment%20Puzzling%20You%3F%20...%20Rubric%20Solutions%20Henley%20%26%20Bolster&language=eng",
         "downloadUrl": ""
     },
     {
@@ -1563,7 +1563,7 @@ const books = [
         "genre": "Self-Help",
         "description": "Nicolas Fouquet, Louis XIV's finance minister in the first years of his reign, was a generous man who loved lavish parties, pretty women, and poetry.",
         "coverImage": "https://covers.openlibrary.org/b/id/6424160-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1968368W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_48_Laws_of_Power",
         "downloadUrl": ""
     },
     {
@@ -1572,7 +1572,7 @@ const books = [
         "genre": "Self-Help, Psychology",
         "description": "A ces questions, et à bien d'autres, Allan et Barbara Pease apportent des réponses inédites basées sur une combinaison unique : l'expérience d'un mari et d'une épouse, une expérience fondée sur une observation professionnelle des relations humaines, et un...",
         "coverImage": "https://covers.openlibrary.org/b/id/527967-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5847081W",
+        "detailsUrl": "https://openlibrary.org/books/OL25565715M",
         "downloadUrl": ""
     },
     {
@@ -1581,7 +1581,7 @@ const books = [
         "genre": "Self-Help, Psychology",
         "description": "Social scientist Brené Brown, PhD, LMSW, has sparked a global conversation about the experiences that bring meaning to our lives -- experiences of courage, vulnerability, love, belonging, shame, and empathy.",
         "coverImage": "https://covers.openlibrary.org/b/id/10622785-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19712864W",
+        "detailsUrl": "https://openlibrary.org/books/OL26926001M",
         "downloadUrl": ""
     },
     {
@@ -1590,7 +1590,7 @@ const books = [
         "genre": "Psychology",
         "description": "A psychology book by Lynda Madison, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/7612953-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17455361W",
+        "detailsUrl": "https://openlibrary.org/books/OL26040092M",
         "downloadUrl": ""
     },
     {
@@ -1599,7 +1599,7 @@ const books = [
         "genre": "Memoir, Education",
         "description": "A memoir book by Milton Meltzer & Stephen Alcorn, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/14812042-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15110946W",
+        "detailsUrl": "https://openlibrary.org/books/OL1090378M",
         "downloadUrl": ""
     },
     {
@@ -1608,7 +1608,7 @@ const books = [
         "genre": "Education",
         "description": "When Henri Dunant arrived home from the battle of Solferino in June 1859, full of disgust and pity at the treatment of wounded soldiers, Geneva was a small, pious, scholarly city, where people lived modestly and regarded themselves as enlightened...",
         "coverImage": "https://covers.openlibrary.org/b/id/181987-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2821562W",
+        "detailsUrl": "https://openlibrary.org/books/OL9387750M",
         "downloadUrl": ""
     },
     {
@@ -1617,7 +1617,7 @@ const books = [
         "genre": "Education",
         "description": "A education book by Galal Amin, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/1054641-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1611201W",
+        "detailsUrl": "https://openlibrary.org/books/OL3980005M",
         "downloadUrl": ""
     },
     {
@@ -1626,7 +1626,7 @@ const books = [
         "genre": "Self-Help",
         "description": "Steve Harvey, the host of the nationally syndicated Steve Harvey Morning Show, can't count the number of impressive women he's met over the years, whether it's through the \"Strawberry Letters\" segment of his program or while on tour for his comedy shows.",
         "coverImage": "https://covers.openlibrary.org/b/id/6298109-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14954267W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Act_Like_a_Lady,_Think_Like_a_Man",
         "downloadUrl": ""
     },
     {
@@ -1635,7 +1635,7 @@ const books = [
         "genre": "Memoir",
         "description": "A memoir book by W. L. George, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/10762675-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19678322W",
+        "detailsUrl": "https://openlibrary.org/books/OL26894997M",
         "downloadUrl": ""
     },
     {
@@ -1644,7 +1644,7 @@ const books = [
         "genre": "Education",
         "description": "A education book by Thomas E. Patterson, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/1083909-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1947250W",
+        "detailsUrl": "https://openlibrary.org/books/OL374264M",
         "downloadUrl": ""
     },
     {
@@ -1653,7 +1653,7 @@ const books = [
         "genre": "Classic, Education",
         "description": "A classic book by Niccolò Machiavelli, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/6603635-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15958W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Prince",
         "downloadUrl": ""
     },
     {
@@ -1662,7 +1662,7 @@ const books = [
         "genre": "Memoir, Education",
         "description": "A memoir book by Bonnie Bader, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/8219960-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2670107W",
+        "detailsUrl": "https://openlibrary.org/books/OL17989837M",
         "downloadUrl": ""
     },
     {
@@ -1671,7 +1671,7 @@ const books = [
         "genre": "Education",
         "description": "A education book by Sean Lang, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/search?q=Nazi%20Foreign%20Policy%201933%E2%80%9339%20Sean%20Lang",
+        "detailsUrl": "https://openlibrary.org/books/OL28414901M",
         "downloadUrl": ""
     },
     {
@@ -1680,7 +1680,7 @@ const books = [
         "genre": "Education",
         "description": "A education book by Fidel Castro, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/works/OL10498749W",
+        "detailsUrl": "https://openlibrary.org/books/OL13709486M",
         "downloadUrl": ""
     },
     {
@@ -1689,7 +1689,7 @@ const books = [
         "genre": "Classic, Education",
         "description": "A classic book by Alexis de Tocqueville, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/13281409-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL32342092W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Democracy_in_America",
         "downloadUrl": ""
     },
     {
@@ -1698,7 +1698,7 @@ const books = [
         "genre": "Self-Help",
         "description": "Does school prepare children for the real world?",
         "coverImage": "https://covers.openlibrary.org/b/id/8315302-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2010879W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Rich_Dad_Poor_Dad",
         "downloadUrl": ""
     },
     {
@@ -1707,7 +1707,7 @@ const books = [
         "genre": "Self-Help",
         "description": "A self-help book by Robert T. Kiyosaki, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/11876411-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19948076W",
+        "detailsUrl": "https://openlibrary.org/books/OL27128456M",
         "downloadUrl": ""
     },
     {
@@ -1716,7 +1716,7 @@ const books = [
         "genre": "Classic, Education",
         "description": "Изкуството на войната е жизненоважно за държавата.",
         "coverImage": "https://covers.openlibrary.org/b/id/4849549-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL244537W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Art_of_War",
         "downloadUrl": ""
     },
     {
@@ -1725,7 +1725,7 @@ const books = [
         "genre": "Classic, Education",
         "description": "THERE was recently a rather serious difference of opinion between that great expert in the art of government, His Invincible Majesty, King Henry the Eighth of England, and His Serene Highness, Prince Charles of Castile.",
         "coverImage": "https://covers.openlibrary.org/b/id/7222976-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15366912W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Utopia_(book)",
         "downloadUrl": ""
     },
     {
@@ -1734,7 +1734,7 @@ const books = [
         "genre": "Memoir",
         "description": "In the spirit of Steve Jobs and Moneyball, Elon Musk is both an illuminating and authorized look at the extraordinary life of one of Silicon Valley's most exciting, unpredictable, and ambitious entrepreneurs -- a real-life Tony Stark -- and a fascinating...",
         "coverImage": "https://covers.openlibrary.org/b/id/8463846-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17184556W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Elon_Musk:_Tesla,_SpaceX,_and_the_Quest_for_a_Fantastic_Future",
         "downloadUrl": ""
     },
     {
@@ -1743,7 +1743,7 @@ const books = [
         "genre": "Education",
         "description": "It is still midmorning in Malawi when we arrive at a small village, Nthandire, about an hour outside of Lilongwe, the capital.",
         "coverImage": "https://covers.openlibrary.org/b/id/452515-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL3849705W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_End_of_Poverty",
         "downloadUrl": ""
     },
     {
@@ -1752,7 +1752,7 @@ const books = [
         "genre": "Education",
         "description": "A education book by Richard Pierre Claude & Burns H. Weston, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/11649367-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16483728W",
+        "detailsUrl": "https://openlibrary.org/books/OL8004602M",
         "downloadUrl": ""
     },
     {
@@ -1761,7 +1761,7 @@ const books = [
         "genre": "Self-Help",
         "description": "Do you ever wonder where your day went? Or daydream about activities you'll get to \"someday\"? Knapp and Zeratsky share their tactics for a four-step daily framework that you can use to systematically re-design your days. Highlight, Laser, Energize, Reflect.",
         "coverImage": "https://covers.openlibrary.org/b/id/14179816-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19751640W",
+        "detailsUrl": "https://openlibrary.org/books/OL26964687M",
         "downloadUrl": ""
     },
     {
@@ -1770,7 +1770,7 @@ const books = [
         "genre": "Education",
         "description": "IN combating terror, America can no longer depend on its conventional military superiority and the use of sophisticated technology. We are fighting guerrilla wars, against insurgents hidden in remote regions, often deep among the local population.",
         "coverImage": "https://covers.openlibrary.org/b/id/167925-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2981464W",
+        "detailsUrl": "https://openlibrary.org/books/OL24270846M",
         "downloadUrl": ""
     },
     {
@@ -1779,7 +1779,7 @@ const books = [
         "genre": "Education",
         "description": "The large gray van, its windows tinted to block the glances of the curious, pulled away from the Decatur Airport, heading toward Route 105.",
         "coverImage": "https://covers.openlibrary.org/b/id/527637-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL3750127W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Informant_(book)",
         "downloadUrl": ""
     },
     {
@@ -1788,7 +1788,7 @@ const books = [
         "genre": "Education",
         "description": "A education book by Julian Cohen & James Kay, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/2557238-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL9350482W",
+        "detailsUrl": "https://openlibrary.org/books/OL22103210M",
         "downloadUrl": ""
     },
     {
@@ -1797,7 +1797,7 @@ const books = [
         "genre": "Education",
         "description": "A education book by Wendy Conklin, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/9070408-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20402670W",
+        "detailsUrl": "https://openlibrary.org/books/OL49518139M",
         "downloadUrl": ""
     },
     {
@@ -1806,7 +1806,7 @@ const books = [
         "genre": "Self-Help",
         "description": "If you're like most kids, you have very mixed feelings about school.",
         "coverImage": "https://covers.openlibrary.org/b/id/796368-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2655661W",
+        "detailsUrl": "https://openlibrary.org/books/OL1077864M",
         "downloadUrl": ""
     },
     {
@@ -1815,7 +1815,7 @@ const books = [
         "genre": "Education",
         "description": "A education book by C. M. Charles, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/138194-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2661082W",
+        "detailsUrl": "https://openlibrary.org/books/OL2031202M",
         "downloadUrl": ""
     },
     {
@@ -1824,7 +1824,7 @@ const books = [
         "genre": "Education",
         "description": "This classic book is widely used by teachers at all levels, from novice to expert. It provides a solid foundation for recruitment and hiring, mentoring, coaching, and teacher evaluation.",
         "coverImage": "https://covers.openlibrary.org/b/id/660900-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2003653W",
+        "detailsUrl": "https://openlibrary.org/books/OL24249660M",
         "downloadUrl": ""
     },
     {
@@ -1833,7 +1833,7 @@ const books = [
         "genre": "Memoir, Psychology",
         "description": "The last class of my old professor's life took place once a week in his house, by a window in the study where he could watch a small hibiscus plant shed its pink leaves.",
         "coverImage": "https://covers.openlibrary.org/b/id/12560417-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1822313W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Tuesdays_with_Morrie",
         "downloadUrl": ""
     },
     {
@@ -1842,7 +1842,7 @@ const books = [
         "genre": "Education",
         "description": "Taking into account current sociological theory and current statistics, we bring the teacher a sociology program that gives the student the tools they need to discover the meaning behind behavior.",
         "coverImage": "https://covers.openlibrary.org/b/id/5306454-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL270982W",
+        "detailsUrl": "https://openlibrary.org/books/OL9945554M",
         "downloadUrl": ""
     },
     {
@@ -1851,7 +1851,7 @@ const books = [
         "genre": "Education, Classic",
         "description": "A education book by Humphrey Carpenter & Mari Prichard, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/116960-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL756258W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Oxford_Companion_to_Children%27s_Literature",
         "downloadUrl": ""
     },
     {
@@ -1860,7 +1860,7 @@ const books = [
         "genre": "Education, Classic",
         "description": "A education book by Donald McQuade, Robert Atwan, Martha Banta, Justin Kaplan, David Minter, Cecelia Tichi & Helen Vendler (Eds.), available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/3806263-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15160799W",
+        "detailsUrl": "https://openlibrary.org/books/OL780902M",
         "downloadUrl": ""
     },
     {
@@ -1869,7 +1869,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "Consumed by a stream of dark thoughts and worries that she can't turn off, a girl coping with Purely-Obsessional OCD learns to accept herself and take control of her life through her experiences in poetry club.",
         "coverImage": "https://covers.openlibrary.org/b/id/8861320-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20002259W",
+        "detailsUrl": "https://openlibrary.org/books/OL27182358M",
         "downloadUrl": ""
     },
     {
@@ -1878,7 +1878,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "A classic book by Walt Whitman, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/929356-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16394W",
+        "detailsUrl": "https://openlibrary.org/books/OL814936M",
         "downloadUrl": ""
     },
     {
@@ -1887,7 +1887,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "A classic book by Stephen Crane, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/717689-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20807W",
+        "detailsUrl": "https://openlibrary.org/books/OL22048735M",
         "downloadUrl": ""
     },
     {
@@ -1896,7 +1896,7 @@ const books = [
         "genre": "Drama, Romance",
         "description": "The book is divided into four chapters, each chapter serves a different purpose. They deal with different pains; heal different heartaches.",
         "coverImage": "https://covers.openlibrary.org/b/id/8743595-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17606111W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Milk_and_Honey_(poetry_collection)",
         "downloadUrl": ""
     },
     {
@@ -1905,7 +1905,7 @@ const books = [
         "genre": "Drama",
         "description": "This volume presents the full range of Reynolds Price's poetic accomplishment over the past thirty-six years. His first three collections are brought together in their entirety; and a masterful new collection, The Unaccountable Worth of the World, is...",
         "coverImage": "https://covers.openlibrary.org/b/id/6799239-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15835397W",
+        "detailsUrl": "https://openlibrary.org/books/OL1012469M",
         "downloadUrl": ""
     },
     {
@@ -1914,7 +1914,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "Contains: Spring Storm Not About Nightingales Battle of Angels I Rise in Flame, Cried the Phoenix From 27 Wagons Full of Cotton (1946) 27 Wagons Full of Cotton The Lady of Larkspur Lotion The Last of My Solid Gold Watches Portrait of a Madonna Auto-da-Fé Lord...",
         "coverImage": "https://covers.openlibrary.org/b/id/9176067-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15077942W",
+        "detailsUrl": "https://openlibrary.org/books/OL6781906M",
         "downloadUrl": ""
     },
     {
@@ -1923,7 +1923,7 @@ const books = [
         "genre": "Horror, Young Adult, Adventure",
         "description": "Despite her friend's warning, Rachel is excited to attend Brendan Fear's birthday party at his family's estate on mysterious Fear Island, but soon someone introduces a game of murder and all of the guests are in danger.",
         "coverImage": "https://covers.openlibrary.org/b/id/7313236-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17073311W",
+        "detailsUrl": "https://openlibrary.org/search?q=Party%20Games%20(Fear%20Street)%20R.%20L.%20Stine&language=eng",
         "downloadUrl": ""
     },
     {
@@ -1932,7 +1932,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "Set during World War II, a troubled father and son know that a second son will never return from the war, even though the mother believes her missing boy will soon come home.",
         "coverImage": "https://covers.openlibrary.org/b/id/9184453-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL66338W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/All_My_Sons",
         "downloadUrl": ""
     },
     {
@@ -1941,7 +1941,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "In Salem, Massachusetts, a dozen teen-age girls and a black slave woman are caught dancing in the woods around a bubbling cauldron.",
         "coverImage": "https://covers.openlibrary.org/b/id/8431392-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL66347W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Crucible",
         "downloadUrl": ""
     },
     {
@@ -1950,7 +1950,7 @@ const books = [
         "genre": "Adventure, Fiction",
         "description": "A doctor takes on powerful men whose greed threatens his town with typhoid and ecological disaster. One rogue is a mine owner, the other a rancher. Dr.",
         "coverImage": "https://covers.openlibrary.org/b/id/3862299-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL26775W",
+        "detailsUrl": "https://openlibrary.org/books/OL346363M",
         "downloadUrl": ""
     },
     {
@@ -1959,7 +1959,7 @@ const books = [
         "genre": "Fiction, Adventure",
         "description": "\"Man,\" said Terl, \"is an endangered species.\"",
         "coverImage": "https://covers.openlibrary.org/b/id/866572-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8065187W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Battlefield_Earth_(novel)",
         "downloadUrl": ""
     },
     {
@@ -1968,7 +1968,7 @@ const books = [
         "genre": "Fiction",
         "description": "A fiction book by Jon Symon, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/search?q=The%20Day%20After%20Tomorrow%20Jon%20Symon",
+        "detailsUrl": "https://openlibrary.org/search?q=The%20Day%20After%20Tomorrow%20Jon%20Symon&language=eng",
         "downloadUrl": ""
     },
     {
@@ -1977,7 +1977,7 @@ const books = [
         "genre": "Adventure, Fiction",
         "description": "A adventure book by Dean Ing, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/6562755-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15152174W",
+        "detailsUrl": "https://openlibrary.org/books/OL24219771M",
         "downloadUrl": ""
     },
     {
@@ -1986,7 +1986,7 @@ const books = [
         "genre": "Adventure, Fiction",
         "description": "A adventure book by Max Brand, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/1409157-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8074870W",
+        "detailsUrl": "https://openlibrary.org/books/OL672617M",
         "downloadUrl": ""
     },
     {
@@ -1995,7 +1995,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "If fate suddenly made you more beautiful that you ever dreamed possible, would it be the beginning of a fairy tale, or your worst nightmare? The brutal attack should have killed anybody, but Nell Calder did more than survive.",
         "coverImage": "https://covers.openlibrary.org/b/id/367970-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL115405W",
+        "detailsUrl": "https://openlibrary.org/books/OL799903M",
         "downloadUrl": ""
     },
     {
@@ -2004,7 +2004,7 @@ const books = [
         "genre": "Adventure, Fiction",
         "description": "A adventure book by Jory Sherman, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/4673492-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15198498W",
+        "detailsUrl": "https://openlibrary.org/books/OL7829481M",
         "downloadUrl": ""
     },
     {
@@ -2013,7 +2013,7 @@ const books = [
         "genre": "Classic, Adventure",
         "description": "A green and a yellow parrot, which hung in a cage outside the door, kept repeating over and over: \"Allez vous-en!",
         "coverImage": "https://covers.openlibrary.org/b/id/8750241-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL65430W",
+        "detailsUrl": "https://openlibrary.org/books/OL50494550M",
         "downloadUrl": ""
     },
     {
@@ -2022,7 +2022,7 @@ const books = [
         "genre": "Classic",
         "description": "A classic book by Richard Wright, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/717746-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15377329W",
+        "detailsUrl": "https://openlibrary.org/books/OL8420631M",
         "downloadUrl": ""
     },
     {
@@ -2031,7 +2031,7 @@ const books = [
         "genre": "Horror, Mystery",
         "description": "A horror book by Thomas F. Monteleone, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/6943741-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16036700W",
+        "detailsUrl": "https://openlibrary.org/books/OL24938495M",
         "downloadUrl": ""
     },
     {
@@ -2040,7 +2040,7 @@ const books = [
         "genre": "Mystery, Adventure",
         "description": "OFFICER JIM CHEE was thinking that either his right front tire was a little low or there was something wrong with the shock on that side.",
         "coverImage": "https://covers.openlibrary.org/b/id/45464-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL55949W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Coyote_Waits",
         "downloadUrl": ""
     },
     {
@@ -2049,7 +2049,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "Outside the Golden Palace on the night of the massacre a hard rain was falling.",
         "coverImage": "https://covers.openlibrary.org/b/id/4635974-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL7924250W",
+        "detailsUrl": "https://openlibrary.org/books/OL9773041M",
         "downloadUrl": ""
     },
     {
@@ -2058,7 +2058,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "A mystery book by Joseph Heywood, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/4174353-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL4275564W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Berkut",
         "downloadUrl": ""
     },
     {
@@ -2067,7 +2067,7 @@ const books = [
         "genre": "Adventure, Mystery",
         "description": "A adventure book by Dale Brown, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/270518-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL41233W",
+        "detailsUrl": "https://openlibrary.org/books/OL1890946M",
         "downloadUrl": ""
     },
     {
@@ -2076,7 +2076,7 @@ const books = [
         "genre": "Fiction",
         "description": "A fiction book by Laurie Colwin, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/works/OL38606318W",
+        "detailsUrl": "https://openlibrary.org/books/OL52544668M",
         "downloadUrl": ""
     },
     {
@@ -2085,7 +2085,7 @@ const books = [
         "genre": "Classic",
         "description": "This 1936 novel tells the story of an American fishing boat skipper who dabbles in a little smuggling to make ends meet. In need of money for his family the captain reluctantly becomes agrees to smuggle a group of Chinese immigrants from Cuba to Florida.",
         "coverImage": "https://covers.openlibrary.org/b/id/428087-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL63069W",
+        "detailsUrl": "https://openlibrary.org/books/OL51005101M",
         "downloadUrl": ""
     },
     {
@@ -2094,7 +2094,7 @@ const books = [
         "genre": "Fiction",
         "description": "A fiction book by Nicola Thorne, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/10617506-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL58997W",
+        "detailsUrl": "https://openlibrary.org/books/OL20679561M",
         "downloadUrl": ""
     },
     {
@@ -2103,7 +2103,7 @@ const books = [
         "genre": "Horror, Fiction",
         "description": "A horror book by Kimberly Rangel, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/4970763-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8627934W",
+        "detailsUrl": "https://openlibrary.org/books/OL8241725M",
         "downloadUrl": ""
     },
     {
@@ -2112,7 +2112,7 @@ const books = [
         "genre": "Classic",
         "description": "The Essential Hemingway containing one complete novel “Fiesta” (aka “The Sun Also Rises”), extracts from three others, twenty-five short stories, and a chapter from 'Death in the Afternoon'",
         "coverImage": "https://covers.openlibrary.org/b/id/72577-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL63045W",
+        "detailsUrl": "https://openlibrary.org/books/OL60615075M",
         "downloadUrl": ""
     },
     {
@@ -2121,7 +2121,7 @@ const books = [
         "genre": "Classic, Mystery, Adventure",
         "description": "\"Both revealing self-portrait and dramatic fictional chronicle of his final African safari, Ernest Hemingway's last unpublished work was written when he returned from Kenya in 1953.\" (From the 1999 hardback edition dustjacket.)",
         "coverImage": "https://covers.openlibrary.org/b/id/428408-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL63043W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/True_at_First_Light",
         "downloadUrl": ""
     },
     {
@@ -2130,7 +2130,7 @@ const books = [
         "genre": "Classic",
         "description": "The story of Richard Cantwell, a war-ravaged American colonel stationed in Italy at the close of the Second World War, and his love for a young Italian countess.",
         "coverImage": "https://covers.openlibrary.org/b/id/14354-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL63062W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Across_the_River_and_into_the_Trees",
         "downloadUrl": ""
     },
     {
@@ -2139,7 +2139,7 @@ const books = [
         "genre": "Mystery, Classic",
         "description": "Śnieg w gó­rach top­niał, a Bun­ny nie żył już od kil­ku ty­go­dni, za­nim zda­li­śmy so­bie spra­wę z po­wa­gi na­szej sy­tu­acji.",
         "coverImage": "https://covers.openlibrary.org/b/id/744854-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL4321141W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Secret_History",
         "downloadUrl": ""
     },
     {
@@ -2148,7 +2148,7 @@ const books = [
         "genre": "Fiction",
         "description": "A fiction book by Steven Millhauser, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/works/OL20265W",
+        "detailsUrl": "https://openlibrary.org/books/OL16492746M",
         "downloadUrl": ""
     },
     {
@@ -2157,7 +2157,7 @@ const books = [
         "genre": "Young Adult, Horror",
         "description": "Edward's soft voice came from behind me. I turned to see him spring lightly up the porch steps, his hair windblown from running. He pulled me into his arms at once, just like he had in the parking lot, and kissed me again. This kiss frightened me.",
         "coverImage": "https://covers.openlibrary.org/b/id/12643410-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5720025W",
+        "detailsUrl": "https://openlibrary.org/books/OL61346164M",
         "downloadUrl": ""
     },
     {
@@ -2166,7 +2166,7 @@ const books = [
         "genre": "Young Adult, Horror, Children",
         "description": "MY MOTHER DROVE ME TO THE AIRPORT WITH THE windows rolled down.",
         "coverImage": "https://covers.openlibrary.org/b/id/12643406-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5720027W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/New_Moon_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2175,7 +2175,7 @@ const books = [
         "genre": "Young Adult, Mystery, Horror",
         "description": "To be irrevocably in love with a vampire is both fantasy and nightmare woven into a dangerously heightened reality for Bella Swan.",
         "coverImage": "https://covers.openlibrary.org/b/id/12643419-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5720022W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Breaking_Dawn",
         "downloadUrl": ""
     },
     {
@@ -2184,7 +2184,7 @@ const books = [
         "genre": "Horror, Fantasy, Adventure",
         "description": "The town of Candleton was a poisoned and irradiated ruin, but not dead; after all the centuries it still twitched with tenebrous life-trundling beetles the size of turtles, birds that looked like small, misshapen dragonlets, a few stumbling robots that passed...",
         "coverImage": "https://covers.openlibrary.org/b/id/14657088-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL81615W",
+        "detailsUrl": "https://openlibrary.org/books/OL7574047M",
         "downloadUrl": ""
     },
     {
@@ -2193,7 +2193,7 @@ const books = [
         "genre": "Horror, Mystery",
         "description": "There's a guy like me in every state and federal prison in America, I guess-I'm the guy who can get it for you.",
         "coverImage": "https://covers.openlibrary.org/b/id/14655761-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL81621W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Different_Seasons",
         "downloadUrl": ""
     },
     {
@@ -2202,7 +2202,7 @@ const books = [
         "genre": "Horror, Fiction",
         "description": "Suspected of killing Vera Donovan, her wealthy employer, Dolores Claiborne tells police the story of her life, harkening back to her disintegrating marriage and the suspicious death of her violent husband, Joe St. George, thirty years earlier.",
         "coverImage": "https://covers.openlibrary.org/b/id/9255997-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL81622W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Dolores_Claiborne",
         "downloadUrl": ""
     },
     {
@@ -2211,7 +2211,7 @@ const books = [
         "genre": "Horror, Mystery",
         "description": "He kept doing things without letting himself think about them.",
         "coverImage": "https://covers.openlibrary.org/b/id/14651941-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL149102W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Roadwork_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2220,7 +2220,7 @@ const books = [
         "genre": "Dystopian, Fiction, Young Adult",
         "description": "He began his new life standing up, surrounded by cold darkness and stale, dusty air.",
         "coverImage": "https://covers.openlibrary.org/b/id/10464801-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL6027236W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Maze_Runner",
         "downloadUrl": ""
     },
     {
@@ -2229,7 +2229,7 @@ const books = [
         "genre": "Dystopian, Fiction, Young Adult",
         "description": "She spoke to him before the world fell apart.",
         "coverImage": "https://covers.openlibrary.org/b/id/6636110-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15414803W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Scorch_Trials",
         "downloadUrl": ""
     },
     {
@@ -2238,7 +2238,7 @@ const books = [
         "genre": "Dystopian, Fiction, Young Adult",
         "description": "It was the smell that began to drive Thomas slightly mad.",
         "coverImage": "https://covers.openlibrary.org/b/id/6935538-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16099103W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Death_Cure",
         "downloadUrl": ""
     },
     {
@@ -2247,7 +2247,7 @@ const books = [
         "genre": "Dystopian, Fiction, Young Adult",
         "description": "Mark shivered with cold, something he hadn't done in a long time.",
         "coverImage": "https://covers.openlibrary.org/b/id/8157057-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16671713W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Kill_Order",
         "downloadUrl": ""
     },
     {
@@ -2256,7 +2256,7 @@ const books = [
         "genre": "Adventure, Classic",
         "description": "BUCK did not read the newspapers, or he would have known that trouble was brewing, not alone for himself, but for every tide-water dog, strong of muscle and with warm, long hair, from Puget Sound to San Diego.",
         "coverImage": "https://covers.openlibrary.org/b/id/119272-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20705640W",
+        "detailsUrl": "https://openlibrary.org/books/OL42282378M",
         "downloadUrl": ""
     },
     {
@@ -2265,7 +2265,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "A mystery book by Stephen Hesla, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/12918229-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5355547W",
+        "detailsUrl": "https://openlibrary.org/books/OL2843040M",
         "downloadUrl": ""
     },
     {
@@ -2274,7 +2274,7 @@ const books = [
         "genre": "Classic",
         "description": "LATE in the afternoon of a chilly day in February, two gentlemen were sitting alone over their wine, in a well-furnished dining parlor, in the town of P-, in Kentucky.",
         "coverImage": "https://covers.openlibrary.org/b/id/12728198-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL152161W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Uncle_Tom%27s_Cabin",
         "downloadUrl": ""
     },
     {
@@ -2283,7 +2283,7 @@ const books = [
         "genre": "Classic, Fantasy, Adventure",
         "description": "\"Command the murderous chalices! Drink ye harpooners! Drink and swear, ye men that man the deathful whaleboat's bow -- Death to Moby Dick!\" So Captain Ahab binds his crew to fulfil his obsession -- the destruction of the great white whale.",
         "coverImage": "https://covers.openlibrary.org/b/id/10544254-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL102749W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Moby-Dick",
         "downloadUrl": ""
     },
     {
@@ -2292,7 +2292,7 @@ const books = [
         "genre": "Classic, Romance",
         "description": "I FIRST HEARD of Antonia on what seemed to me an interminable journey across the great midland plain of North America.",
         "coverImage": "https://covers.openlibrary.org/b/id/8369013-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL12791W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/My_%C3%81ntonia",
         "downloadUrl": ""
     },
     {
@@ -2301,7 +2301,7 @@ const books = [
         "genre": "Fiction",
         "description": "Things never turn out the way you think they will.",
         "coverImage": "images/Prey.webp",
-        "detailsUrl": "https://openlibrary.org/works/OL46883W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Prey_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2310,7 +2310,7 @@ const books = [
         "genre": "Memoir, Fiction",
         "description": "AMONG JOHN NASH'S EARLIEST MEMORIES is one in which, as a child of about two or three, he is listening to his maternal grandmother play the piano in the front parlor of the old Tazewell Street house, high on a breezy hill overlooking the city of Bluefield...",
         "coverImage": "https://covers.openlibrary.org/b/id/480024-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL937456W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/A_Beautiful_Mind_(book)",
         "downloadUrl": ""
     },
     {
@@ -2319,7 +2319,7 @@ const books = [
         "genre": "Comedy, Fiction",
         "description": "The light hadn't even officially turned green at the intersection of 17th and Broadway before an army of overconfident yellow cabs roared past the tiny deathtrap I was attempting to navigate around the city streets.",
         "coverImage": "https://covers.openlibrary.org/b/id/528271-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5825377W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Devil_Wears_Prada_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2328,7 +2328,7 @@ const books = [
         "genre": "Children, Young Adult",
         "description": "Once on a dark winter's day, when the yellow fog hung so thick and heavy in the streets of London that the lamps were lighted and the shop windows blazed with gas as they do at night, an odd-looking girl sat in a cab with her father and was driven rather...",
         "coverImage": "https://covers.openlibrary.org/b/id/2328315-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL69630W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/A_Little_Princess",
         "downloadUrl": ""
     },
     {
@@ -2337,7 +2337,7 @@ const books = [
         "genre": "Fiction",
         "description": "\"American Film\" is a magazine published by The American Film Institute from 1975-1992. 10 issues were published yearly, with 166 issues in total.",
         "coverImage": "https://covers.openlibrary.org/b/id/7884139-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17597290W",
+        "detailsUrl": "https://openlibrary.org/books/OL56827158M",
         "downloadUrl": ""
     },
     {
@@ -2346,7 +2346,7 @@ const books = [
         "genre": "Romance, Young Adult, Children",
         "description": "In 1958, Beaufort, North Carolina, which is located on the coast near Morehead City, was a place like many other small southern towns.",
         "coverImage": "https://covers.openlibrary.org/b/id/229771-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL54813W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/A_Walk_to_Remember_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2355,7 +2355,7 @@ const books = [
         "genre": "Romance, Children",
         "description": "John, a high school dropout, enlists in the Army not knowing what else to do with his life. While in the Army he meets Savannah, they fall in love and she awaits his return from the Army. After 9/11 John feels it's his duty to re-enlist.",
         "coverImage": "https://covers.openlibrary.org/b/id/2379032-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL54815W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Dear_John_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2364,7 +2364,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "Travis Parker has everything a man could want: a good job, loyal friends, even a waterfront home in small-town North Carolina.",
         "coverImage": "https://covers.openlibrary.org/b/id/1235154-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL54809W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Choice_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2373,7 +2373,7 @@ const books = [
         "genre": "Romance, Mystery",
         "description": "In the years since Jim had died, Julie Barenson had somehow found a way to start living again.",
         "coverImage": "https://covers.openlibrary.org/b/id/286172-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL54812W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Guardian_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2382,7 +2382,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "ABOUT two months earlier than the first day of the summer term at Meadowbank, certain events had taken place which were to have unexpected repercussions in that celebrated girls' school.",
         "coverImage": "https://covers.openlibrary.org/b/id/12852588-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL471641W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Cat_Among_the_Pigeons",
         "downloadUrl": ""
     },
     {
@@ -2391,7 +2391,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "From the #1 New York Times bestselling author Nicholas Sparks comes a tender story of hope and joy; of sacrifice and forgiveness -- a moving reminder that love is possible at any age, at any time, and often comes when we least expect it.",
         "coverImage": "https://covers.openlibrary.org/b/id/286349-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL54816W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Nights_in_Rodanthe_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2400,7 +2400,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "Divorced and disillusioned about relationships, Theresa Osborne is jogging when she finds a bottle on the beach. Inside is a letter of love and longing to \"Catherine,\" signed simply \"Garrett.\" Challenged by the mystery and pulled by emotions she doesn't fully...",
         "coverImage": "https://covers.openlibrary.org/b/id/540720-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL54811W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Message_in_a_Bottle_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2409,7 +2409,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "Who am I? And how, I wonder, will this story end?",
         "coverImage": "https://covers.openlibrary.org/b/id/7382153-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL54797W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Notebook_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2418,7 +2418,7 @@ const books = [
         "genre": "Romance, Mystery",
         "description": "In his 14th book, bestselling author Nicholas Sparks tells the unforgettable story of a man whose brushes with death lead him to the love of his life.",
         "coverImage": "https://covers.openlibrary.org/b/id/5360987-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14873834W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Lucky_One_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2427,7 +2427,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "It's heartbreaking to think that your wife may not love you, and that night, after Jane had carried the perfume up to our bedroom, I sat on the couch for hours, wondering how this situation had come to pass.",
         "coverImage": "https://covers.openlibrary.org/b/id/287599-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL54810W",
+        "detailsUrl": "https://openlibrary.org/books/OL3697205M",
         "downloadUrl": ""
     },
     {
@@ -2436,7 +2436,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "In the spring of 1984, high school students Amanda Collier and Dawson Cole fell deeply, irrevocably in love. Though they were from opposite sides of the tracks, their love for one another seemed to defy the realities of life in the small town of Oriental...",
         "coverImage": "https://covers.openlibrary.org/b/id/6747040-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15729059W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Best_of_Me_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2445,7 +2445,7 @@ const books = [
         "genre": "Drama",
         "description": "Three ordinary women are about to take one extraordinary step. Twenty-two-year-old Skeeter has just returned home after graduating from Ole Miss.",
         "coverImage": "images/help.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL11999891W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Help_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2454,7 +2454,7 @@ const books = [
         "genre": "Drama",
         "description": "After 103 weeks on the New York Times bestseller list and with four million copies of The Kite Runner shipped, Khaled Hosseini returns with a beautiful, riveting, and haunting novel that confirms his place as one of the most important literary writers today.",
         "coverImage": "https://covers.openlibrary.org/b/id/8579790-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5782000W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/A_Thousand_Splendid_Suns",
         "downloadUrl": ""
     },
     {
@@ -2463,7 +2463,7 @@ const books = [
         "genre": "Dystopian, Fiction, Young Adult",
         "description": "‘Divergent’ is the first in a trilogy of dystopian, YA novels by Veronica Roth. The book is written from Beatrice Prior’s (Tris), point of view and is written in short chapters making it easy to put down and pick up again.",
         "coverImage": "https://covers.openlibrary.org/b/id/13274634-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15719630W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Divergent_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2472,7 +2472,7 @@ const books = [
         "genre": "Dystopian, Fiction, Young Adult",
         "description": "The faction-based society that Tris Prior once believed in is shattered -- fractured by violence and power struggles and scarred by loss and betrayal. So when offered a chance to explore the world past the limits she's known, Tris is ready.",
         "coverImage": "https://covers.openlibrary.org/b/id/7276393-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16808471W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Allegiant_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2481,7 +2481,7 @@ const books = [
         "genre": "Dystopian, Fiction, Young Adult",
         "description": "One choice can transform you--or it can destroy you. But every choice has consequences, and as unrest surges in the factions all around her, Tris Prior must continue trying to save those she loves--and herself--while grappling with haunting questions of grief...",
         "coverImage": "https://covers.openlibrary.org/b/id/7083755-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16325201W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Insurgent_(novel)",
         "downloadUrl": ""
     },
     {
@@ -2490,7 +2490,7 @@ const books = [
         "genre": "Dystopian, Fiction, Young Adult",
         "description": "This collection of stories follows Four, also known as Tobias Eaton. If you enjoyed the Divergent series, you will love reading the story you know and love in Tobias' view.",
         "coverImage": "https://covers.openlibrary.org/b/id/7314248-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16825084W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Four:_A_Divergent_Collection",
         "downloadUrl": ""
     },
     {
@@ -2499,7 +2499,7 @@ const books = [
         "genre": "Fantasy, Adventure",
         "description": "If you are listening to this, you are in grave danger",
         "coverImage": "https://covers.openlibrary.org/b/id/11272966-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15183119W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Red_Pyramid",
         "downloadUrl": ""
     },
     {
@@ -2508,7 +2508,7 @@ const books = [
         "genre": "Fantasy, Adventure",
         "description": "He's b-a-a-ack! Despite their best efforts, Carter and Sadie Kane can't seem to keep Apophis, the chaos snake, down. Now Apophis is threatening to plunge the world into eternal darkness, and the Kanes are faced with the impossible task of having to destroy...",
         "coverImage": "https://covers.openlibrary.org/b/id/7269191-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16571997W",
+        "detailsUrl": "https://openlibrary.org/books/OL38811058M",
         "downloadUrl": ""
     },
     {
@@ -2517,7 +2517,7 @@ const books = [
         "genre": "Fantasy, Adventure",
         "description": "The end of the world started when a pegasus landed on the hood of my car.",
         "coverImage": "https://covers.openlibrary.org/b/id/6624107-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15270622W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Last_Olympian",
         "downloadUrl": ""
     },
     {
@@ -2526,7 +2526,7 @@ const books = [
         "genre": "Fantasy, Adventure",
         "description": "The last thing I wanted to do on my summer break was blow up another school.",
         "coverImage": "https://covers.openlibrary.org/b/id/6274739-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL492640W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Battle_of_the_Labyrinth",
         "downloadUrl": ""
     },
     {
@@ -2535,7 +2535,7 @@ const books = [
         "genre": "Fantasy, Adventure",
         "description": "When Percy Jackson gets an urgent distress call from his friend Grover, he immediately prepares for battle. He knows he will need his powerful demigod allies at his side, his trusty bronze sword Riptide, and…a ride from his mom.",
         "coverImage": "https://covers.openlibrary.org/b/id/14601475-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL492647W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Titan%27s_Curse",
         "downloadUrl": ""
     },
     {
@@ -2544,7 +2544,7 @@ const books = [
         "genre": "Adventure, Classic",
         "description": "Contains: - Adventures of Tom Sawyer - [Adventures of Huckleberry Finn] ( - The Prince and the Pauper",
         "coverImage": "https://covers.openlibrary.org/b/id/8759522-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL53922W",
+        "detailsUrl": "https://openlibrary.org/books/OL26237181M",
         "downloadUrl": ""
     },
     {
@@ -2553,7 +2553,7 @@ const books = [
         "genre": "Fantasy, Romance",
         "description": "A fantasy book by Leonore Fleischer, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/6511324-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL3614839W",
+        "detailsUrl": "https://openlibrary.org/books/OL10682998M",
         "downloadUrl": ""
     },
     {
@@ -2562,7 +2562,7 @@ const books = [
         "genre": "Fantasy, Young Adult, Adventure",
         "description": "Teens Jack, Marco, Aly, and Cass begin a quest to find seven pieces of Atlantis' power that were hidden long ago and that will, if returned to Atlantis, save them from certain death due to the genetic abnormality that also gives them superior abilities.",
         "coverImage": "https://covers.openlibrary.org/b/id/7899510-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16726509W",
+        "detailsUrl": "https://openlibrary.org/books/OL25393524M",
         "downloadUrl": ""
     },
     {
@@ -2571,7 +2571,7 @@ const books = [
         "genre": "Fantasy, Young Adult, Adventure",
         "description": "Journeying to the ancient city of Babylon when Bhegad tracks down Marco, the companions face a daunting choice involving a dire trap and a long-lost figure from Jack's past.",
         "coverImage": "https://covers.openlibrary.org/b/id/9332950-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19971084W",
+        "detailsUrl": "https://openlibrary.org/books/OL27151277M",
         "downloadUrl": ""
     },
     {
@@ -2580,7 +2580,7 @@ const books = [
         "genre": "Fantasy, Fiction",
         "description": "A fantasy book by Peter Lerangis, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/11229638-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL24575574W",
+        "detailsUrl": "https://openlibrary.org/books/OL32659882M",
         "downloadUrl": ""
     },
     {
@@ -2589,7 +2589,7 @@ const books = [
         "genre": "Fantasy, Adventure, Children",
         "description": "A fantasy book by Peter Lerangis, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/11246589-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL24588077W",
+        "detailsUrl": "https://openlibrary.org/books/OL32917487M",
         "downloadUrl": ""
     },
     {
@@ -2598,7 +2598,7 @@ const books = [
         "genre": "Young Adult, Romance, Children",
         "description": "## Two misfits. One extraordinary love. ## ---------- ## Eleanor ## ...Red hair, wrong clothes. Standing behind him until he turns his head. Lying beside him until he wakes up. Making everyone else seem drabber and flatter and never good enough... Eleanor.",
         "coverImage": "https://covers.openlibrary.org/b/id/12917595-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16803752W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Eleanor_%26_Park",
         "downloadUrl": ""
     },
     {
@@ -2607,7 +2607,7 @@ const books = [
         "genre": "Adventure, Fiction",
         "description": "A adventure book by John Jakes, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/1364849-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL56097W",
+        "detailsUrl": "https://openlibrary.org/books/OL24513516M",
         "downloadUrl": ""
     },
     {
@@ -2616,7 +2616,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "Late in the winter of my seventeenth year, my mother decided I was depressed, presumably because I rarely left the house, spent quite a lot of time in bed, read the same book over a over, ate infrequently, and devoted quite a bit of my abundant free time to...",
         "coverImage": "https://covers.openlibrary.org/b/id/7418786-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16444438W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Fault_in_Our_Stars",
         "downloadUrl": ""
     },
     {
@@ -2625,7 +2625,7 @@ const books = [
         "genre": "Young Adult, Romance, Comedy",
         "description": "Katherine V thought boys were gross Katherine X just wanted to be friends Katherine XVIII dumped him in an e-mail K-19 broke his heart When it comes to relationships, Colin Singleton's type happens to be girls named Katherine.",
         "coverImage": "https://covers.openlibrary.org/b/id/14559681-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2130549W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/An_Abundance_of_Katherines",
         "downloadUrl": ""
     },
     {
@@ -2634,7 +2634,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "It's been three years since the devastating accident . . . three years since Mia walked out of Adam's life forever. Now living on opposite coasts, Mia is Juilliard's rising star and Adam is LA tabloid fodder, thanks to his new rock star status and celebrity...",
         "coverImage": "https://covers.openlibrary.org/b/id/6712819-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15601954W",
+        "detailsUrl": "https://openlibrary.org/books/OL24552641M",
         "downloadUrl": ""
     },
     {
@@ -2643,7 +2643,7 @@ const books = [
         "genre": "Young Adult, Children, Drama",
         "description": "Just listen, Adam says with a voice that sounds like shrapnel. I open my eyes wide now. I sit up as much as I can. And I listen. Stay, he says. Choices.",
         "coverImage": "https://covers.openlibrary.org/b/id/6300478-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14932974W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/If_I_Stay",
         "downloadUrl": ""
     },
     {
@@ -2652,7 +2652,7 @@ const books = [
         "genre": "Drama",
         "description": "This is a story about a man named Eddie and it begins at the end, with Eddie dying in the sun.",
         "coverImage": "https://covers.openlibrary.org/b/id/12553870-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1822312W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Five_People_You_Meet_in_Heaven",
         "downloadUrl": ""
     },
     {
@@ -2661,7 +2661,7 @@ const books = [
         "genre": "Drama",
         "description": "A drama book by Mitch Albom, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/15449126-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL46856735W",
+        "detailsUrl": "https://openlibrary.org/books/OL63554209M",
         "downloadUrl": ""
     },
     {
@@ -2670,7 +2670,7 @@ const books = [
         "genre": "Drama, Fantasy",
         "description": "In The Time Keeper, the inventor of the world's first clock is punished for trying to measure God's greatest gift. He is banished to a cave for centuries and forced to listen to the voices of all who come after him seeking more days, more years.",
         "coverImage": "https://covers.openlibrary.org/b/id/12560436-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16646239W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Time_Keeper",
         "downloadUrl": ""
     },
     {
@@ -2679,7 +2679,7 @@ const books = [
         "genre": "Drama",
         "description": "In this lyrical, exuberant tale, acclaimed Turkish author Elif Shafak, author of The Island of Missing Trees (a Reese's Book Club Pick), incarnates Rumi's timeless message of love The Forty Rules of Love unfolds two tantalizing parallel narratives—one...",
         "coverImage": "https://covers.openlibrary.org/b/id/9078986-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20411060W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Forty_Rules_of_Love",
         "downloadUrl": ""
     },
     {
@@ -2688,7 +2688,7 @@ const books = [
         "genre": "Mystery, Classic",
         "description": "A mystery book by Raymond Chandler, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/929337-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL3295489W",
+        "detailsUrl": "https://openlibrary.org/books/OL1119180M",
         "downloadUrl": ""
     },
     {
@@ -2697,7 +2697,7 @@ const books = [
         "genre": "Memoir, Classic",
         "description": "AT the request of Dr. Fothergill, of London, to search the Floridas, and the western parts of Carolina and Georgia, for the discovery of rare and useful productions of nature, chiefly in the vegetable kingdom; in April, 1773, I embarked for Charleston, South...",
         "coverImage": "https://covers.openlibrary.org/b/id/929342-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2755506W",
+        "detailsUrl": "https://openlibrary.org/books/OL8684807M",
         "downloadUrl": ""
     },
     {
@@ -2706,7 +2706,7 @@ const books = [
         "genre": "Classic",
         "description": "Publisher description: Charles W. Chesnutt broke new ground in American literature with searching explorations of the meaning of race and innovative use of African American speech and folklore.",
         "coverImage": "https://covers.openlibrary.org/b/id/955888-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL18283459W",
+        "detailsUrl": "https://openlibrary.org/books/OL3948649M",
         "downloadUrl": ""
     },
     {
@@ -2715,7 +2715,7 @@ const books = [
         "genre": "Classic",
         "description": "The first of three volumes presenting the writings of Willa Cather includes her early book of stories and first four novels.",
         "coverImage": "https://covers.openlibrary.org/b/id/717717-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL12805W",
+        "detailsUrl": "https://openlibrary.org/books/OL23258465M",
         "downloadUrl": ""
     },
     {
@@ -2724,7 +2724,7 @@ const books = [
         "genre": "Classic",
         "description": "Professor Joslin, who, as our readers are doubtless aware, is engaged in writing the Ufe of Mrs. Aubyn, asks us to state that he will be greatly indebted to any of the famous novelist's friends who will furnish him with information concerning the period...",
         "coverImage": "https://covers.openlibrary.org/b/id/7161855-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL98508W",
+        "detailsUrl": "https://openlibrary.org/search?q=Novels%20%2F%20Collected%20Stories%20Edith%20Wharton&language=eng",
         "downloadUrl": ""
     },
     {
@@ -2733,7 +2733,7 @@ const books = [
         "genre": "Mystery, Classic",
         "description": "Stories and Early Novels includes every story that Chandler did not later incorporate into a novel - thirteen in all. Drawn from the pages of Black Mask and Dime Detective, these stories show how Chandler adapted the violent conventions of the pulp magazines...",
         "coverImage": "https://covers.openlibrary.org/b/id/929338-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL3295493W",
+        "detailsUrl": "https://openlibrary.org/books/OL18518975M",
         "downloadUrl": ""
     },
     {
@@ -2742,7 +2742,7 @@ const books = [
         "genre": "Adventure, Classic",
         "description": "BUT you can't do it, you know,\" friends said, to whom I applied for assistance in the matter of sinking myself down into the East End of London.",
         "coverImage": "https://covers.openlibrary.org/b/id/9223716-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL74447W",
+        "detailsUrl": "https://openlibrary.org/books/OL23256649M",
         "downloadUrl": ""
     },
     {
@@ -2751,7 +2751,7 @@ const books = [
         "genre": "Classic, Adventure",
         "description": "IT was a feature peculiar to the colonial wars of North America, that the toils and dangers of the wilderness were to be encountered before the adverse hosts could meet.",
         "coverImage": "https://covers.openlibrary.org/b/id/8236937-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL77958W",
+        "detailsUrl": "https://openlibrary.org/search?q=The%20Leatherstocking%20Tales%2C%20Volume%20I%20James%20Fenimore%20Cooper&language=eng",
         "downloadUrl": ""
     },
     {
@@ -2760,7 +2760,7 @@ const books = [
         "genre": "Classic, Horror",
         "description": "Contains 33 stories: Alice Doane's Appeal Ambitious Guest Artist of the Beautiful Birth-mark Celestial Rail-road Christmas Banquet Dr.",
         "coverImage": "https://covers.openlibrary.org/b/id/1811963-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL455447W",
+        "detailsUrl": "https://openlibrary.org/search?q=Tales%20and%20Sketches%20Nathaniel%20Hawthorne&language=eng",
         "downloadUrl": ""
     },
     {
@@ -2769,7 +2769,7 @@ const books = [
         "genre": "Mystery, Drama",
         "description": "A mystery book by James M. Cain, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/499184-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL3480735W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Mildred_Pierce",
         "downloadUrl": ""
     },
     {
@@ -2778,7 +2778,7 @@ const books = [
         "genre": "Classic, Romance",
         "description": "ON a January evening of the early seventies, Christine Nilsson was singing in Faust at the Academy of Music in New York.",
         "coverImage": "https://covers.openlibrary.org/b/id/11196262-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL98491W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Age_of_Innocence",
         "downloadUrl": ""
     },
     {
@@ -2787,7 +2787,7 @@ const books = [
         "genre": "Fantasy, Young Adult, Adventure",
         "description": "In the country of Carthya, a devious nobleman engages four orphans in a brutal competition to be selected to impersonate the king's long-missing son in an effort to avoid a civil war.",
         "coverImage": "https://covers.openlibrary.org/b/id/12817931-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15932756W",
+        "detailsUrl": "https://openlibrary.org/books/OL38583357M",
         "downloadUrl": ""
     },
     {
@@ -2796,7 +2796,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "DOWN TO THE LAST DAY, even the last hour now.",
         "coverImage": "https://covers.openlibrary.org/b/id/9322888-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL76974W",
+        "detailsUrl": "https://openlibrary.org/books/OL32776507M",
         "downloadUrl": ""
     },
     {
@@ -2805,7 +2805,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "It came by mail, regular postage, the old-fashioned way since the Judge was almost eighty and distrusted modern devices.",
         "coverImage": "https://covers.openlibrary.org/b/id/9323409-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL77016W",
+        "detailsUrl": "https://openlibrary.org/books/OL32236654M",
         "downloadUrl": ""
     },
     {
@@ -2814,7 +2814,7 @@ const books = [
         "genre": "Romance, Drama",
         "description": "The Clayborne brothers were a rough gang of street urchins -- until they found an abandoned baby girl in a New York City alley, named her Mary Rose, and headed to Blue Belle, Montana, to raise her to be a lady.",
         "coverImage": "https://covers.openlibrary.org/b/id/3809300-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL26955W",
+        "detailsUrl": "https://openlibrary.org/books/OL811000M",
         "downloadUrl": ""
     },
     {
@@ -2823,7 +2823,7 @@ const books = [
         "genre": "Fiction",
         "description": "A fiction book by Pat DeGraw Winter, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/1292915-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8368107W",
+        "detailsUrl": "https://openlibrary.org/books/OL9378701M",
         "downloadUrl": ""
     },
     {
@@ -2832,7 +2832,7 @@ const books = [
         "genre": "Classic, Children, Drama",
         "description": "THE litigation had seemed interminable and had in fact been complicated; but by the decision on the appeal the judgment of the divorce-court was confirmed as to the assignment of the child.",
         "coverImage": "https://covers.openlibrary.org/b/id/8243343-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL276469W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/What_Maisie_Knew",
         "downloadUrl": ""
     },
     {
@@ -2841,7 +2841,7 @@ const books = [
         "genre": "Adventure, Fiction",
         "description": "A adventure book by Cameron Judd, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/4673216-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL999258W",
+        "detailsUrl": "https://openlibrary.org/books/OL7825405M",
         "downloadUrl": ""
     },
     {
@@ -2850,7 +2850,7 @@ const books = [
         "genre": "Dystopian, Fiction",
         "description": "It was almost December, and Jonas was beginning to be frightened.",
         "coverImage": "https://covers.openlibrary.org/b/id/8352502-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1846076W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Giver",
         "downloadUrl": ""
     },
     {
@@ -2859,7 +2859,7 @@ const books = [
         "genre": "Young Adult, Romance, Children",
         "description": "\"Juliette has escaped to Omega Point, the headquarters of the rebel resistance and a safe haven for people with abilities like hers.",
         "coverImage": "https://covers.openlibrary.org/b/id/12727567-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19963111W",
+        "detailsUrl": "https://openlibrary.org/books/OL51113474M",
         "downloadUrl": ""
     },
     {
@@ -2868,7 +2868,7 @@ const books = [
         "genre": "Young Adult, Romance, Children",
         "description": "A girl who has the touch to kill and only 2 guys who are able to touch her which one will she choose everyone's enemy or her childhood best friend. who gonna win the war the 'gifted' people or the army.",
         "coverImage": "https://covers.openlibrary.org/b/id/7272906-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16813331W",
+        "detailsUrl": "https://openlibrary.org/books/OL51105533M",
         "downloadUrl": ""
     },
     {
@@ -2877,7 +2877,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "This book collects Tahereh Mafi's two companion novellas, Fracture Me and Destroy Me, in print for the first time ever. It also features an exclusive look into Juliette's journal and a preview of Ignite Me, the third installment of the series.",
         "coverImage": "https://covers.openlibrary.org/b/id/10075293-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17112882W",
+        "detailsUrl": "https://openlibrary.org/books/OL25683390M",
         "downloadUrl": ""
     },
     {
@@ -2886,7 +2886,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "THE WEEK BEFORE I left my family and Florida and the rest of my minor life to go to boarding school in Alabama, my mother insisted on throwing me a going-away party.",
         "coverImage": "https://covers.openlibrary.org/b/id/12614602-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL265426W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Looking_for_Alaska",
         "downloadUrl": ""
     },
     {
@@ -2895,7 +2895,7 @@ const books = [
         "genre": "Young Adult, Romance, Children",
         "description": "In three intertwining short stories, several high school couples experience the trials and tribulations along with the joys of romance during a Christmas Eve snowstorm in a small town. Holiday tales of love and romance.",
         "coverImage": "https://covers.openlibrary.org/b/id/6961682-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16071235W",
+        "detailsUrl": "https://openlibrary.org/books/OL28512151M",
         "downloadUrl": ""
     },
     {
@@ -2904,7 +2904,7 @@ const books = [
         "genre": "Young Adult, Mystery, Children",
         "description": "They way I figure it, everyone gets a miracle.",
         "coverImage": "https://covers.openlibrary.org/b/id/5731773-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL11822690W",
+        "detailsUrl": "https://openlibrary.org/books/OL36709082M",
         "downloadUrl": ""
     },
     {
@@ -2913,7 +2913,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "When I think of my wife, I always think of her head.",
         "coverImage": "https://covers.openlibrary.org/b/id/8368314-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16239762W",
+        "detailsUrl": "https://openlibrary.org/books/OL49238644M",
         "downloadUrl": ""
     },
     {
@@ -2922,7 +2922,7 @@ const books = [
         "genre": "Comedy, Fiction",
         "description": "Go by the Baptist Cemetery in Summerlin any Sunday after church and you'll see all kinds of families out there weeding and sweeping the family plots.",
         "coverImage": "https://covers.openlibrary.org/b/id/3997522-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2626590W",
+        "detailsUrl": "https://openlibrary.org/books/OL22470401M",
         "downloadUrl": ""
     },
     {
@@ -2931,7 +2931,7 @@ const books = [
         "genre": "Classic",
         "description": "Contains: [Bartleby] The Encntadas or Enchanted Isles The Paradise of Bacelors The Tartarus of Maids the Lightning-Rod Man Benito Cereno The Piazza [Billy Budd, Foretopman]",
         "coverImage": "https://covers.openlibrary.org/b/id/8267906-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL102707W",
+        "detailsUrl": "https://openlibrary.org/books/OL26561678M",
         "downloadUrl": ""
     },
     {
@@ -2940,7 +2940,7 @@ const books = [
         "genre": "Adventure, Comedy",
         "description": "Michael Chabon's Pulitzer Prize-winning bestseller, The Amazing Adventures of Kavalier & Clay, sprang from an early passion for the derring-do and larger-than-life heroes of classic comic books.",
         "coverImage": "https://covers.openlibrary.org/b/id/6732157-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14958132W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Gentlemen_of_the_Road",
         "downloadUrl": ""
     },
     {
@@ -2949,7 +2949,7 @@ const books = [
         "genre": "Drama",
         "description": "Novel; translated from English.",
         "coverImage": "https://covers.openlibrary.org/b/id/1119672-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1021391W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Bastard_of_Istanbul",
         "downloadUrl": ""
     },
     {
@@ -2958,7 +2958,7 @@ const books = [
         "genre": "Drama",
         "description": "'My mother died twice. I promised myself I would not let her story be forgotten'. And so begins the story of Esma a young Kurdish woman in London trying to come to terms with the terrible murder her brother has committed.",
         "coverImage": "https://covers.openlibrary.org/b/id/8480369-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19363473W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Honour_(book)",
         "downloadUrl": ""
     },
     {
@@ -2967,7 +2967,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "What if you had only one day to live? What would you do? Who would you kiss? And how far would you go to save your own life?Samantha Kingston has it all: the world's most crush-worthy boyfriend, three amazing best friends, and first pick of everything at...",
         "coverImage": "https://covers.openlibrary.org/b/id/6310486-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL13763445W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Before_I_Fall",
         "downloadUrl": ""
     },
     {
@@ -2976,7 +2976,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "It was a queer, sultry summer, the summer they electrocuted the Rosenbergs, and I didn't know what I was doing in New York.",
         "coverImage": "https://covers.openlibrary.org/b/id/8477115-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1865528W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Bell_Jar",
         "downloadUrl": ""
     },
     {
@@ -2985,7 +2985,7 @@ const books = [
         "genre": "Classic, Romance",
         "description": "<p>Like many of <a href=\" novels, <i>The Mayor of Casterbridge</i> is set in the fictional county of Wessex in the mid 1800s. It begins with Michael Henchard, a young hay-trusser, drunk on rum, auctioning off his wife and baby daughter at a village fair.",
         "coverImage": "https://covers.openlibrary.org/b/id/1260617-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8193406W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Mayor_of_Casterbridge",
         "downloadUrl": ""
     },
     {
@@ -2994,7 +2994,7 @@ const books = [
         "genre": "Adventure, Classic",
         "description": "In compliance with the request of a friend of mine, who wrote me from the East, I called on good-natured, garrulous old Simon Wheeler, and inquired after my friend's friend, Leonidas W. Smiley, as requested to do, and I hereunto append the result.",
         "coverImage": "https://covers.openlibrary.org/b/id/6481388-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL53920W",
+        "detailsUrl": "https://openlibrary.org/books/OL7973642M",
         "downloadUrl": ""
     },
     {
@@ -3003,7 +3003,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "A romance book by Anne Marie Winston, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/726896-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8090838W",
+        "detailsUrl": "https://openlibrary.org/search?q=The%20Baby%20Consultant%20Anne%20Marie%20Winston&language=eng",
         "downloadUrl": ""
     },
     {
@@ -3012,7 +3012,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "In A View from the Bridge Arthur Miller explores the intersection between one man's self-delusion and the brutal trajectory of fate. Eddie Carbone is a Brooklyn longshoreman, a hard-working man whose life has been soothingly predictable.",
         "coverImage": "https://covers.openlibrary.org/b/id/9184459-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL66345W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/A_View_from_the_Bridge",
         "downloadUrl": ""
     },
     {
@@ -3021,7 +3021,7 @@ const books = [
         "genre": "Fiction, Fantasy",
         "description": "In his second adventure, eleven-year-old Gregor returns to the world beneath New York City to rescue his kidnapped sister, Boots, and fulfill a prophecy that will restore peace to the people, bats, rats, cockroaches, and spiders who populate the underworld.",
         "coverImage": "https://covers.openlibrary.org/b/id/12873409-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5735350W",
+        "detailsUrl": "https://openlibrary.org/books/OL48206740M",
         "downloadUrl": ""
     },
     {
@@ -3030,7 +3030,7 @@ const books = [
         "genre": "Classic, Romance, Drama",
         "description": "Beautiful, intelligent, and hopelessly addicted to luxury, Lily Bart is the heroine of this Wharton masterpiece. But it is her very taste and moral sensibility that render her unfit for survival in this world.",
         "coverImage": "https://covers.openlibrary.org/b/id/9329539-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL98587W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_House_of_Mirth",
         "downloadUrl": ""
     },
     {
@@ -3039,7 +3039,7 @@ const books = [
         "genre": "Classic",
         "description": "A classic book by Nathaniel Hawthorne, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/12506481-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL26726287W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_House_of_the_Seven_Gables",
         "downloadUrl": ""
     },
     {
@@ -3048,7 +3048,7 @@ const books = [
         "genre": "Drama",
         "description": "NATIONAL BESTSELLER • A coming-of-age classic, acclaimed by critics, beloved by readers of all ages, taught in schools and universities alike, and translated around the world—from the winner of the 2019 PEN/Nabokov Award for Achievement in International...",
         "coverImage": "https://covers.openlibrary.org/b/id/8804569-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL3243765W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_House_on_Mango_Street",
         "downloadUrl": ""
     },
     {
@@ -3057,7 +3057,7 @@ const books = [
         "genre": "Classic",
         "description": "A writer of great urbanity and poise, Washington Irving was America's first internationally acclaimed man of letters. Here in one volume are the writings that established his reputation and earned him the admiration of Hawthorne, Poe, Coleridge, Byron, Scott...",
         "coverImage": "https://covers.openlibrary.org/b/id/717685-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14876307W",
+        "detailsUrl": "https://openlibrary.org/books/OL3163608M",
         "downloadUrl": ""
     },
     {
@@ -3066,7 +3066,7 @@ const books = [
         "genre": "Children, Comedy",
         "description": "Sometimes I wonder if my mom is BRAIN DEAD. Then there are some days when I know she is.",
         "coverImage": "https://covers.openlibrary.org/b/id/10522790-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL13655592W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Dork_Diaries",
         "downloadUrl": ""
     },
     {
@@ -3075,7 +3075,7 @@ const books = [
         "genre": "Children, Comedy",
         "description": "A children book by James Patterson, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/search?q=Middle%20School%20%26%20I%20Even%20Funnier%20James%20Patterson",
+        "detailsUrl": "https://openlibrary.org/search?q=Middle%20School%20%26%20I%20Even%20Funnier%20James%20Patterson&language=eng",
         "downloadUrl": ""
     },
     {
@@ -3084,7 +3084,7 @@ const books = [
         "genre": "Drama",
         "description": "The story of an immigrant family trying to build a life in an unforgiving new world, Under This Unbroken Sky is a mesmerizing and absorbing first novel of love and greed, pride and desperation.",
         "coverImage": "https://covers.openlibrary.org/b/id/6302511-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14993534W",
+        "detailsUrl": "https://openlibrary.org/books/OL32150628M",
         "downloadUrl": ""
     },
     {
@@ -3093,7 +3093,7 @@ const books = [
         "genre": "Young Adult, Mystery, Children",
         "description": "A young adult book by Gayle Forman, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/8573888-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19665940W",
+        "detailsUrl": "https://openlibrary.org/books/OL27517091M",
         "downloadUrl": ""
     },
     {
@@ -3102,7 +3102,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "HE SEEMED INCAPABLE of creating such chaos, but much of what he saw below could be blamed on him.",
         "coverImage": "https://covers.openlibrary.org/b/id/10578479-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL76965W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Pelican_Brief",
         "downloadUrl": ""
     },
     {
@@ -3111,7 +3111,7 @@ const books = [
         "genre": "Mystery, Adventure",
         "description": "Antes de mais nada, agradeço a meu amigo e editor, Jason Kaufman, por sua enorme dedicação a este projeto, e por entender verdadeiramente o que este livro significa.",
         "coverImage": "https://covers.openlibrary.org/b/id/9255229-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL76837W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Da_Vinci_Code_(play)",
         "downloadUrl": ""
     },
     {
@@ -3120,7 +3120,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "Todas as obras de arte, toda a arquitetura, todos os locais, conceitos de ciência e organizações religiosas deste livro são reais.",
         "coverImage": "https://covers.openlibrary.org/b/id/11013590-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17878702W",
+        "detailsUrl": "https://openlibrary.org/books/OL52914286M",
         "downloadUrl": ""
     },
     {
@@ -3129,7 +3129,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "The studio was filled with the rich odour of roses, and when the light summer wind stirred amidst the trees of the garden, there came through the open door the heavy scent of the lilac, or the more delicate perfume of the pink-flowering thorn.",
         "coverImage": "https://covers.openlibrary.org/b/id/8373389-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14873315W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Lost_Symbol",
         "downloadUrl": ""
     },
     {
@@ -3138,7 +3138,7 @@ const books = [
         "genre": "Fiction, Mystery, Adventure",
         "description": "Mystery novelist Brendan DuBois makes a foray into the alternate timeline realm and gives us a gripping and chilling dark tale featuring Boston Globe reporter Carl Landry, who is on the trail of a government conspiracy.",
         "coverImage": "https://covers.openlibrary.org/b/id/7356581-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1987647W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Resurrection_Day_(novel)",
         "downloadUrl": ""
     },
     {
@@ -3147,7 +3147,7 @@ const books = [
         "genre": "Fiction",
         "description": "The sequel to Mote in Gods Eye, even better than it.",
         "coverImage": "https://covers.openlibrary.org/b/id/6689695-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL510419W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Gripping_Hand",
         "downloadUrl": ""
     },
     {
@@ -3156,7 +3156,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "Theodore Finch is fascinated by death, and he constantly thinks of ways he might kill himself. But each time, something good, no matter how small, stops him.",
         "coverImage": "https://covers.openlibrary.org/b/id/14559665-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17323489W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/All_the_Bright_Places",
         "downloadUrl": ""
     },
     {
@@ -3165,7 +3165,7 @@ const books = [
         "genre": "Drama",
         "description": "From the highly acclaimed, multiple award-winning Anthony Doerr, a stunningly ambitious and beautiful novel about a blind French girl and a German boy whose paths collide in occupied France as both try to survive the devastation of World War II.",
         "coverImage": "https://covers.openlibrary.org/b/id/14559680-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16821606W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/All_the_Light_We_Cannot_See",
         "downloadUrl": ""
     },
     {
@@ -3174,7 +3174,7 @@ const books = [
         "genre": "Drama, Fantasy",
         "description": "The voice of Music narrates the tale of its most beloved disciple, young Frankie Presto, a war orphan raised by a blind music teacher in a small Spanish town. At nine years old, Frankie is sent to America in the bottom of a boat.",
         "coverImage": "https://covers.openlibrary.org/b/id/12714923-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17356888W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Magic_Strings_of_Frankie_Presto",
         "downloadUrl": ""
     },
     {
@@ -3183,7 +3183,7 @@ const books = [
         "genre": "Children, Young Adult, Fantasy",
         "description": "What if? Why not? Could it be? When a fortune teller's tent appears in the market square of the city of Baltese, orphan Peter Augustus Duchenne knows the questions that he needs to ask: Does his sister still live? And if so, how can he find her? The fortune...",
         "coverImage": "https://covers.openlibrary.org/b/id/6283667-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL468665W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Magician%27s_Elephant",
         "downloadUrl": ""
     },
     {
@@ -3192,7 +3192,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "Meredith Stratton stood at the large plate-glass window in her private office which looked downtown, marveling at the gleaming spires rising up in front of her.",
         "coverImage": "https://covers.openlibrary.org/b/id/4984003-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14860254W",
+        "detailsUrl": "https://openlibrary.org/books/OL9236063M",
         "downloadUrl": ""
     },
     {
@@ -3201,7 +3201,7 @@ const books = [
         "genre": "Drama",
         "description": "E-Book Extras: ONE: An Interview with Jennifer Haigh; TWO: Reading Group Guide. A stunning follow-up to her bestselling debut, Mrs.",
         "coverImage": "https://covers.openlibrary.org/b/id/26268-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5721930W",
+        "detailsUrl": "https://openlibrary.org/books/OL28430392M",
         "downloadUrl": ""
     },
     {
@@ -3210,7 +3210,7 @@ const books = [
         "genre": "Fiction",
         "description": "Following her Mutant Message Down Under, Marlo Morgan's new novel is a tale of self-enlightenment about aboriginal twins separated at birth and the search for roots that reunites them from opposite sides of the globe.",
         "coverImage": "https://covers.openlibrary.org/b/id/22776-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1884178W",
+        "detailsUrl": "https://openlibrary.org/books/OL359880M",
         "downloadUrl": ""
     },
     {
@@ -3219,7 +3219,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "At age twenty-one, Auburn Reed has already lost everything important to her. In her fight to rebuild her shattered life, she has her goals in sight and there is no room for mistakes.",
         "coverImage": "https://covers.openlibrary.org/b/id/14418402-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19998163W",
+        "detailsUrl": "https://openlibrary.org/books/OL62084534M",
         "downloadUrl": ""
     },
     {
@@ -3228,7 +3228,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "In the 1680s the slave trade in the Americas is still in its infancy. Jacob Vaark is an Anglo-Dutch trader and adventurer, with a small holding in the harsh North.",
         "coverImage": "https://covers.openlibrary.org/b/id/6753348-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL50560W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/A_Mercy",
         "downloadUrl": ""
     },
     {
@@ -3237,7 +3237,7 @@ const books = [
         "genre": "Romance, Drama",
         "description": "\"In Hopeless, Sky left no secret unearthed, no feeling unshared and no memory forgotten, but Holder's past remains a mystery. He is haunted by the little girl he let walk away from him and he has spent his entire life searching for her.",
         "coverImage": "https://covers.openlibrary.org/b/id/9326787-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19705711W",
+        "detailsUrl": "https://openlibrary.org/books/OL26918886M",
         "downloadUrl": ""
     },
     {
@@ -3246,7 +3246,7 @@ const books = [
         "genre": "Drama",
         "description": "Remembering childhood stories her grandfather once told her, young physician Natalia becomes convinced that he spent his last days searching for \"the deathless man,\" a vagabond who claimed to be immortal.",
         "coverImage": "https://covers.openlibrary.org/b/id/6684589-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16278506W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Tiger%27s_Wife",
         "downloadUrl": ""
     },
     {
@@ -3255,7 +3255,7 @@ const books = [
         "genre": "Mystery, Drama",
         "description": "A mystery book by Carolyn Wall, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/8240029-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL13650729W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Sweeping_Up_Glass",
         "downloadUrl": ""
     },
     {
@@ -3264,7 +3264,7 @@ const books = [
         "genre": "Adventure, Fiction",
         "description": "A adventure book by Clive Cussler & Thomas Perry, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/works/OL38089570W",
+        "detailsUrl": "https://openlibrary.org/books/OL51754579M",
         "downloadUrl": ""
     },
     {
@@ -3273,7 +3273,7 @@ const books = [
         "genre": "Memoir, Fiction",
         "description": "A memoir book by Kevin Horrigan, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/3936794-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL3924325W",
+        "detailsUrl": "https://openlibrary.org/books/OL1711722M",
         "downloadUrl": ""
     },
     {
@@ -3282,7 +3282,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "Sociopath Solana Rojas uses a stolen identity as a private caregiver to gain access to her intended victims while endeavoring to outmaneuver private investigator Kinsey Millhone.",
         "coverImage": "https://covers.openlibrary.org/b/id/8265387-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16466305W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/%22T%22_Is_for_Trespass",
         "downloadUrl": ""
     },
     {
@@ -3291,7 +3291,7 @@ const books = [
         "genre": "Fiction",
         "description": "With the incomparable vision and breathtaking detail that brought his now-classic Marstrilogy to vivid life, bestselling author KIM STANLEY ROBINSON boldly imagines an alternate history of the last seven hundred years.",
         "coverImage": "https://covers.openlibrary.org/b/id/368194-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL81659W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Years_of_Rice_and_Salt",
         "downloadUrl": ""
     },
     {
@@ -3300,7 +3300,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "I remember that first day quite clearly.",
         "coverImage": "https://covers.openlibrary.org/b/id/76554-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL3271098W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Assassini",
         "downloadUrl": ""
     },
     {
@@ -3309,7 +3309,7 @@ const books = [
         "genre": "Young Adult, Romance, Children",
         "description": "A young adult book by Jennifer L. Armentrout, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/12916923-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20031490W",
+        "detailsUrl": "https://openlibrary.org/books/OL32576863M",
         "downloadUrl": ""
     },
     {
@@ -3318,7 +3318,7 @@ const books = [
         "genre": "Drama",
         "description": "A drama book by Elif Shafak, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/8800014-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20154953W",
+        "detailsUrl": "https://openlibrary.org/books/OL29348491M",
         "downloadUrl": ""
     },
     {
@@ -3327,7 +3327,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "Lolita, light of my life, fire of my loins.",
         "coverImage": "https://covers.openlibrary.org/b/id/12984540-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL627084W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Lolita",
         "downloadUrl": ""
     },
     {
@@ -3336,7 +3336,7 @@ const books = [
         "genre": "Young Adult, Fiction",
         "description": "For Grandma who showed me there can be light in the darkness.",
         "coverImage": "https://covers.openlibrary.org/b/id/15769945-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL45864308W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Hate_U_Give",
         "downloadUrl": ""
     },
     {
@@ -3345,7 +3345,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "A mystery book by Michael Lewin, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/7315896-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL462330W",
+        "detailsUrl": "https://openlibrary.org/books/OL4541169M",
         "downloadUrl": ""
     },
     {
@@ -3354,7 +3354,7 @@ const books = [
         "genre": "Classic, Young Adult, Children",
         "description": "Se querem mesmo ouvir o que aconteceu, a primeira coisa que vão querer saber é onde eu nasci, como passei a porcaria da minha infância, o que meus pais faziam antes que eu nascesse, e toda essa lenga-lenga tipo David Copperfield, mas, para dizer a verdade...",
         "coverImage": "https://covers.openlibrary.org/b/id/9273490-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL3335245W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Catcher_in_the_Rye",
         "downloadUrl": ""
     },
     {
@@ -3363,7 +3363,7 @@ const books = [
         "genre": "Dystopian, Fiction",
         "description": "Yakmak bir zevkti. Bir şeylerin yendiğini görmek, karardığını ve değiştirildiğini görmek özel bir zekti.",
         "coverImage": "https://covers.openlibrary.org/b/id/12993656-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL103123W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Fahrenheit_451",
         "downloadUrl": ""
     },
     {
@@ -3372,7 +3372,7 @@ const books = [
         "genre": "Mystery, Memoir",
         "description": "The boy's stringy brown hair fell over one eye.",
         "coverImage": "https://covers.openlibrary.org/b/id/3871439-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2008582W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Mallory%27s_Oracle",
         "downloadUrl": ""
     },
     {
@@ -3381,7 +3381,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "Life and a dismal last name are the only two things Beyah's parents ever gave her. After carving her path all on her own, Beyah is well on her way to bigger and better things, thanks to no one but herself.",
         "coverImage": "https://covers.openlibrary.org/b/id/13170122-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL29328354W",
+        "detailsUrl": "https://openlibrary.org/books/OL49110210M",
         "downloadUrl": ""
     },
     {
@@ -3390,7 +3390,7 @@ const books = [
         "genre": "Young Adult, Drama",
         "description": "A young adult book by Padma Venkatraman, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/2413572-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL9003204W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Climbing_the_Stairs",
         "downloadUrl": ""
     },
     {
@@ -3399,7 +3399,7 @@ const books = [
         "genre": "Fiction",
         "description": "Larry Weller, born in 1950, is an ordinary guy made extraordinary by his creator's perception, irony and tenderness. Carol Shields gives us, as it were, a CAT scan of his life, in episodes between 1977 and 1997 that flash back and forward seamlessly.",
         "coverImage": "https://covers.openlibrary.org/b/id/9157760-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL18341W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Larry%27s_Party",
         "downloadUrl": ""
     },
     {
@@ -3408,7 +3408,7 @@ const books = [
         "genre": "Fantasy, Young Adult, Children",
         "description": "It took seven years to get the letter right.",
         "coverImage": "https://covers.openlibrary.org/b/id/7990753-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17715454W",
+        "detailsUrl": "https://openlibrary.org/books/OL63609323M",
         "downloadUrl": ""
     },
     {
@@ -3417,7 +3417,7 @@ const books = [
         "genre": "Mystery, Drama",
         "description": "Brad Meltzer--author of the #1 New York Times bestseller The Book of Fate--returns with his most thrilling and emotionally powerful novel to date. In Chapter Four of the Bible, Cain kills Abel. It is the world's most famous murder.",
         "coverImage": "https://covers.openlibrary.org/b/id/7122037-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1818520W",
+        "detailsUrl": "https://openlibrary.org/books/OL32081802M",
         "downloadUrl": ""
     },
     {
@@ -3426,7 +3426,7 @@ const books = [
         "genre": "Fantasy, Young Adult, Romance",
         "description": "Long before she was the terror of Wonderland—the infamous Queen of Hearts—she was just a girl who wanted to fall in love. Long before she was the terror of Wonderland, she was just a girl who wanted to fall in love.",
         "coverImage": "https://covers.openlibrary.org/b/id/8197844-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17886378W",
+        "detailsUrl": "https://openlibrary.org/books/OL60309389M",
         "downloadUrl": ""
     },
     {
@@ -3435,7 +3435,7 @@ const books = [
         "genre": "Fantasy, Young Adult, Adventure",
         "description": "Nikolai Lantsov has always had a gift for the impossible. No one knows what he endured in his country’s bloody civil war—and he intends to keep it that way.",
         "coverImage": "https://covers.openlibrary.org/b/id/12714913-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19070821W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/King_of_Scars",
         "downloadUrl": ""
     },
     {
@@ -3444,7 +3444,7 @@ const books = [
         "genre": "Fantasy, Young Adult, Adventure",
         "description": "The Demon King. As Fjerda’s massive army prepares to invade, Nikolai Lantsov will summon every bit of his ingenuity and charm—and even the monster within—to win this fight.",
         "coverImage": "https://covers.openlibrary.org/b/id/10394566-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL21703280W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Rule_of_Wolves",
         "downloadUrl": ""
     },
     {
@@ -3453,7 +3453,7 @@ const books = [
         "genre": "Young Adult, Fiction",
         "description": "It Happens THAT I am going through a period of great un happiness and loss just now.",
         "coverImage": "https://covers.openlibrary.org/b/id/10713534-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL18342W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Unless",
         "downloadUrl": ""
     },
     {
@@ -3462,7 +3462,7 @@ const books = [
         "genre": "Young Adult, Romance, Children",
         "description": "340 pages ; 22 cm.840L Lexile",
         "coverImage": "https://covers.openlibrary.org/b/id/8973022-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17587864W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Girl_Online",
         "downloadUrl": ""
     },
     {
@@ -3471,7 +3471,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "The way ass whole is misspelled in red spray paint across the back door of Bib's makes me think of my mother.",
         "coverImage": "images/itstartswithus.jpe",
-        "detailsUrl": "https://openlibrary.org/works/OL27733867W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/It_Starts_with_Us",
         "downloadUrl": ""
     },
     {
@@ -3480,7 +3480,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "For my father, who tried his very best not to be his worst. And for my mother, who made sure we never saw him at his worst.",
         "coverImage": "https://covers.openlibrary.org/b/id/10473609-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL18020194W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/It_Ends_with_Us",
         "downloadUrl": ""
     },
     {
@@ -3489,7 +3489,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "\"Beloved #1 New York Times bestselling author Colleen Hoover returns with an unforgettable love story between a writer and his unexpected muse. Fallon meets Ben, an aspiring novelist, the day before her scheduled cross-country move.",
         "coverImage": "https://covers.openlibrary.org/b/id/9219001-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20018811W",
+        "detailsUrl": "https://openlibrary.org/books/OL43581194M",
         "downloadUrl": ""
     },
     {
@@ -3498,7 +3498,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "After serving five years in prison for a tragic mistake, Kenna Rowan returns to the town where it all went wrong, hoping to reunite with her four-year-old daughter. But the bridges Kenna burned are proving impossible to rebuild.",
         "coverImage": "https://covers.openlibrary.org/b/id/12504366-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL26758111W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Reminders_of_Him",
         "downloadUrl": ""
     },
     {
@@ -3507,7 +3507,7 @@ const books = [
         "genre": "Romance, Drama",
         "description": "\"The #1 New York Times bestselling author of It Ends with Us--whose writing is \"emotionally wrenching and utterly original\" (Sarah Shepard, New York Times bestselling author of the Pretty Little Liars series)--delivers a tour de force novel about a troubled...",
         "coverImage": "https://covers.openlibrary.org/b/id/10317914-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19747970W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/All_Your_Perfects",
         "downloadUrl": ""
     },
     {
@@ -3516,7 +3516,7 @@ const books = [
         "genre": "Drama, Young Adult, Fantasy",
         "description": "In 1950, a young doctor called Norton Perina signs on with the anthropologist Paul Tallent for an expedition to the remote Micronesian island of Ivu'ivu in search of a rumored lost tribe.",
         "coverImage": "https://covers.openlibrary.org/b/id/8420417-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19111131W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_People_in_the_Trees",
         "downloadUrl": ""
     },
     {
@@ -3525,7 +3525,7 @@ const books = [
         "genre": "Horror, Romance",
         "description": "When Leeds meets Layla, he’s convinced he’ll spend the rest of his life with her—until an unexpected attack leaves Layla fighting for her life.",
         "coverImage": "https://covers.openlibrary.org/b/id/10533096-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20768985W",
+        "detailsUrl": "https://openlibrary.org/books/OL42254514M",
         "downloadUrl": ""
     },
     {
@@ -3534,7 +3534,7 @@ const books = [
         "genre": "Romance, Mystery",
         "description": "Lowen Ashleigh is a struggling writer on the brink of financial ruin when she accepts the job offer of a lifetime. Jeremy Crawford, husband of bestselling author Verity Crawford, has hired Lowen to complete the remaining books in a successful series his...",
         "coverImage": "https://covers.openlibrary.org/b/id/8747160-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20068530W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Verity_(novel)",
         "downloadUrl": ""
     },
     {
@@ -3543,7 +3543,7 @@ const books = [
         "genre": "Young Adult, Mystery, Children",
         "description": "Charlotte Davis is in pieces. At 17 she's already lost more than most people do in a lifetime. But she's learned how to forget. The broken glass washes away the sorrow until there is nothing but calm. You don't have to think about your father and the river.",
         "coverImage": "https://covers.openlibrary.org/b/id/8888850-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20234863W",
+        "detailsUrl": "https://openlibrary.org/books/OL51323929M",
         "downloadUrl": ""
     },
     {
@@ -3552,7 +3552,7 @@ const books = [
         "genre": "Young Adult, Drama",
         "description": "Everyone thinks they know Libby Strout, the girl once dubbed “America’s Fattest Teen.” But no one’s taken the time to look past her weight to get to know who she really is.",
         "coverImage": "https://covers.openlibrary.org/b/id/9325117-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20037217W",
+        "detailsUrl": "https://openlibrary.org/books/OL45802541M",
         "downloadUrl": ""
     },
     {
@@ -3561,7 +3561,7 @@ const books = [
         "genre": "Drama",
         "description": "Diana O’Toole is perfectly on track. She will be married by thirty, done having kids by thirty-five, and move out to the New York City suburbs, all while climbing the professional ladder in the cutthroat art auction world.",
         "coverImage": "https://covers.openlibrary.org/b/id/11126598-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL24503616W",
+        "detailsUrl": "https://openlibrary.org/books/OL58627425M",
         "downloadUrl": ""
     },
     {
@@ -3570,7 +3570,7 @@ const books = [
         "genre": "Romance, Mystery",
         "description": "No 1 New York Times bestselling author of Hopeless joins forces with the New York Times bestselling author of Mud Vein. Together, they have created a gripping, romantic tale unlike any other.",
         "coverImage": "https://covers.openlibrary.org/b/id/10551706-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL28948986W",
+        "detailsUrl": "https://openlibrary.org/books/OL46057123M",
         "downloadUrl": ""
     },
     {
@@ -3579,7 +3579,7 @@ const books = [
         "genre": "Drama, Romance, Memoir",
         "description": "Film legend and ’60s It Girl Evelyn Hugo has just announced that she will auction off 12 of her most memorable gowns through Christie’s to raise money for breast cancer research.",
         "coverImage": "https://covers.openlibrary.org/b/id/8354226-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL18203673W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Seven_Husbands_of_Evelyn_Hugo",
         "downloadUrl": ""
     },
     {
@@ -3588,7 +3588,7 @@ const books = [
         "genre": "Young Adult, Children, Drama",
         "description": "A beautiful and distinguished family. A private island. A brilliant, damaged girl; a passionate, political boy. A group of four friends -- the Liars -- whose friendship turns destructive. A revolution. An accident. A secret. Lies upon lies. True love.",
         "coverImage": "https://covers.openlibrary.org/b/id/14425312-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17071448W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/We_Were_Liars",
         "downloadUrl": ""
     },
     {
@@ -3597,7 +3597,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "I know I'm not an ordinary ten-year-old kid.",
         "coverImage": "images/wonder.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16142094W",
+        "detailsUrl": "https://openlibrary.org/books/OL33284487M",
         "downloadUrl": ""
     },
     {
@@ -3606,7 +3606,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "\"A bolt of lightning on my kicks, the court is sizzling, my sweat is drizzling. Stop all that quivering, cuz tonight I'm delivering,\" raps basketball phenom Josh Bell.",
         "coverImage": "https://covers.openlibrary.org/b/id/7336870-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17081974W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Crossover",
         "downloadUrl": ""
     },
     {
@@ -3615,7 +3615,7 @@ const books = [
         "genre": "Young Adult, Drama",
         "description": "Maguire is bad luck. No matter how many charms she buys or good luck rituals she performs, horrible things happen. She spends a lot of time in her room to avoid causing damage. But then she meets Jordy, a talented, lucky, aspiring tennis star.",
         "coverImage": "https://covers.openlibrary.org/b/id/13084337-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20032124W",
+        "detailsUrl": "https://openlibrary.org/books/OL27212167M",
         "downloadUrl": ""
     },
     {
@@ -3624,7 +3624,7 @@ const books = [
         "genre": "Drama, Young Adult, Children",
         "description": "As summer wheat came ripe, so did I, born at home, on the kitchen floor.",
         "coverImage": "https://covers.openlibrary.org/b/id/4977479-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1847168W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Out_of_the_Dust",
         "downloadUrl": ""
     },
     {
@@ -3633,7 +3633,7 @@ const books = [
         "genre": "Children, Young Adult",
         "description": "The good-natured son of a baker wins the heart of a princess, with the help of a fairy and a magic goose.",
         "coverImage": "https://covers.openlibrary.org/b/id/52906-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14375W",
+        "detailsUrl": "https://openlibrary.org/books/OL3552024M",
         "downloadUrl": ""
     },
     {
@@ -3642,7 +3642,7 @@ const books = [
         "genre": "Memoir, Classic",
         "description": "Contains primary source material.",
         "coverImage": "https://covers.openlibrary.org/b/id/14849796-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1928224W",
+        "detailsUrl": "https://openlibrary.org/books/OL26377949M",
         "downloadUrl": ""
     },
     {
@@ -3651,7 +3651,7 @@ const books = [
         "genre": "Classic",
         "description": "AT length, on Saturday, the last day of August, 1839, we two, brothers, and natives of Concord, weighed anchor in this river port; for Concord, too, lies under the sun, a port of entry and departure for the bodies as well as the souls of men; one shore at...",
         "coverImage": "https://covers.openlibrary.org/b/id/8244612-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL55670W",
+        "detailsUrl": "https://openlibrary.org/books/OL58685328M",
         "downloadUrl": ""
     },
     {
@@ -3660,7 +3660,7 @@ const books = [
         "genre": "Drama, Children",
         "description": "A drama book by Michael Harrison & Christopher Stuart-Clark (Eds.), available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/10393068-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19247499W",
+        "detailsUrl": "https://openlibrary.org/books/OL20901582M",
         "downloadUrl": ""
     },
     {
@@ -3669,7 +3669,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "A wealthy Venetian man attracts several would-be heirs.",
         "coverImage": "https://covers.openlibrary.org/b/id/5612920-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1085433W",
+        "detailsUrl": "https://openlibrary.org/books/OL22300936M",
         "downloadUrl": ""
     },
     {
@@ -3678,7 +3678,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "A Street in Bath. Coachman crosses the stage.",
         "coverImage": "https://covers.openlibrary.org/b/id/905015-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1062545W",
+        "detailsUrl": "https://openlibrary.org/books/OL24173120M",
         "downloadUrl": ""
     },
     {
@@ -3687,7 +3687,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "Shakespeare's tragedy of jealousy and suspicion presented scene by scene in comic book format.",
         "coverImage": "https://covers.openlibrary.org/b/id/7165018-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL258850W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Othello",
         "downloadUrl": ""
     },
     {
@@ -3696,7 +3696,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "Old John of Gaunt, time-honoured Lancaster,",
         "coverImage": "https://covers.openlibrary.org/b/id/9069548-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL362665W",
+        "detailsUrl": "https://openlibrary.org/books/OL47821165M",
         "downloadUrl": ""
     },
     {
@@ -3705,7 +3705,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "A classic book by William Shakespeare, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/14031730-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL362210W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Twelfth_Night",
         "downloadUrl": ""
     },
     {
@@ -3714,7 +3714,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "MASTER: Boatswain! BOATSWAIN: Here master: what cheer?",
         "coverImage": "https://covers.openlibrary.org/b/id/8155661-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL362699W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Tempest",
         "downloadUrl": ""
     },
     {
@@ -3723,7 +3723,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "A classic book by William Shakespeare, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/works/OL41296516W",
+        "detailsUrl": "https://openlibrary.org/books/OL56094987M",
         "downloadUrl": ""
     },
     {
@@ -3732,7 +3732,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "1.1 Enter Flavius, Marullus, and certain commoners, one a Carpenter, another a Cobbler, over the stage",
         "coverImage": "https://covers.openlibrary.org/b/id/7901303-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL362702W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Julius_Caesar_(play)",
         "downloadUrl": ""
     },
     {
@@ -3741,7 +3741,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "Romeo and Juliet is a tragedy written by William Shakespeare early in his career about two young Italian star-crossed lovers whose deaths ultimately reconcile their feuding families.",
         "coverImage": "https://covers.openlibrary.org/b/id/8257991-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL362427W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Romeo_and_Juliet",
         "downloadUrl": ""
     },
     {
@@ -3750,7 +3750,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "In this quintessential Shakespeare tragedy, a young prince's halting pursuit of revenge for the murder of his father unfolds in a series of highly charged confrontations that have held audiences spellbound for nearly four centuries.",
         "coverImage": "https://covers.openlibrary.org/b/id/8281954-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL9170454W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Hamlet",
         "downloadUrl": ""
     },
     {
@@ -3759,7 +3759,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "A fine spring morning on the river Meuse, between Lorraine and Champagne, in the year 1429 A.D., in the castle of Vaucouleurs.",
         "coverImage": "https://covers.openlibrary.org/b/id/6559704-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15151190W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Saint_Joan_(play)",
         "downloadUrl": ""
     },
     {
@@ -3768,7 +3768,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "There was a certain island in the sea, the only inhabitants of which were an old man, whose name was Prospero, and his daughter Miranda, a very beautiful young lady.",
         "coverImage": "https://covers.openlibrary.org/b/id/12569842-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL44841W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Tales_from_Shakespeare",
         "downloadUrl": ""
     },
     {
@@ -3777,7 +3777,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "A classic book by William Wordsworth, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/6995100-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL26368W",
+        "detailsUrl": "https://openlibrary.org/books/OL15026660M",
         "downloadUrl": ""
     },
     {
@@ -3786,7 +3786,7 @@ const books = [
         "genre": "Memoir, Romance",
         "description": "A memoir book by Anna Pasternak, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/6821759-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2361771W",
+        "detailsUrl": "https://openlibrary.org/books/OL28426831M",
         "downloadUrl": ""
     },
     {
@@ -3795,7 +3795,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "Shakespeare's The Taming of the Shrew is a lively, vigorous and much-adapted play.",
         "coverImage": "https://covers.openlibrary.org/b/id/7889534-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL362690W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Taming_of_the_Shrew",
         "downloadUrl": ""
     },
     {
@@ -3804,7 +3804,7 @@ const books = [
         "genre": "Horror, Fantasy, Mystery",
         "description": "Author - Joan Aiken - The homely and the exotic mix in fifteen unique tales. The macabre and witty stories are a melange of horror guaranteed to send chills up the spine of any sleepless reader.",
         "coverImage": "https://covers.openlibrary.org/b/id/8188377-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14851434W",
+        "detailsUrl": "https://openlibrary.org/books/OL22327820M",
         "downloadUrl": ""
     },
     {
@@ -3813,7 +3813,7 @@ const books = [
         "genre": "Fiction",
         "description": "A fiction book by Matthew Kneale, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/242790-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL38190W",
+        "detailsUrl": "https://openlibrary.org/books/OL27766013M",
         "downloadUrl": ""
     },
     {
@@ -3822,7 +3822,7 @@ const books = [
         "genre": "Dystopian, Fiction",
         "description": "A squat grey building of only thirty-four stories.",
         "coverImage": "https://covers.openlibrary.org/b/id/8231823-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL64365W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Brave_New_World",
         "downloadUrl": ""
     },
     {
@@ -3831,7 +3831,7 @@ const books = [
         "genre": "Adventure, Children",
         "description": "SQUIRE TRELAWNEY, Doctor Livesey, and the rest of these gentlemen having asked me to write down the whole particulars about Treasure Island, from the beginning to the end, keeping nothing back but the bearings of the island, and that only because there is...",
         "coverImage": "https://covers.openlibrary.org/b/id/13859660-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL24034W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Treasure_Island",
         "downloadUrl": ""
     },
     {
@@ -3840,7 +3840,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "A mystery book by John Trenhaile, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/4942479-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL4320874W",
+        "detailsUrl": "https://openlibrary.org/books/OL9242765M",
         "downloadUrl": ""
     },
     {
@@ -3849,7 +3849,7 @@ const books = [
         "genre": "Classic, Adventure, Children",
         "description": "My true name is so well known in the records, or registers, at Newgate and in the Old Bailey, and there are some things of such consequence still depending there relating to my particular conduct, that it is not to be expected I should set my name or the...",
         "coverImage": "https://covers.openlibrary.org/b/id/12997559-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL45139W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Moll_Flanders",
         "downloadUrl": ""
     },
     {
@@ -3858,7 +3858,7 @@ const books = [
         "genre": "Children, Young Adult",
         "description": "I'm coming, I said! Sausages and sweet bread!",
         "coverImage": "https://covers.openlibrary.org/b/id/13335427-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL28570037W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Wind_in_the_Willows_(play)",
         "downloadUrl": ""
     },
     {
@@ -3867,7 +3867,7 @@ const books = [
         "genre": "Comedy, Fiction",
         "description": "\"They made a silly mistake, though,\" the Professor of History said, and his smile, as Dixon watched, gradually sank beneath the surface of his features at the memory.",
         "coverImage": "https://covers.openlibrary.org/b/id/100313-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1863530W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Lucky_Jim",
         "downloadUrl": ""
     },
     {
@@ -3876,7 +3876,7 @@ const books = [
         "genre": "Children, Mystery, Adventure",
         "description": "I OUGHT TO BEGIN with the footsteps; but first of all I must tell you that my name is William Jones and that I was twelve years old when I began to hear them.",
         "coverImage": "https://covers.openlibrary.org/b/id/223838-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL36312W",
+        "detailsUrl": "https://openlibrary.org/books/OL6783509M",
         "downloadUrl": ""
     },
     {
@@ -3885,7 +3885,7 @@ const books = [
         "genre": "Romance, Mystery",
         "description": "In the scorching Australian desert, a wild, beautiful woman rescues a man from death. And discovers a stunning new life. He is a handsome English aristocrat, sprawled in the dunes, dying of thirst.",
         "coverImage": "https://covers.openlibrary.org/b/id/7220544-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5091754W",
+        "detailsUrl": "https://openlibrary.org/books/OL17361440M",
         "downloadUrl": ""
     },
     {
@@ -3894,7 +3894,7 @@ const books = [
         "genre": "Dystopian, Fiction",
         "description": "This book is about a post apocalyptic world returned back to the times of the horse and carriage seen through the eyes of a young boy.",
         "coverImage": "https://covers.openlibrary.org/b/id/6669244-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1911334W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Chrysalids",
         "downloadUrl": ""
     },
     {
@@ -3903,7 +3903,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "A mystery book by Clive Egleton, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/7011574-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1867593W",
+        "detailsUrl": "https://openlibrary.org/books/OL2867854M",
         "downloadUrl": ""
     },
     {
@@ -3912,7 +3912,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "Paddy Meehan has just started work on the Scottish Daily News when a toddler is abducted. Two eleven-year-old boys are arrested for his murder and Paddy is shocked to discover that one of them is her fiancé's cousin, Callum.",
         "coverImage": "https://covers.openlibrary.org/b/id/10199409-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20876926W",
+        "detailsUrl": "https://openlibrary.org/books/OL28272015M",
         "downloadUrl": ""
     },
     {
@@ -3921,7 +3921,7 @@ const books = [
         "genre": "Classic, Children",
         "description": "Among other public buildings in a certain town, which for many reasons it will be prudent to refrain from mentioning, and to which I will assign no fictitious name, there is one anciently common to most towns, great or small: to wit, a workhouse; and in this...",
         "coverImage": "https://covers.openlibrary.org/b/id/13300802-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8193478W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Oliver_Twist_(play)",
         "downloadUrl": ""
     },
     {
@@ -3930,7 +3930,7 @@ const books = [
         "genre": "Adventure, Fiction",
         "description": "A adventure book by Alexandre Dumas, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/14566978-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL24235265W",
+        "detailsUrl": "https://openlibrary.org/books/OL32049021M",
         "downloadUrl": ""
     },
     {
@@ -3939,7 +3939,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "A mystery book by Sir Arthur Conan Doyle, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/9892489-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14930248W",
+        "detailsUrl": "https://openlibrary.org/books/OL22638604M",
         "downloadUrl": ""
     },
     {
@@ -3948,7 +3948,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "The Return of Sherlock Holmes is a 1905 collection of 13 Sherlock Holmes stories, originally published in 1903–1904, by Arthur Conan Doyle. The stories were published in the Strand Magazine in Britain and Collier's in the United States.",
         "coverImage": "https://covers.openlibrary.org/b/id/9246467-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL262477W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Return_of_Sherlock_Holmes_(play)",
         "downloadUrl": ""
     },
     {
@@ -3957,7 +3957,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "A mystery book by Sir Arthur Conan Doyle, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/works/OL29075189W",
+        "detailsUrl": "https://openlibrary.org/books/OL63367668M",
         "downloadUrl": ""
     },
     {
@@ -3966,7 +3966,7 @@ const books = [
         "genre": "Mystery, Classic",
         "description": "Para Sherlock Holmes, ela é sempre a mulher.",
         "coverImage": "https://covers.openlibrary.org/b/id/6717853-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL262421W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Sherlock_Holmes_(play)",
         "downloadUrl": ""
     },
     {
@@ -3975,7 +3975,7 @@ const books = [
         "genre": "Fantasy, Fiction",
         "description": "THE DRUID STOOD IN the doorway, as still as a figure carven in dark stone, watching the riders come up the hill under the oaks.",
         "coverImage": "https://covers.openlibrary.org/b/id/524433-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL6032720W",
+        "detailsUrl": "https://openlibrary.org/books/OL8053474M",
         "downloadUrl": ""
     },
     {
@@ -3984,7 +3984,7 @@ const books = [
         "genre": "Classic, Romance",
         "description": "THERE was no possibility of taking a walk that day.",
         "coverImage": "images/janeeyre.webp",
-        "detailsUrl": "https://openlibrary.org/works/OL1095427W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Jane_Eyre",
         "downloadUrl": ""
     },
     {
@@ -3993,7 +3993,7 @@ const books = [
         "genre": "Classic, Romance",
         "description": "MY godmother lived in a handsome house in the clean and ancient town of Bretton.",
         "coverImage": "https://covers.openlibrary.org/b/id/5737854-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1095403W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Villette_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4002,7 +4002,7 @@ const books = [
         "genre": "Classic",
         "description": "Of late years an abundant shower of curates has fallen upon the north of England: they lie very thick on the hills; every parish has one or more of them; they are young enough to be very active, and ought to be doing a great deal of good.",
         "coverImage": "https://covers.openlibrary.org/b/id/11024634-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1095397W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Shirley_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4011,7 +4011,7 @@ const books = [
         "genre": "Adventure, Classic",
         "description": "A surging, something, murmuring crowd of beings that are human only in name,for to the eye and ear they seem naught but the lust of vengeance and of hate.",
         "coverImage": "https://covers.openlibrary.org/b/id/479102-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1253285W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Scarlet_Pimpernel",
         "downloadUrl": ""
     },
     {
@@ -4020,7 +4020,7 @@ const books = [
         "genre": "Classic",
         "description": "One of Greene’s most powerful novels, the book takes as its theme the era of religious suppression in Mexico during the early 1930’s.",
         "coverImage": "https://covers.openlibrary.org/b/id/4345363-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL106084W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Power_and_the_Glory",
         "downloadUrl": ""
     },
     {
@@ -4029,7 +4029,7 @@ const books = [
         "genre": "Romance, Comedy",
         "description": "Suddenly realizing that he longs to be a father, despite the lack of interest of his girlfriend Izzy, writer Dave Harding is forced to take a job for Teen Scene magazine, a position that brings him face to face with potential fatherhood.",
         "coverImage": "https://covers.openlibrary.org/b/id/2399789-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5752666W",
+        "detailsUrl": "https://openlibrary.org/books/OL3323762M",
         "downloadUrl": ""
     },
     {
@@ -4038,7 +4038,7 @@ const books = [
         "genre": "Romance, Mystery",
         "description": "Jenny-May Butler, the little girl who lived across the road from me, went missing when I was a child.",
         "coverImage": "https://covers.openlibrary.org/b/id/4796956-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5727027W",
+        "detailsUrl": "https://openlibrary.org/books/OL24943650M",
         "downloadUrl": ""
     },
     {
@@ -4047,7 +4047,7 @@ const books = [
         "genre": "Fiction, Adventure",
         "description": "Peter F. Hamilton's superbly imagined, cunningly plotted interstellar adventures are conceived on a staggeringly epic scale and filled with fully realized human and alien characters as complex as they are engaging.",
         "coverImage": "https://covers.openlibrary.org/b/id/211015-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL474023W",
+        "detailsUrl": "https://openlibrary.org/books/OL27100690M",
         "downloadUrl": ""
     },
     {
@@ -4056,7 +4056,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "A young adult book by N. D. Gomes, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/works/OL26488181W",
+        "detailsUrl": "https://openlibrary.org/books/OL35799080M",
         "downloadUrl": ""
     },
     {
@@ -4065,7 +4065,7 @@ const books = [
         "genre": "Romance, Comedy",
         "description": "You are invited to my 7th birthday party on Tuesday the 8th of April in my house.",
         "coverImage": "https://covers.openlibrary.org/b/id/546543-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5727024W",
+        "detailsUrl": "https://openlibrary.org/books/OL8143669M",
         "downloadUrl": ""
     },
     {
@@ -4074,7 +4074,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "My father's family name being Pirrip, and my christian name Philip, I called myself Pip, and came to be called Pip.",
         "coverImage": "images/greatexpectations.webp",
-        "detailsUrl": "https://openlibrary.org/works/OL8721462W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Great_Expectations",
         "downloadUrl": ""
     },
     {
@@ -4083,7 +4083,7 @@ const books = [
         "genre": "Fiction",
         "description": "\"A startling and evocative novel, harkening to both One Day and Gravity, a man and a woman revisit memories of their love affair on a utopian Earth while they are trapped in the vast void of space with only ninety minutes of oxygen left.",
         "coverImage": "https://covers.openlibrary.org/b/id/13264456-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20057679W",
+        "detailsUrl": "https://openlibrary.org/books/OL28173193M",
         "downloadUrl": ""
     },
     {
@@ -4092,7 +4092,7 @@ const books = [
         "genre": "Classic, Romance, Children",
         "description": "WHETHER I shall turn out to be the hero of my own life, or whether that station will be held by any body else, these pages must show.",
         "coverImage": "https://covers.openlibrary.org/b/id/1048892-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8662242W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/David_Copperfield",
         "downloadUrl": ""
     },
     {
@@ -4101,7 +4101,7 @@ const books = [
         "genre": "Classic",
         "description": "IN these times of ours, though concerning the exact year there is no need to be precise, a boat of dirty and disreputable appearance, with two figures in it, floated on the Thames, between South Bridge which is of iron, and London Bridge which is of stone, as...",
         "coverImage": "https://covers.openlibrary.org/b/id/13136200-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL13162727W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Our_Mutual_Friend",
         "downloadUrl": ""
     },
     {
@@ -4110,7 +4110,7 @@ const books = [
         "genre": "Classic, Horror, Children",
         "description": "A reprinting of the 1843 first edition, complete with the original illustrations, is supplemented by over eighty related sketches and annotations on and analyses of the text and historical notes on the writing of \"The Christmas Carol.\"",
         "coverImage": "https://covers.openlibrary.org/b/id/12875748-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL32466W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/A_Christmas_Carol",
         "downloadUrl": ""
     },
     {
@@ -4119,7 +4119,7 @@ const books = [
         "genre": "Classic, Young Adult, Children",
         "description": "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the spring of hope, it was the winter of despair, we had everything before us, we had nothing before us, we were all going direct to Heaven...",
         "coverImage": "images/twocities.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8193465W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/A_Tale_of_Two_Cities",
         "downloadUrl": ""
     },
     {
@@ -4128,7 +4128,7 @@ const books = [
         "genre": "Classic",
         "description": "Dickens scathing portrait of Victorian industrial society and its misapplied utilitarian philosophy, Hard Times features schoolmaster Thomas Gradgrind, one of his most richly dimensional, memorable characters.",
         "coverImage": "images/hardtimes.webp",
-        "detailsUrl": "https://openlibrary.org/works/OL8193387W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Hard_Times_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4137,7 +4137,7 @@ const books = [
         "genre": "Fiction",
         "description": "The extraordinary, beloved novel about the ability of books to feed the soul even in the darkest of times. When Death has a story to tell, you listen. It is 1939. Nazi Germany. The country is holding its breath.",
         "coverImage": "images/thebookthief.webp",
-        "detailsUrl": "https://openlibrary.org/works/OL5819456W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Book_Thief",
         "downloadUrl": ""
     },
     {
@@ -4146,7 +4146,7 @@ const books = [
         "genre": "Romance, Classic",
         "description": "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.",
         "coverImage": "images/prideandprejudice.webp",
-        "detailsUrl": "https://openlibrary.org/works/OL66554W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Pride_and_Prejudice",
         "downloadUrl": ""
     },
     {
@@ -4155,7 +4155,7 @@ const books = [
         "genre": "Classic",
         "description": "Okonkwo was well known throughout the nine villages and even beyond.",
         "coverImage": "https://covers.openlibrary.org/b/id/12816943-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL891786W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Things_Fall_Apart",
         "downloadUrl": ""
     },
     {
@@ -4164,7 +4164,7 @@ const books = [
         "genre": "Classic",
         "description": "A classic book by Henry Fielding, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/13524094-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL34717790W",
+        "detailsUrl": "https://openlibrary.org/books/OL47555648M",
         "downloadUrl": ""
     },
     {
@@ -4173,7 +4173,7 @@ const books = [
         "genre": "Classic",
         "description": "A classic book by Thomas Hardy, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/9142884-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17966238W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Under_the_Greenwood_Tree",
         "downloadUrl": ""
     },
     {
@@ -4182,7 +4182,7 @@ const books = [
         "genre": "Mystery, Drama, Classic",
         "description": "In the first part of Robinson Crusoe, at page one hundred and twenty-nine, you will find it thus written: ;Now I saw, though too late, the Folly of beginning a Work before we count the Cost, and before we judge rightly of our own Strenght to go through with...",
         "coverImage": "https://covers.openlibrary.org/b/id/8237041-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL176092W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Moonstone",
         "downloadUrl": ""
     },
     {
@@ -4191,7 +4191,7 @@ const books = [
         "genre": "Classic",
         "description": "ALL true histories contain instruction; though, in some, the treasure may be hard to find, and when found, so trivial in quantity that the dry, shrivelled kernel scarcely compensates for the trouble of cracking the nut.",
         "coverImage": "https://covers.openlibrary.org/b/id/8242924-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2462427W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Agnes_Grey",
         "downloadUrl": ""
     },
     {
@@ -4200,7 +4200,7 @@ const books = [
         "genre": "Romance, Classic",
         "description": "Northanger Abbey is both a perfectly aimed literary parody and a withering satire of the commercial aspects of marriage among the English gentry at the turn of the nineteenth century.",
         "coverImage": "https://covers.openlibrary.org/b/id/12567961-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL66534W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Northanger_Abbey",
         "downloadUrl": ""
     },
     {
@@ -4209,7 +4209,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "\"MY dear Monsieur Poirot!\" It was a soft purring voice used deliberately as an instrument-nothing impulsive or unpremeditated about it.",
         "coverImage": "https://covers.openlibrary.org/b/id/6469172-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL471637W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Cards_on_the_Table",
         "downloadUrl": ""
     },
     {
@@ -4218,7 +4218,7 @@ const books = [
         "genre": "Classic",
         "description": "Except for the Marabar Caves-and they are twenty miles off-the city of Chandrapore presents nothing extraordinary.",
         "coverImage": "https://covers.openlibrary.org/b/id/1921995-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL88809W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/A_Passage_to_India",
         "downloadUrl": ""
     },
     {
@@ -4227,7 +4227,7 @@ const books = [
         "genre": "Classic",
         "description": "The native of the title is Clym Yeobright, who returns to the area from the bright society of Paris and, as any reader of Hardy knows, all is not smooth. He is quickly taken by and marries the one woman he should not--Eustacia Vye.",
         "coverImage": "https://covers.openlibrary.org/b/id/8162989-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL44994W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Return_of_the_Native",
         "downloadUrl": ""
     },
     {
@@ -4236,7 +4236,7 @@ const books = [
         "genre": "Classic, Children",
         "description": "THIS novel being one wherein the great campaign of the heroine begins after an event in her experience which has usually been treated as fatal to her part of protagonist, or at least as the virtual ending of her enterprises and hopes, it was quite contrary to...",
         "coverImage": "https://covers.openlibrary.org/b/id/13109386-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL44927W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Tess_of_the_d%27Urbervilles",
         "downloadUrl": ""
     },
     {
@@ -4245,7 +4245,7 @@ const books = [
         "genre": "Classic, Young Adult, Children",
         "description": "ANNE SHIRLEY was curled up on the window-seat of Theodora Dix's sitting-room one Saturday evening, looking dreamily afar at some fair star-land beyond the hills of sunset.",
         "coverImage": "https://covers.openlibrary.org/b/id/14635990-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL77788W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Chronicles_of_Avonlea",
         "downloadUrl": ""
     },
     {
@@ -4254,7 +4254,7 @@ const books = [
         "genre": "Classic",
         "description": "ON the 1st of September, in the memorable year 1832, some one was expected at Transome Court.",
         "coverImage": "https://covers.openlibrary.org/b/id/8277137-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20932W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Felix_Holt,_the_Radical",
         "downloadUrl": ""
     },
     {
@@ -4263,7 +4263,7 @@ const books = [
         "genre": "Classic, Children",
         "description": "With a single drop of ink for a mirror, the Egyptian sorcerer undertakes to reveal to any chance comer far-reaching visions of the past.",
         "coverImage": "https://covers.openlibrary.org/b/id/6379692-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20935W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Adam_Bede",
         "downloadUrl": ""
     },
     {
@@ -4272,7 +4272,7 @@ const books = [
         "genre": "Classic, Children",
         "description": "LONDON. MICHAELMAS TERM LATELY OVER, AND THE LORD Chancellor sitting in Lincoln's Inn Hall.",
         "coverImage": "https://covers.openlibrary.org/b/id/9279273-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14868510W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Bleak_House",
         "downloadUrl": ""
     },
     {
@@ -4281,7 +4281,7 @@ const books = [
         "genre": "Classic",
         "description": "THE other day, in looking over my papers, I found in my desk the following copy of a letter, sent by me a year since to an old school acquaintance:-",
         "coverImage": "https://covers.openlibrary.org/b/id/9202418-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL271361W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Professor_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4290,7 +4290,7 @@ const books = [
         "genre": "Classic",
         "description": "A classic book by John Galsworthy, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/15359036-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL46767061W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Forsyte_Saga",
         "downloadUrl": ""
     },
     {
@@ -4299,7 +4299,7 @@ const books = [
         "genre": "Classic",
         "description": "Who that cares much to know the history of man, and how the mysterious mixture behaves under the varying experiments of Time, has not dwelt, at least briefly, on the life of Saint Theresa, has not smiled with some gentleness at the thought of the little girl...",
         "coverImage": "https://covers.openlibrary.org/b/id/252882-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20867W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Middlemarch",
         "downloadUrl": ""
     },
     {
@@ -4308,7 +4308,7 @@ const books = [
         "genre": "Classic",
         "description": "Men can do nothing without the make-believe of a beginning.",
         "coverImage": "https://covers.openlibrary.org/b/id/8243960-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20933W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Daniel_Deronda",
         "downloadUrl": ""
     },
     {
@@ -4317,7 +4317,7 @@ const books = [
         "genre": "Classic",
         "description": "A WIDE plain, where the broadening Floss hurries on between its green banks to the sea, and the loving tide, rushing to meet it, checks its passage with an impetuous embrace.",
         "coverImage": "https://covers.openlibrary.org/b/id/8236884-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20938W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Mill_on_the_Floss",
         "downloadUrl": ""
     },
     {
@@ -4326,7 +4326,7 @@ const books = [
         "genre": "Classic",
         "description": "A classic book by Charles Dickens, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/14244108-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL35222850W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Nicholas_Nickleby",
         "downloadUrl": ""
     },
     {
@@ -4335,7 +4335,7 @@ const books = [
         "genre": "Classic",
         "description": "The sensational bestselling story of Little Nell, the beautiful child thrown into a shadowy, terrifying world, seems to belong less to the history of the Victorian novel than to folklore, fairy tale, or myth.",
         "coverImage": "https://covers.openlibrary.org/b/id/13119794-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14869167W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Old_Curiosity_Shop",
         "downloadUrl": ""
     },
     {
@@ -4344,7 +4344,7 @@ const books = [
         "genre": "Classic, Mystery",
         "description": "LET the reader be introduced to Lady Carbury, upon whose character and doings much will depend of whatever interest these pages may have, as she sits at her writing-table in her own room in her own house in Welbeck Street.",
         "coverImage": "https://covers.openlibrary.org/b/id/8246152-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL109871W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Way_We_Live_Now",
         "downloadUrl": ""
     },
     {
@@ -4353,7 +4353,7 @@ const books = [
         "genre": "Classic",
         "description": "AS no lady or gentleman, with any claims to polite breeding, can possibly sympathize with the Chuzzlewit Family without being first assured of the extreme antiquity of the race, it is a great satisfaction to know that it undoubtedly descended in a direct line...",
         "coverImage": "https://covers.openlibrary.org/b/id/13112817-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14869242W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Martin_Chuzzlewit",
         "downloadUrl": ""
     },
     {
@@ -4362,7 +4362,7 @@ const books = [
         "genre": "Classic, Mystery",
         "description": "NEXT morning brought no satisfaction to the locksmith's thoughts, nor next day, not the next, nor many others.",
         "coverImage": "https://covers.openlibrary.org/b/id/9283961-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8300174W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Barnaby_Rudge",
         "downloadUrl": ""
     },
     {
@@ -4371,7 +4371,7 @@ const books = [
         "genre": "Mystery, Classic",
         "description": "The Mystery of Edwin Drood is the final, uncompleted novel by Charles Dickens. John Jasper is a choirmaster who is in love with one of his pupils, Rosa Bud. She is the fiancee of his nephew, Edwin Drood.",
         "coverImage": "https://covers.openlibrary.org/b/id/8243336-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8763148W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Mystery_of_Edwin_Drood",
         "downloadUrl": ""
     },
     {
@@ -4380,7 +4380,7 @@ const books = [
         "genre": "Classic",
         "description": "There was no hope for him this time: it was the third stroke.",
         "coverImage": "https://covers.openlibrary.org/b/id/8216412-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL86320W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Dubliners",
         "downloadUrl": ""
     },
     {
@@ -4389,7 +4389,7 @@ const books = [
         "genre": "Classic, Horror, Children",
         "description": "A collection of five stories about Christmas by English author Charles Dickens.",
         "coverImage": "https://covers.openlibrary.org/b/id/9282514-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8721461W",
+        "detailsUrl": "https://openlibrary.org/books/OL47308152M",
         "downloadUrl": ""
     },
     {
@@ -4398,7 +4398,7 @@ const books = [
         "genre": "Fiction, Young Adult, Fantasy",
         "description": "NO ONE would have believed in the last years of the nineteenth century that this world was being watched keenly and closely by intelligences greater than man's and yet as mortal as his own; that as men busied themselves about their various concerns they were...",
         "coverImage": "https://covers.openlibrary.org/b/id/36314-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL52114W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_War_of_the_Worlds",
         "downloadUrl": ""
     },
     {
@@ -4407,7 +4407,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "THOUGH carefully educated in medicine and surgery, I have never practised either.",
         "coverImage": "https://covers.openlibrary.org/b/id/118762-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2895538W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/In_a_Glass_Darkly",
         "downloadUrl": ""
     },
     {
@@ -4416,7 +4416,7 @@ const books = [
         "genre": "Adventure, Mystery, Children",
         "description": "'I wonder when in the world you're going to do anything, Rudolf?'",
         "coverImage": "https://covers.openlibrary.org/b/id/105814-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL245401W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Prisoner_of_Zenda",
         "downloadUrl": ""
     },
     {
@@ -4425,7 +4425,7 @@ const books = [
         "genre": "Classic",
         "description": "A classic book by Katherine Mansfield, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/9219151-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20577465W",
+        "detailsUrl": "https://openlibrary.org/books/OL28435863M",
         "downloadUrl": ""
     },
     {
@@ -4434,7 +4434,7 @@ const books = [
         "genre": "Classic, Children, Drama",
         "description": "1801.-I have just returned from a visit to my landlord-the solitary neighbour that I shall be troubled with.",
         "coverImage": "https://covers.openlibrary.org/b/id/12818862-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL21177W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Wuthering_Heights",
         "downloadUrl": ""
     },
     {
@@ -4443,7 +4443,7 @@ const books = [
         "genre": "Classic, Memoir",
         "description": "\"YE who listen with credulity to the whispers of fancy, and pursue with eagerness the phantoms of hope; who expect that age will perform the promises of youth, and that the deficiencies of the present day will be supplied by the morrow; attend to the histor\"",
         "coverImage": "https://covers.openlibrary.org/b/id/2035834-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL4558936W",
+        "detailsUrl": "https://openlibrary.org/books/OL37044543M",
         "downloadUrl": ""
     },
     {
@@ -4452,7 +4452,7 @@ const books = [
         "genre": "Horror, Classic",
         "description": "The queer chair -- A madman's manuscript -- The goblins who stole a sexton -- The ghosts of the mail -- The baron of Grogzwig -- A Christmas carol -- The haunted man and the ghost's bargain -- To be read at dusk -- The ghost in the bride's chamber -- The...",
         "coverImage": "https://covers.openlibrary.org/b/id/902511-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14868503W",
+        "detailsUrl": "https://openlibrary.org/books/OL8978925M",
         "downloadUrl": ""
     },
     {
@@ -4461,7 +4461,7 @@ const books = [
         "genre": "Children, Young Adult",
         "description": "A wonderful and original Jacqueline Wilson novel, featuring Hetty Feather(who is a bitch), a Victorian Tracy Beaker!London, 1876 and Hetty Feather is just a tiny baby when her mother leaves her at the Foundling Hospital.",
         "coverImage": "https://covers.openlibrary.org/b/id/6300625-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL14911500W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Hetty_Feather",
         "downloadUrl": ""
     },
     {
@@ -4470,7 +4470,7 @@ const books = [
         "genre": "Fantasy, Young Adult, Horror",
         "description": "The city of ghosts is more dangerous than she ever imagined. #1 NYT bestselling author Victoria Schwab delivers a thrillingly spooky and action-packed tale of hauntings, history, mystery, and the bond between friends (even if that friend is a ghost . . .)",
         "coverImage": "https://covers.openlibrary.org/b/id/8447797-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19336182W",
+        "detailsUrl": "https://openlibrary.org/books/OL27543590M",
         "downloadUrl": ""
     },
     {
@@ -4479,7 +4479,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "The #1 UK bestseller comes to America- a sweeping historical novel about love, war, betrayal, and discovery.In 1854, beautiful, adventurous Rosa Barr travels to the Crimean battlefield with Florence Nightingale's nursing corps.",
         "coverImage": "https://covers.openlibrary.org/b/id/6609337-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL2833760W",
+        "detailsUrl": "https://openlibrary.org/books/OL22685887M",
         "downloadUrl": ""
     },
     {
@@ -4488,7 +4488,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "Cai, a thief in seventh-century Constantinople, finds himself held captive on a trading ship bound for Britain--the home his father, a ruthless barbarian assassin, fled long ago--where he discovers that his Anglish captors know more about the secrets of his...",
         "coverImage": "https://covers.openlibrary.org/b/id/7962406-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17688722W",
+        "detailsUrl": "https://openlibrary.org/books/OL32081414M",
         "downloadUrl": ""
     },
     {
@@ -4497,7 +4497,7 @@ const books = [
         "genre": "Fiction",
         "description": "A fiction book by Patrick Süskind, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/11796284-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL24895764W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Perfume_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4506,7 +4506,7 @@ const books = [
         "genre": "Classic",
         "description": "A classic book by Franz Kafka, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/15393732-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL43113610W",
+        "detailsUrl": "https://openlibrary.org/books/OL58722380M",
         "downloadUrl": ""
     },
     {
@@ -4515,7 +4515,7 @@ const books = [
         "genre": "Romance, Comedy",
         "description": "Emma is like every girl in the world. She has a few little secrets. Secrets from her mother: 1. I lost my virginity in the spare bedroom to Danny Nussbaum while Mum and Dad were downstairs watching Ben Hur. ...From her boyfriend: 2. I'm a size twelve.",
         "coverImage": "https://covers.openlibrary.org/b/id/240064-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5730765W",
+        "detailsUrl": "https://openlibrary.org/books/OL22651594M",
         "downloadUrl": ""
     },
     {
@@ -4524,7 +4524,7 @@ const books = [
         "genre": "Fiction, Children",
         "description": "Ishiguro explores what it means to have a soul and how art distinguishes man from other life forms. But above all, Never Let Me Go is a study of friendship and the bonds we form which make or break while we come of age.",
         "coverImage": "https://covers.openlibrary.org/b/id/1047334-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL59038W",
+        "detailsUrl": "https://openlibrary.org/books/OL29348952M",
         "downloadUrl": ""
     },
     {
@@ -4533,7 +4533,7 @@ const books = [
         "genre": "Fiction",
         "description": "Dr Iannis had enjoyed a satisfactory day in which none of his patients had died or got any worse.",
         "coverImage": "https://covers.openlibrary.org/b/id/6480627-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL7920331W",
+        "detailsUrl": "https://openlibrary.org/books/OL39540233M",
         "downloadUrl": ""
     },
     {
@@ -4542,7 +4542,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "Idyllic but remote, the Greek island of Thiminos seems untouched and untroubled by the modern world. When the body of a young woman is discovered at the foot of a cliff, the local police are quick to close the case, dismissing the death as an accident.",
         "coverImage": "https://covers.openlibrary.org/b/id/1391323-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL8460368W",
+        "detailsUrl": "https://openlibrary.org/books/OL37788530M",
         "downloadUrl": ""
     },
     {
@@ -4551,7 +4551,7 @@ const books = [
         "genre": "Children, Young Adult, Adventure",
         "description": "In the near future, a boy with the ability to speak the language of cats sets out from London to seek his kidnapped parents and finds himself on a Paris-bound circus ship learning to train lions.",
         "coverImage": "https://covers.openlibrary.org/b/id/10390863-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL18667754W",
+        "detailsUrl": "https://openlibrary.org/books/OL38811483M",
         "downloadUrl": ""
     },
     {
@@ -4560,7 +4560,7 @@ const books = [
         "genre": "Mystery, Drama",
         "description": "Ich habe keine Ahnung, warum ich das schreibe.",
         "coverImage": "images/thesilent.webp",
-        "detailsUrl": "https://openlibrary.org/works/OL19096402W",
+        "detailsUrl": "https://openlibrary.org/books/OL59645497M",
         "downloadUrl": ""
     },
     {
@@ -4569,7 +4569,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "She's buried benaeth a silver birch tree, down towards the old train tracks, her grave marked with a cairn.",
         "coverImage": "https://covers.openlibrary.org/b/id/7350360-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17112428W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Girl_on_the_Train_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4578,7 +4578,7 @@ const books = [
         "genre": "Romance, Classic",
         "description": "THE FAMILY of Dashwood had been long settled in Sussex.",
         "coverImage": "https://covers.openlibrary.org/b/id/9278292-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL66562W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Sense_and_Sensibility",
         "downloadUrl": ""
     },
     {
@@ -4587,7 +4587,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "In the days leading up to the partition of India in 1947, thirteen-year-old Bilal devises an elaborate scheme to keep his dying father from hearing the news about the country's division.",
         "coverImage": "https://covers.openlibrary.org/b/id/10368986-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16518076W",
+        "detailsUrl": "https://openlibrary.org/books/OL28984745M",
         "downloadUrl": ""
     },
     {
@@ -4596,7 +4596,7 @@ const books = [
         "genre": "Romance, Classic",
         "description": "Sir Walter Elliot, of Kellynch-hall, in Somersetshire, was a man who, for his own amusement, never took up any book but the Baronetage; there he found occupation for an idle hour, and consolation in a distressed one; there his faculties were roused into...",
         "coverImage": "https://covers.openlibrary.org/b/id/12824691-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL66544W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Persuasion_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4605,7 +4605,7 @@ const books = [
         "genre": "Romance, Classic",
         "description": "EMMA Woodhouse, handsome, clever, and rich, with a comfortable home and happy disposition, seemed to unite some of the best blessings of existence; and had lived nearly twenty-one years in the world with very little to distress or vex her.",
         "coverImage": "https://covers.openlibrary.org/b/id/9278312-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL66513W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Emma_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4614,7 +4614,7 @@ const books = [
         "genre": "Romance, Classic",
         "description": "About thirty years ago, Miss Maria Ward, of Huntingdon, with only seven thousand pounds, had the good luck to captivate Sir Thomas Bertram, of Mansfield Park, in the county of Northampton, and to be thereby raised to the rank of a baronet's lady, with all the...",
         "coverImage": "https://covers.openlibrary.org/b/id/14618737-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL66530W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Mansfield_Park",
         "downloadUrl": ""
     },
     {
@@ -4623,7 +4623,7 @@ const books = [
         "genre": "Fiction",
         "description": "Based on the life of Catherine the Great.",
         "coverImage": "https://covers.openlibrary.org/b/id/10558825-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL10591911W",
+        "detailsUrl": "https://openlibrary.org/books/OL17272399M",
         "downloadUrl": ""
     },
     {
@@ -4632,7 +4632,7 @@ const books = [
         "genre": "Romance, Comedy",
         "description": "Workaholic attorney Samantha Sweeting has just done the unthinkable. She's made a mistake so huge, it'll wreck any chance of a partnership. Going into utter meltdown, she walks out of her London office, gets on a train, and ends up in the middle of nowhere.",
         "coverImage": "https://covers.openlibrary.org/b/id/8173158-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5730754W",
+        "detailsUrl": "https://openlibrary.org/books/OL3425206M",
         "downloadUrl": ""
     },
     {
@@ -4641,7 +4641,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "When journalist Ellie looks through her newspaper's archives for a story, she doesn't think she'll find anything of interest.",
         "coverImage": "https://covers.openlibrary.org/b/id/7435134-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL15942682W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Last_Letter_from_Your_Lover",
         "downloadUrl": ""
     },
     {
@@ -4650,7 +4650,7 @@ const books = [
         "genre": "Romance, Drama",
         "description": "The big man at the end of the bar is sweating.",
         "coverImage": "https://covers.openlibrary.org/b/id/8118938-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL28347181W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/After_You_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4659,7 +4659,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "Louisa Clark is an ordinary young woman living an exceedingly ordinary life—steady boyfriend, close family—who has never been farther afield than their tiny village.",
         "coverImage": "https://covers.openlibrary.org/b/id/14419339-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL28353073W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Me_Before_You_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4668,7 +4668,7 @@ const books = [
         "genre": "Romance, Mystery, Drama",
         "description": "In 1916, French artist Edouard Lefevre leaves his wife Sophie to fight at the Front. When her town falls into German hands, his portrait of Sophie stirs the heart of the local Kommandant and causes her to risk everything - her family, reputation and life - in...",
         "coverImage": "https://covers.openlibrary.org/b/id/7284466-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL16821846W",
+        "detailsUrl": "https://openlibrary.org/books/OL28691955M",
         "downloadUrl": ""
     },
     {
@@ -4677,7 +4677,7 @@ const books = [
         "genre": "Mystery, Children",
         "description": "A mystery book by Dennis Hamley, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/2327720-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL4620360W",
+        "detailsUrl": "https://openlibrary.org/search?q=Oxford%20Mystery%20Stories%20Dennis%20Hamley&language=eng",
         "downloadUrl": ""
     },
     {
@@ -4686,7 +4686,7 @@ const books = [
         "genre": "Young Adult, Adventure",
         "description": "When the doorbell rings at three in the morning, it's never good news.",
         "coverImage": "https://covers.openlibrary.org/b/id/5081706-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL80763W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Stormbreaker_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4695,7 +4695,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "A romance book by Bernadette Strachan, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/2401922-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL9465399W",
+        "detailsUrl": "https://openlibrary.org/books/OL53244110M",
         "downloadUrl": ""
     },
     {
@@ -4704,7 +4704,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "When a new highway threatens to bypass the town of Rossmore and cut through Whitethorn Woods, everyone has a passionate opinion about whether the town will benefit or suffer. But young Father Flynn is most concerned with the fate of St.",
         "coverImage": "https://covers.openlibrary.org/b/id/772942-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL56792W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Whitethorn_Woods",
         "downloadUrl": ""
     },
     {
@@ -4713,7 +4713,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "A romance book by Betty Neels, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/search?q=Tulips%20for%20August%20Betty%20Neels",
+        "detailsUrl": "https://openlibrary.org/search?q=Tulips%20for%20August%20Betty%20Neels&language=eng",
         "downloadUrl": ""
     },
     {
@@ -4722,7 +4722,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "Why cling to a dying dream? Five years before on her first trip to Scotland, young, impressionable Ellen had met and married the dashing Dermid Craig. But Dermid and Ellen had been separated for almost three years - longer than they'd be together.",
         "coverImage": "https://covers.openlibrary.org/b/id/13254391-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL4084675W",
+        "detailsUrl": "https://openlibrary.org/books/OL45913285M",
         "downloadUrl": ""
     },
     {
@@ -4731,7 +4731,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "After their father's death, Miss Judith Tavener and her brother Peregrine travel to London to meet their guardian, the Earl of Worth, expecting an elderly gentleman. To their surprise and utter disgust, their guardian is not much older than they are.",
         "coverImage": "https://covers.openlibrary.org/b/id/6922612-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL4092659W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Regency_Buck",
         "downloadUrl": ""
     },
     {
@@ -4740,7 +4740,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "Joanna loved her Canary Island home and valued her old friendship with Ramon, the handsome and imperious Marques de Orleron y Faustino. But she still hoped to revisit London, her birthplace.",
         "coverImage": "https://covers.openlibrary.org/b/id/7393863-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17315512W",
+        "detailsUrl": "https://openlibrary.org/books/OL10690920M",
         "downloadUrl": ""
     },
     {
@@ -4749,7 +4749,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "A romance book by Nicola West, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/13722158-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL4216020W",
+        "detailsUrl": "https://openlibrary.org/books/OL10740917M",
         "downloadUrl": ""
     },
     {
@@ -4758,7 +4758,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "During Paula's final nursing exams her fiance broke off their engagement. She tried to recover from the blow by getting away from everything.",
         "coverImage": "https://covers.openlibrary.org/b/id/7420175-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL4463206W",
+        "detailsUrl": "https://openlibrary.org/books/OL32879560M",
         "downloadUrl": ""
     },
     {
@@ -4767,7 +4767,7 @@ const books = [
         "genre": "Children, Young Adult",
         "description": "Anya used to dream of moving to Britain to start a brand-new life. But as she sits in a school where nobody understands her: she dreams of Polish summer skies and the place where she once belonged. Then Anya meets bad boy Dan.",
         "coverImage": "https://covers.openlibrary.org/b/id/8371165-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL18822926W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Angel_Cake_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4776,7 +4776,7 @@ const books = [
         "genre": "Fiction",
         "description": "THE BOY WITH FAIR HAIR lowered himself down the last few feet of rock and began to pick his way toward the lagoon.",
         "coverImage": "https://covers.openlibrary.org/b/id/8684447-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL455327W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Lord_of_the_Flies",
         "downloadUrl": ""
     },
     {
@@ -4785,7 +4785,7 @@ const books = [
         "genre": "Romance, Young Adult, Drama",
         "description": "“Again, Anastasia!” If I hear the words again and Anastasia together in a sentence one more time, it might be the thing that finally tips me over the edge.",
         "coverImage": "https://covers.openlibrary.org/b/id/13180728-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL28952677W",
+        "detailsUrl": "https://openlibrary.org/books/OL58342483M",
         "downloadUrl": ""
     },
     {
@@ -4794,7 +4794,7 @@ const books = [
         "genre": "Young Adult, Adventure",
         "description": "It was that moment in the day when the world has had enough.",
         "coverImage": "https://covers.openlibrary.org/b/id/10410582-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19717630W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Trigger_Mortis",
         "downloadUrl": ""
     },
     {
@@ -4803,7 +4803,7 @@ const books = [
         "genre": "Fantasy, Adventure",
         "description": "THE loss of her husband had had a profound effect on Angeline Fowl.",
         "coverImage": "https://covers.openlibrary.org/b/id/8231795-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5725964W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Artemis_Fowl_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4812,7 +4812,7 @@ const books = [
         "genre": "Children, Young Adult, Adventure",
         "description": "It was seven o'clock of a very warm evening in the Seeonee hills when Father Wolf woke up from his day's rest, scratched himself, yawned, and spread out his paws one after the other to get rid of the sleepy feeling in their tips.",
         "coverImage": "https://covers.openlibrary.org/b/id/3344204-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19870W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Jungle_Book",
         "downloadUrl": ""
     },
     {
@@ -4821,7 +4821,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "A mystery book by S. J. Watson, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/8541749-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19633909W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Before_I_Go_to_Sleep",
         "downloadUrl": ""
     },
     {
@@ -4830,7 +4830,7 @@ const books = [
         "genre": "Mystery, Children",
         "description": "It was five o'clock on a winter's morning in Syria.",
         "coverImage": "https://covers.openlibrary.org/b/id/11100465-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL471576W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Murder_on_the_Orient_Express_(play)",
         "downloadUrl": ""
     },
     {
@@ -4839,7 +4839,7 @@ const books = [
         "genre": "Mystery, Fiction",
         "description": "A mystery book by John Creasey, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/works/OL44539024W",
+        "detailsUrl": "https://openlibrary.org/books/OL60818810M",
         "downloadUrl": ""
     },
     {
@@ -4848,7 +4848,7 @@ const books = [
         "genre": "Classic, Drama",
         "description": "A classic book by Sheridan Winn, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/11297877-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL24623085W",
+        "detailsUrl": "https://openlibrary.org/books/OL32668522M",
         "downloadUrl": ""
     },
     {
@@ -4857,7 +4857,7 @@ const books = [
         "genre": "Drama",
         "description": "This beautiful, illuminating tale of hope and courage is based on interviews that were conducted with Holocaust survivor and Auschwitz-Birkenau tattooist Ludwig (Lale) Sokolov - an unforgettable love story in the midst of atrocity.",
         "coverImage": "https://covers.openlibrary.org/b/id/8572962-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL19661009W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Tattooist_of_Auschwitz",
         "downloadUrl": ""
     },
     {
@@ -4866,7 +4866,7 @@ const books = [
         "genre": "Romance, Mystery, Horror",
         "description": "Collecting things dropped or left behind by others and writing stories about them as a tribute to the fiancée who died the day he lost one of her keepsakes, a man bequeaths his estate to his unsuspecting assistant, who bonds with new neighbors while...",
         "coverImage": "https://covers.openlibrary.org/b/id/10827630-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL20047335W",
+        "detailsUrl": "https://openlibrary.org/books/OL27227360M",
         "downloadUrl": ""
     },
     {
@@ -4875,7 +4875,7 @@ const books = [
         "genre": "Children, Young Adult",
         "description": "In the deadly chaos of the First World War, one horse witnesses the reality of battle from both sides of the trenches.",
         "coverImage": "https://covers.openlibrary.org/b/id/6714571-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL42740W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/War_Horse_(novel)",
         "downloadUrl": ""
     },
     {
@@ -4884,7 +4884,7 @@ const books = [
         "genre": "Horror, Fiction",
         "description": "In the process of settling an estate, Arthur Kipps finds himself confronted with some very unsettling matters.",
         "coverImage": "https://covers.openlibrary.org/b/id/9959894-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL937096W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Woman_in_Black:_Angel_of_Death",
         "downloadUrl": ""
     },
     {
@@ -4893,7 +4893,7 @@ const books = [
         "genre": "Children, Fiction",
         "description": "'I did a dreadful thing, the worst thing of my life, when I was twelve and a half years old, and nothing can change it' It is wartime and Carrie and her little brother Nick have been evacuated from their London home to the Welsh hills.",
         "coverImage": "https://covers.openlibrary.org/b/id/8783012-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL1647695W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Carrie%27s_War",
         "downloadUrl": ""
     },
     {
@@ -4902,7 +4902,7 @@ const books = [
         "genre": "Young Adult, Children",
         "description": "\"One afternoon, when Bruno came home from school, he was surprised to find Maria, the family's maid, packing up all his things.\"",
         "coverImage": "https://covers.openlibrary.org/b/id/12720687-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5840870W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Boy_in_the_Striped_Pyjamas",
         "downloadUrl": ""
     },
     {
@@ -4911,7 +4911,7 @@ const books = [
         "genre": "Romance, Fiction",
         "description": "A romance book by Meg Hutchinson, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/8180501-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17872860W",
+        "detailsUrl": "https://openlibrary.org/books/OL26454018M",
         "downloadUrl": ""
     },
     {
@@ -4920,7 +4920,7 @@ const books = [
         "genre": "Adventure, Children",
         "description": "It is a curious thing that at my age - fifty-five last birthday - I should find myself taking up a pen to try and write a history.",
         "coverImage": "https://covers.openlibrary.org/b/id/8665393-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17448W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/King_Solomon%27s_Mines",
         "downloadUrl": ""
     },
     {
@@ -4929,7 +4929,7 @@ const books = [
         "genre": "Mystery, Classic",
         "description": "The intense interest aroused in the public by what was known at the time as \"The Styles Case\" has now somewhat subsided.",
         "coverImage": "https://covers.openlibrary.org/b/id/13699667-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL472715W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Mysterious_Affair_at_Styles",
         "downloadUrl": ""
     },
     {
@@ -4938,7 +4938,7 @@ const books = [
         "genre": "Fantasy, Young Adult, Children",
         "description": "A fantasy book by O. R. Melling, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/8148589-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL17849818W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Light-Bearer%27s_Daughter",
         "downloadUrl": ""
     },
     {
@@ -4947,7 +4947,7 @@ const books = [
         "genre": "Classic",
         "description": "A classic book by Thomas Hardy, available to borrow at the ZAS School Library.",
         "coverImage": "",
-        "detailsUrl": "https://openlibrary.org/works/OL411227W",
+        "detailsUrl": "https://openlibrary.org/books/OL19545418M",
         "downloadUrl": ""
     },
     {
@@ -4956,7 +4956,7 @@ const books = [
         "genre": "Classic",
         "description": "A classic book by D. H. Lawrence, available to borrow at the ZAS School Library.",
         "coverImage": "https://covers.openlibrary.org/b/id/13081620-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL81281W",
+        "detailsUrl": "https://openlibrary.org/books/OL15121275M",
         "downloadUrl": ""
     },
     {
@@ -4965,7 +4965,7 @@ const books = [
         "genre": "Classic, Memoir",
         "description": "When at the first I took my pen in hand Thus for to write, I did not understand That I at all should make a little book In such a mode; nay, I had undertook To make another, which, when almost done, Before I was aware, I this begun.",
         "coverImage": "https://covers.openlibrary.org/b/id/8229224-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL107195W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/The_Pilgrim%27s_Progress",
         "downloadUrl": ""
     },
     {
@@ -4974,7 +4974,7 @@ const books = [
         "genre": "Romance, Comedy",
         "description": "Allison Pearson's novel ... dramatizes the dilemma of working motherhood at the start of the twenty-first century. Meet Kate Reddy, hedge-fund manager and mother of two.",
         "coverImage": "https://covers.openlibrary.org/b/id/4293079-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL5961236W",
+        "detailsUrl": "https://openlibrary.org/books/OL17056222M",
         "downloadUrl": ""
     },
     {
@@ -4983,7 +4983,7 @@ const books = [
         "genre": "Drama, Mystery",
         "description": "An American girl is murdered by blacks in 1993 South Africa while preparing them for democracy. The novel is in the form of a letter to the girl's mother, from the mother of one of the killers, describing the way apartheid brutalized her son.",
         "coverImage": "https://covers.openlibrary.org/b/id/587714-M.jpg",
-        "detailsUrl": "https://openlibrary.org/works/OL21486W",
+        "detailsUrl": "https://en.wikipedia.org/wiki/Mother_to_Mother",
         "downloadUrl": ""
     }
 ];
