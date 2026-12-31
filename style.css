@@ -266,12 +266,39 @@ img {
     color: #fde68a;
     font-size: 0.84rem;
     padding: 0.48rem 0.85rem;
+    position: relative;
 }
 
 .main-nav a.nav-admin-link:hover {
     color: #ffffff;
     border-color: rgba(251, 191, 36, 0.8);
     background: rgba(245, 158, 11, 0.28);
+}
+
+.admin-notif-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 0.36rem;
+    border-radius: var(--radius-pill);
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.88), 0 2px 8px rgba(239, 68, 68, 0.55);
+    animation: notifPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes notifPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.88), 0 0 0 0 rgba(239, 68, 68, 0.55);
+    }
+    50% {
+        box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.88), 0 0 0 6px rgba(239, 68, 68, 0);
+    }
 }
 
 /* Guarantee hidden attribute overrides flex/block on nav items */
@@ -2060,11 +2087,83 @@ footer {
     background: #020617;
 }
 
+.pdf-canvas-stage {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1rem;
+    background: #0b1120;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y pinch-zoom;
+}
+
+.pdf-canvas-stage[hidden] {
+    display: none !important;
+}
+
+.pdf-pages-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding-bottom: 1.5rem;
+}
+
+.pdf-page-slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+}
+
+.pdf-page-slot:not(.rendered)::before {
+    content: "Loading page...";
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pdf-page-slot canvas {
+    display: block;
+    border-radius: 6px;
+}
+
+.pdf-page-badge {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    padding: 0.16rem 0.52rem;
+    border-radius: var(--radius-pill);
+    background: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
+    font-size: 0.68rem;
+    font-weight: 700;
+    pointer-events: none;
+    user-select: none;
+}
+
+#pdf-save-bookmark-btn[hidden] {
+    display: none !important;
+}
+
 #pdf-reader-frame {
     width: 100%;
     height: 100%;
     border: 0;
     display: block;
+}
+
+#pdf-reader-frame[hidden] {
+    display: none !important;
 }
 
 .reader-loading {
@@ -2096,6 +2195,343 @@ footer {
     font-size: 0.78rem;
     color: var(--text-muted);
     text-align: center;
+}
+
+/* ==========================================================================
+   Continue Reading Section (Online Bookmarks)
+   ========================================================================== */
+.continue-reading h2 i {
+    color: #60a5fa;
+}
+
+.continue-sync-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.36rem 0.85rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid var(--border-subtle);
+    background: rgba(15, 23, 42, 0.55);
+    color: var(--text-secondary);
+}
+
+.continue-sync-badge.synced {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #a7f3d0;
+}
+
+.continue-sync-badge button {
+    border: 0;
+    background: none;
+    color: #93c5fd;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-size: inherit;
+}
+
+.continue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 1.05rem;
+}
+
+.continue-card {
+    position: relative;
+    display: flex;
+    gap: 0.9rem;
+    padding: 0.9rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    animation: cardFadeIn 0.3s ease both;
+}
+
+.continue-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: 0 10px 24px rgba(2, 6, 23, 0.45);
+}
+
+.continue-card-cover {
+    width: 68px;
+    height: 102px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #1e293b;
+    border: 1px solid var(--border-subtle);
+}
+
+.continue-card-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-right: 1.5rem;
+}
+
+.continue-card-body h3 {
+    font-size: 0.95rem;
+    line-height: 1.28;
+    color: #f8fafc;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.continue-card-author {
+    font-size: 0.78rem;
+    color: #93c5fd;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.continue-page-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    width: fit-content;
+    margin-top: 0.15rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.continue-resume-btn {
+    margin-top: auto;
+    width: fit-content;
+    padding: 0.42rem 0.85rem;
+    font-size: 0.78rem;
+}
+
+/* Hover circular X remove button */
+.continue-remove-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(248, 113, 113, 0.55);
+    background: rgba(15, 23, 42, 0.92);
+    color: #fca5a5;
+    display: grid;
+    place-items: center;
+    font-size: 0.82rem;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    z-index: 4;
+}
+
+.continue-card:hover .continue-remove-btn,
+.continue-card:focus-within .continue-remove-btn {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.continue-remove-btn:hover {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+}
+
+@media (hover: none) {
+    .continue-remove-btn {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+    }
+}
+
+/* PDF Reader Bookmark Bar */
+.reader-bookmark-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0.6rem 1.2rem;
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.82rem;
+}
+
+.bookmark-bar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    color: #fde68a;
+}
+
+.bookmark-stepper {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: rgba(30, 41, 59, 0.85);
+}
+
+.stepper-btn {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    background: transparent;
+    color: #e2e8f0;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.stepper-btn:hover {
+    background: rgba(59, 130, 246, 0.25);
+    color: #ffffff;
+}
+
+#pdf-bookmark-page {
+    width: 56px;
+    height: 30px;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+#pdf-bookmark-page:focus {
+    outline: none;
+    background: rgba(59, 130, 246, 0.15);
+}
+
+.pdf-total-pages-label {
+    padding: 0 0.6rem 0 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    user-select: none;
+    border-left: 1px solid var(--border-subtle);
+    line-height: 30px;
+}
+
+.pdf-zoom-controls {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: rgba(30, 41, 59, 0.85);
+}
+
+.pdf-zoom-controls[hidden] {
+    display: none !important;
+}
+
+.pdf-zoom-label {
+    min-width: 44px;
+    padding: 0 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    text-align: center;
+    border-left: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    line-height: 30px;
+}
+
+.reader-btn-compact {
+    padding: 0.38rem 0.68rem;
+    font-size: 0.76rem;
+    height: 30px;
+}
+
+.pdf-zoom-controls .reader-btn-compact {
+    border: 0;
+    border-left: 1px solid var(--border-subtle);
+    border-radius: 0;
+    background: transparent;
+}
+
+.reader-nav-btn {
+    padding: 0.38rem 0.74rem;
+    font-size: 0.8rem;
+    height: 30px;
+}
+
+.reader-btn-bookmark {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: rgba(251, 191, 36, 0.5);
+    color: #fef3c7;
+}
+
+.reader-btn-bookmark:hover {
+    background: rgba(245, 158, 11, 0.34);
+    color: #ffffff;
+}
+
+.bookmark-status {
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #6ee7b7;
+}
+
+/* Native Footer Visitor Counter */
+.visitor-counter-pill {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.48rem 1.15rem;
+    margin-bottom: 0.9rem;
+    border-radius: var(--radius-pill);
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 0.86rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+.visitor-counter-pill i {
+    color: #60a5fa;
+}
+
+.vc-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+}
+
+.vc-divider {
+    color: rgba(148, 163, 184, 0.4);
+    user-select: none;
+}
+
+.visitor-counter-pill strong {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
 }
 
 /* Scrollbars */

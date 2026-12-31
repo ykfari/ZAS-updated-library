@@ -35,7 +35,8 @@
         missingPdfLimit: 30,
         catalogLimit: 50,
         hasCustomOrder: false,
-        homepageOrderLimit: 24
+        homepageOrderLimit: 24,
+        activityLogs: []
     };
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -46,6 +47,7 @@
         setupMissingPdfsControls();
         setupFeaturedControls();
         setupCatalogControls();
+        setupLogsControls();
         setupModals();
 
         if (window.ZASData) {
@@ -140,16 +142,18 @@
 
     async function refreshAllData() {
         try {
-            const [allBooks, allReviews, suggestions, savedOrder] = await Promise.all([
+            const [allBooks, allReviews, suggestions, savedOrder, activityLogs] = await Promise.all([
                 window.ZASData.getBooks(),
                 window.ZASData.getAllReviews(),
                 window.ZASData.getSuggestions(),
-                window.ZASData.getHomepageOrder()
+                window.ZASData.getHomepageOrder(),
+                window.ZASData.getActivityLogs ? window.ZASData.getActivityLogs() : Promise.resolve([])
             ]);
             state.allBooks = allBooks;
             state.reviews = allReviews;
             state.suggestions = suggestions;
             state.hasCustomOrder = Array.isArray(savedOrder) && savedOrder.length > 0;
+            state.activityLogs = Array.isArray(activityLogs) ? activityLogs : [];
 
             updateMetricsAndBadges();
             renderReviewsList();
@@ -157,6 +161,7 @@
             renderFeaturedManager();
             renderSuggestionsList();
             renderCatalogTable(false);
+            renderActivityLogs();
             checkDuplicateTitle();
         } catch (err) {
             showToast(err.message || 'Failed to load dashboard data.', 'error');
@@ -212,6 +217,11 @@
         if (clearFeaturedBtn) {
             clearFeaturedBtn.hidden = !state.hasCustomOrder;
         }
+
+        const totalPending = pendingRevCount + pendingSugCount;
+        document.title = totalPending > 0
+            ? `(${totalPending}) ZAS Library — Admin Dashboard`
+            : 'ZAS Library — Admin Dashboard';
     }
 
     function setText(id, val) {
@@ -318,12 +328,47 @@
             quote.className = 'item-quote';
             quote.textContent = `"${review.quote}"`;
 
+            const auditLines = [];
+            const submittedStr = formatTimestamp(review.createdAtMs || review.createdAt);
+            if (submittedStr) {
+                auditLines.push({ icon: 'fa-clock', text: `Submitted: ${submittedStr}` });
+            }
+            if (review.moderatedBy) {
+                const modVerb = review.status === 'rejected'
+                    ? 'Rejected'
+                    : (review.status === 'pending' ? 'Moved to pending' : 'Approved');
+                const modTime = formatTimestamp(review.moderatedAt);
+                auditLines.push({
+                    icon: 'fa-user-shield',
+                    text: modTime ? `${modVerb} by ${review.moderatedBy} • ${modTime}` : `${modVerb} by ${review.moderatedBy}`
+                });
+            }
+
+            let auditBox = null;
+            if (auditLines.length > 0) {
+                auditBox = document.createElement('div');
+                auditBox.className = 'review-audit-meta';
+                auditLines.forEach((line) => {
+                    const span = document.createElement('span');
+                    const ic = document.createElement('i');
+                    ic.className = `fas ${line.icon}`;
+                    ic.setAttribute('aria-hidden', 'true');
+                    span.append(ic, document.createTextNode(line.text));
+                    auditBox.append(span);
+                });
+            }
+
+            const reviewMeta = {
+                bookTitle: review.bookTitle,
+                studentName: review.studentName
+            };
+
             const actions = document.createElement('div');
             actions.className = 'item-actions';
 
             if (state.reviewFilter !== 'approved') {
                 const approveBtn = createActionBtn('btn-success', 'fa-check', 'Approve & Publish', async () => {
-                    await window.ZASData.setReviewStatus(review.id, 'approved');
+                    await window.ZASData.setReviewStatus(review.id, 'approved', reviewMeta);
                     showToast(`Published review for "${review.bookTitle}".`, 'success');
                     refreshAllData();
                 });
@@ -335,7 +380,7 @@
 
             if (state.reviewFilter !== 'rejected') {
                 const rejectBtn = createActionBtn('btn-ghost', 'fa-ban', 'Reject', async () => {
-                    await window.ZASData.setReviewStatus(review.id, 'rejected');
+                    await window.ZASData.setReviewStatus(review.id, 'rejected', reviewMeta);
                     showToast('Review moved to Rejected.', 'success');
                     refreshAllData();
                 });
@@ -344,13 +389,17 @@
 
             const deleteBtn = createActionBtn('btn-danger', 'fa-trash', 'Delete', async () => {
                 if (!window.confirm(`Permanently delete this review for "${review.bookTitle}"?`)) return;
-                await window.ZASData.deleteReview(review.id);
+                await window.ZASData.deleteReview(review.id, reviewMeta);
                 showToast('Review deleted.', 'success');
                 refreshAllData();
             });
             actions.append(deleteBtn);
 
-            card.append(head, quote, actions);
+            if (auditBox) {
+                card.append(head, quote, auditBox, actions);
+            } else {
+                card.append(head, quote, actions);
+            }
             fragment.append(card);
         });
 
@@ -610,7 +659,7 @@
             } else {
                 await window.ZASData.addBook(payload);
                 if (state.linkedSuggestion) {
-                    await window.ZASData.setSuggestionStatus(state.linkedSuggestion.id, 'added');
+                    await window.ZASData.setSuggestionStatus(state.linkedSuggestion.id, 'added', { title: state.linkedSuggestion.title });
                 }
                 showToast(`"${payload.title}" added to the library!`, 'success');
             }
@@ -1162,7 +1211,7 @@
                 }));
 
                 actions.append(createActionBtn('btn-ghost', 'fa-xmark', 'Dismiss', async () => {
-                    await window.ZASData.setSuggestionStatus(sug.id, 'dismissed');
+                    await window.ZASData.setSuggestionStatus(sug.id, 'dismissed', { title: sug.title });
                     showToast('Suggestion dismissed.', 'success');
                     refreshAllData();
                 }));
@@ -1170,7 +1219,7 @@
 
             actions.append(createActionBtn('btn-danger', 'fa-trash', 'Delete', async () => {
                 if (!window.confirm(`Delete suggestion "${sug.title}"?`)) return;
-                await window.ZASData.deleteSuggestion(sug.id);
+                await window.ZASData.deleteSuggestion(sug.id, { title: sug.title });
                 showToast('Suggestion deleted.', 'success');
                 refreshAllData();
             }));
@@ -1319,6 +1368,158 @@
                 pagination.append(btn);
             }
         }
+    }
+
+    // =========================================================================
+    // TAB 7: Admin Activity Logs
+    // =========================================================================
+    const LOG_META_MAP = {
+        review_approved: { label: 'Review Approved', cls: 'review-ok', icon: 'fa-check', group: 'reviews' },
+        review_rejected: { label: 'Review Rejected', cls: 'review-bad', icon: 'fa-ban', group: 'reviews' },
+        review_pending: { label: 'Review Pending', cls: 'review-edit', icon: 'fa-clock', group: 'reviews' },
+        review_updated: { label: 'Review Edited', cls: 'review-edit', icon: 'fa-pen', group: 'reviews' },
+        review_deleted: { label: 'Review Deleted', cls: 'delete', icon: 'fa-trash', group: 'reviews' },
+        book_added: { label: 'Book Added', cls: 'book', icon: 'fa-plus', group: 'books' },
+        book_updated: { label: 'Book Updated', cls: 'book', icon: 'fa-pen', group: 'books' },
+        book_deleted: { label: 'Book Deleted', cls: 'delete', icon: 'fa-trash', group: 'books' },
+        pdf_added: { label: 'PDF Added', cls: 'pdf', icon: 'fa-file-pdf', group: 'books' },
+        suggestion_added: { label: 'Suggestion Added', cls: 'suggestion', icon: 'fa-check', group: 'suggestions' },
+        suggestion_dismissed: { label: 'Suggestion Dismissed', cls: 'suggestion', icon: 'fa-xmark', group: 'suggestions' },
+        suggestion_pending: { label: 'Suggestion Pending', cls: 'suggestion', icon: 'fa-clock', group: 'suggestions' },
+        suggestion_deleted: { label: 'Suggestion Deleted', cls: 'delete', icon: 'fa-trash', group: 'suggestions' },
+        homepage_order_updated: { label: 'Order Updated', cls: 'order', icon: 'fa-arrow-down-short-wide', group: 'order' }
+    };
+
+    function formatTimestamp(val) {
+        if (!val) return '';
+        let ms = 0;
+        if (typeof val === 'number') ms = val;
+        else if (typeof val === 'string') ms = Date.parse(val);
+        else if (typeof val.toMillis === 'function') ms = val.toMillis();
+        else if (typeof val.seconds === 'number') ms = val.seconds * 1000;
+        if (!ms || Number.isNaN(ms)) return '';
+        try {
+            return new Date(ms).toLocaleString(undefined, {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit'
+            });
+        } catch {
+            return new Date(ms).toISOString();
+        }
+    }
+
+    function setupLogsControls() {
+        const search = document.getElementById('logs-search');
+        const filter = document.getElementById('logs-filter');
+        const refreshBtn = document.getElementById('logs-refresh-btn');
+
+        if (search) {
+            let timer = null;
+            search.addEventListener('input', () => {
+                clearTimeout(timer);
+                timer = setTimeout(renderActivityLogs, 140);
+            });
+        }
+        if (filter) {
+            filter.addEventListener('change', renderActivityLogs);
+        }
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', async () => {
+                refreshBtn.disabled = true;
+                try {
+                    if (window.ZASData && window.ZASData.getActivityLogs) {
+                        state.activityLogs = await window.ZASData.getActivityLogs();
+                    }
+                    renderActivityLogs();
+                    showToast('Activity logs refreshed.', 'success');
+                } finally {
+                    refreshBtn.disabled = false;
+                }
+            });
+        }
+    }
+
+    function renderActivityLogs() {
+        const container = document.getElementById('activity-logs-list');
+        if (!container) return;
+
+        const searchEl = document.getElementById('logs-search');
+        const filterEl = document.getElementById('logs-filter');
+        const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+        const groupFilter = filterEl ? filterEl.value : 'all';
+
+        const filtered = (state.activityLogs || []).filter((entry) => {
+            const meta = LOG_META_MAP[entry.action] || { group: 'other', label: entry.action || 'Action' };
+            if (groupFilter !== 'all' && meta.group !== groupFilter) return false;
+            if (!query) return true;
+            const hay = `${meta.label} ${entry.action || ''} ${entry.targetTitle || ''} ${entry.details || ''} ${entry.actorEmail || ''} ${entry.actorName || ''}`.toLowerCase();
+            return hay.includes(query);
+        });
+
+        if (filtered.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-box';
+            const icon = document.createElement('i');
+            icon.className = 'fas fa-clock-rotate-left';
+            icon.setAttribute('aria-hidden', 'true');
+            const text = document.createElement('p');
+            text.textContent = (state.activityLogs || []).length === 0
+                ? 'No admin activity logged yet. Actions you take from now on will appear here automatically.'
+                : 'No activity logs match your filter.';
+            empty.append(icon, text);
+            container.replaceChildren(empty);
+            return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        filtered.forEach((entry) => {
+            const meta = LOG_META_MAP[entry.action] || {
+                label: entry.action || 'Action',
+                cls: 'book',
+                icon: 'fa-circle-info'
+            };
+
+            const row = document.createElement('article');
+            row.className = 'log-row';
+
+            const badge = document.createElement('span');
+            badge.className = `log-badge ${meta.cls}`;
+            const badgeIcon = document.createElement('i');
+            badgeIcon.className = `fas ${meta.icon}`;
+            badgeIcon.setAttribute('aria-hidden', 'true');
+            badge.append(badgeIcon, document.createTextNode(meta.label));
+
+            const body = document.createElement('div');
+            body.className = 'log-body';
+            const title = document.createElement('div');
+            title.className = 'log-title';
+            title.textContent = entry.targetTitle || meta.label;
+            body.append(title);
+            if (entry.details) {
+                const details = document.createElement('div');
+                details.className = 'log-details';
+                details.textContent = entry.details;
+                body.append(details);
+            }
+
+            const side = document.createElement('div');
+            side.className = 'log-meta';
+            const actor = document.createElement('span');
+            actor.className = 'log-actor';
+            actor.textContent = entry.actorEmail || entry.actorName || 'admin';
+            const time = document.createElement('span');
+            time.className = 'log-time';
+            time.textContent = formatTimestamp(entry.createdAtMs || entry.createdAt) || 'Just now';
+            side.append(actor, time);
+
+            row.append(badge, body, side);
+            fragment.append(row);
+        });
+
+        container.replaceChildren(fragment);
     }
 
     // =========================================================================

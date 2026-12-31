@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=5">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-D40NM8X434"></script>
     <script>
@@ -54,6 +54,7 @@
                 <li id="nav-admin-item" hidden>
                     <a href="dashboard.html" class="nav-admin-link" title="Admin Dashboard" aria-label="Admin Dashboard">
                         <i class="fas fa-user-shield" aria-hidden="true"></i><span>Dashboard</span>
+                        <span id="nav-admin-badge" class="admin-notif-badge" hidden>0</span>
                     </a>
                 </li>
             </ul>
@@ -144,6 +145,17 @@
     </section>
 
     <main>
+        <section id="continue-reading-section" class="continue-reading" hidden>
+            <div class="section-top continue-top">
+                <div>
+                    <h2><i class="fas fa-bookmark" aria-hidden="true"></i> Continue Reading</h2>
+                    <p class="search-status">Jump back into books automatically saved as you read — hover a card and click <strong>&times;</strong> to remove it.</p>
+                </div>
+                <span id="continue-sync-badge" class="continue-sync-badge"></span>
+            </div>
+            <div id="continue-reading-grid" class="continue-grid"></div>
+        </section>
+
         <section class="featured-books" id="book-collection">
             <div class="section-top">
                 <div>
@@ -238,6 +250,12 @@
             </div>
         </div>
         <div class="footer-bottom">
+            <div class="visitor-counter-pill" aria-label="Library visitor counter">
+                <i class="fas fa-eye" aria-hidden="true"></i>
+                <span class="vc-item">Total: <strong id="visitor-count">142</strong></span>
+                <span class="vc-divider" aria-hidden="true">|</span>
+                <span class="vc-item">This Week: <strong id="visitor-week-count">23</strong></span>
+            </div>
             <p>&copy; 2026 Zahraa American School Library.</p>
         </div>
     </footer>
@@ -324,6 +342,7 @@
                     <div id="profile-admin-bar" class="profile-admin-bar" hidden>
                         <a href="dashboard.html" class="submit-btn admin-open-btn">
                             <i class="fas fa-user-shield" aria-hidden="true"></i> Open Admin Dashboard
+                            <span id="profile-admin-badge-count" class="admin-notif-badge" hidden>0</span>
                         </a>
                     </div>
 
@@ -359,15 +378,48 @@
                     </button>
                 </div>
             </div>
+            <div class="reader-bookmark-bar">
+                <button type="button" id="pdf-page-minus" class="reader-btn reader-nav-btn" aria-label="Previous page">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Prev</span>
+                </button>
+                <div class="bookmark-stepper">
+                    <label class="visually-hidden" for="pdf-bookmark-page">Current page number</label>
+                    <input type="number" id="pdf-bookmark-page" min="1" max="9999" value="1" inputmode="numeric">
+                    <span class="pdf-total-pages-label">/ <span id="pdf-total-pages">?</span></span>
+                </div>
+                <button type="button" id="pdf-page-plus" class="reader-btn reader-nav-btn" aria-label="Next page">
+                    <span>Next</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+
+                <div id="pdf-zoom-controls" class="pdf-zoom-controls" hidden>
+                    <button type="button" id="pdf-zoom-out" class="stepper-btn" title="Zoom out" aria-label="Zoom out">&minus;</button>
+                    <span id="pdf-zoom-label" class="pdf-zoom-label">Fit</span>
+                    <button type="button" id="pdf-zoom-in" class="stepper-btn" title="Zoom in" aria-label="Zoom in">+</button>
+                    <button type="button" id="pdf-zoom-fit" class="reader-btn reader-btn-compact" title="Fit page width">Fit</button>
+                </div>
+
+                <button type="button" id="pdf-save-bookmark-btn" class="reader-btn reader-btn-bookmark reader-btn-compact" hidden>
+                    <i class="fas fa-bookmark" aria-hidden="true"></i> <span>Save Page</span>
+                </button>
+
+                <button type="button" id="pdf-switch-mode-btn" class="reader-btn reader-btn-compact" title="Switch reader mode">
+                    <i class="fas fa-repeat" aria-hidden="true"></i> <span>Drive View</span>
+                </button>
+
+                <span id="pdf-bookmark-status" class="bookmark-status" role="status" aria-live="polite"></span>
+            </div>
             <div class="reader-body">
                 <div id="pdf-loading" class="reader-loading">
                     <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
-                    <p>Loading book preview from Google Drive...</p>
+                    <p id="pdf-loading-text">Loading book reader...</p>
                 </div>
-                <iframe id="pdf-reader-frame" title="PDF Book Reader" allow="fullscreen; autoplay"></iframe>
+                <div id="pdf-canvas-stage" class="pdf-canvas-stage" hidden>
+                    <div id="pdf-pages-container" class="pdf-pages-container"></div>
+                </div>
+                <iframe id="pdf-reader-frame" title="PDF Book Reader" allow="fullscreen; autoplay" hidden></iframe>
             </div>
             <div class="reader-footer">
-                <p><i class="fas fa-circle-info" aria-hidden="true"></i> If the preview doesn't load on your browser, click <strong>New Tab</strong> or <strong>Download</strong> above.</p>
+                <p><i class="fas fa-circle-info" aria-hidden="true"></i> Scroll or use Prev/Next — your current page is automatically saved to <strong>Continue Reading</strong>. In Drive View, use the <strong>Save Page</strong> button to bookmark your spot.</p>
             </div>
         </div>
     </div>
@@ -552,11 +604,11 @@
         </div>
     </div>
 
-    <script src="config.js?v=2"></script>
-    <script src="books.js?v=2"></script>
-    <script src="reviews.js?v=2"></script>
-    <script src="data-service.js?v=2"></script>
-    <script src="logic.js?v=2"></script>
+    <script src="config.js?v=5"></script>
+    <script src="books.js?v=5"></script>
+    <script src="reviews.js?v=5"></script>
+    <script src="data-service.js?v=5"></script>
+    <script src="logic.js?v=5"></script>
 </body>
 
 </html>
