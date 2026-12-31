@@ -203,8 +203,8 @@
     }
 
     async function fetchOpenLibrary(query, maxResults) {
-        const fields = 'key,title,author_name,cover_i,first_publish_year,subject,first_sentence';
-        const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&lang=en&fields=${fields}&limit=${maxResults}`;
+        const fields = 'key,title,author_name,cover_i,first_publish_year,subject,first_sentence,editions,editions.key,editions.title,editions.language';
+        const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&language=eng&fields=${fields}&limit=${maxResults}`;
         const res = await fetchWithTimeout(url, 6000);
         if (!res.ok) throw new Error(`Open Library HTTP ${res.status}`);
         const data = await res.json();
@@ -213,6 +213,17 @@
             const coverImage = doc.cover_i
                 ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`
                 : '';
+            const editionDocs = (doc.editions && Array.isArray(doc.editions.docs)) ? doc.editions.docs : [];
+            const engEdition = editionDocs.find((ed) => {
+                if (!ed || !/^\/books\/OL\d+M$/i.test(ed.key || '')) return false;
+                if (Array.isArray(ed.language) && ed.language.length > 0) {
+                    return ed.language.includes('eng');
+                }
+                return true;
+            });
+            const detailsUrl = engEdition
+                ? `https://openlibrary.org${engEdition.key}`
+                : `https://openlibrary.org/search?q=${encodeURIComponent(doc.title || query)}&language=eng`;
             return {
                 title: doc.title || 'Untitled',
                 author: Array.isArray(doc.author_name) ? doc.author_name.slice(0, 2).join(', ') : 'Unknown',
@@ -221,7 +232,7 @@
                     ? (Array.isArray(doc.first_sentence) ? doc.first_sentence[0] : String(doc.first_sentence))
                     : '',
                 coverImage,
-                detailsUrl: doc.key ? `https://openlibrary.org${doc.key}` : '',
+                detailsUrl,
                 year: doc.first_publish_year ? String(doc.first_publish_year) : ''
             };
         });
@@ -460,8 +471,13 @@
             if (dynamicByTitle.has(key)) {
                 const override = dynamicByTitle.get(key);
                 const nowHasPdf = ZASDrive.isReadable(override.downloadUrl);
+                const overrideUrl = String(override.detailsUrl || '').trim();
+                const staticUrl = String(item.detailsUrl || '').trim();
+                const staticIsBetter = /^https?:\/\/(en\.wikipedia\.org\/wiki\/|openlibrary\.org\/books\/)/i.test(staticUrl);
+                const overrideNeedsUpgrade = !overrideUrl || /openlibrary\.org\/works\//i.test(overrideUrl);
                 const entry = {
                     ...override,
+                    detailsUrl: (overrideNeedsUpgrade && staticIsBetter) ? staticUrl : (overrideUrl || staticUrl),
                     source: 'dynamic',
                     isStaticOverride: true
                 };
