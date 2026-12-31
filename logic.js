@@ -129,8 +129,44 @@
     }
 
     // =========================================================================
-    // Accounts, Auth State & Secret Admin Dashboard Visibility
+    // Accounts, Auth State, Secret Admin Dashboard & Pending Notification Badge
     // =========================================================================
+    async function refreshAdminNotifications() {
+        const navBadge = document.getElementById('nav-admin-badge');
+        const profileBadge = document.getElementById('profile-admin-badge-count');
+        const adminLink = document.querySelector('#nav-admin-item a.nav-admin-link');
+
+        if (!state.currentUser || !state.currentUser.isAdmin || !window.ZASData || typeof window.ZASData.getPendingCounts !== 'function') {
+            if (navBadge) navBadge.hidden = true;
+            if (profileBadge) profileBadge.hidden = true;
+            return;
+        }
+
+        try {
+            const counts = await window.ZASData.getPendingCounts();
+            const total = Number(counts?.total) || 0;
+            const pendingReviews = Number(counts?.pendingReviews) || 0;
+            const pendingSuggestions = Number(counts?.pendingSuggestions) || 0;
+            const parts = [];
+            if (pendingReviews > 0) parts.push(`${pendingReviews} pending ${pendingReviews === 1 ? 'review' : 'reviews'}`);
+            if (pendingSuggestions > 0) parts.push(`${pendingSuggestions} ${pendingSuggestions === 1 ? 'suggestion' : 'suggestions'}`);
+            const label = total > 0 ? `Admin Dashboard (${parts.join(', ')})` : 'Admin Dashboard';
+
+            [navBadge, profileBadge].forEach((badge) => {
+                if (!badge) return;
+                badge.textContent = total > 99 ? '99+' : String(total);
+                badge.hidden = total === 0;
+                badge.title = label;
+            });
+            if (adminLink) {
+                adminLink.title = label;
+                adminLink.setAttribute('aria-label', label);
+            }
+        } catch (err) {
+            console.warn('Could not load admin notification counts:', err);
+        }
+    }
+
     function handleAuthChange(user) {
         state.currentUser = user || { authenticated: false, isAdmin: false };
         const adminNavItem = document.getElementById('nav-admin-item');
@@ -188,6 +224,7 @@
 
         // Sync or switch Continue Reading list when auth state changes
         loadContinueReading();
+        refreshAdminNotifications();
     }
 
     function setupAccountModal() {
@@ -784,11 +821,15 @@
 
     async function initVisitorCounter() {
         const countEl = document.getElementById('visitor-count');
+        const weekEl = document.getElementById('visitor-week-count');
         if (!countEl || !window.ZASData || typeof window.ZASData.trackAndGetVisitors !== 'function') return;
         try {
             const res = await window.ZASData.trackAndGetVisitors();
             if (res && typeof res.count === 'number') {
                 countEl.textContent = res.count.toLocaleString();
+            }
+            if (weekEl && res && typeof res.weekCount === 'number') {
+                weekEl.textContent = res.weekCount.toLocaleString();
             }
         } catch (err) {
             console.warn('Could not update visitor count:', err);
@@ -796,19 +837,70 @@
     }
 
     // =========================================================================
-    // In-Browser Google Drive PDF Reader + Page Bookmarking
+    // In-Browser Automatic PDF.js Reader + Drive Preview Fallback & Auto-Bookmark
     // =========================================================================
+    const PDFJS_VERSION = '3.11.174';
+    const PDFJS_LIB_URL = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.min.js`;
+    const PDFJS_WORKER_URL = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
+
+    let pdfJsPromise = null;
     let bookmarkSaveTimer = null;
+    let activeRenderTask = null;
+
+    const pdfState = {
+        doc: null,
+        page: 1,
+        numPages: 0,
+        scale: 1.0,
+        fitWidth: true,
+        mode: 'native',
+        loadToken: 0,
+        rendering: false,
+        pendingPage: null
+    };
+
+    function loadPdfJs() {
+        if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
+            return Promise.resolve(window.pdfjsLib);
+        }
+        if (!pdfJsPromise) {
+            pdfJsPromise = new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = PDFJS_LIB_URL;
+                script.async = true;
+                script.onload = () => {
+                    if (window.pdfjsLib) {
+                        window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
+                        resolve(window.pdfjsLib);
+                    } else {
+                        reject(new Error('PDF.js failed to initialize'));
+                    }
+                };
+                script.onerror = () => {
+                    pdfJsPromise = null;
+                    reject(new Error('Could not load PDF.js library'));
+                };
+                document.head.append(script);
+            });
+        }
+        return pdfJsPromise;
+    }
 
     function getSanitizedBookmarkPage() {
         const input = document.getElementById('pdf-bookmark-page');
         const val = Math.floor(Number(input ? input.value : 1) || 1);
-        return Math.max(1, Math.min(9999, val));
+        const maxPage = pdfState.numPages > 0 ? pdfState.numPages : 9999;
+        return Math.max(1, Math.min(maxPage, val));
     }
 
-    async function persistActiveBookmark(showSavedText) {
-        const book = state.activeReaderBook;
+    function updateReaderStatusText(text) {
         const statusEl = document.getElementById('pdf-bookmark-status');
+        if (statusEl) statusEl.textContent = text;
+    }
+
+    async function persistActiveBookmark(showSavedText, isAuto) {
+        const book = state.activeReaderBook;
         if (!book || !window.ZASData) return;
 
         const page = getSanitizedBookmarkPage();
@@ -818,13 +910,223 @@
         try {
             state.continueReading = await window.ZASData.saveReadingProgress(book, page, state.currentUser);
             renderContinueReading();
-            if (showSavedText && statusEl) {
-                statusEl.textContent = state.currentUser && state.currentUser.authenticated
-                    ? `✓ Saved Page ${page} (synced)`
-                    : `✓ Saved Page ${page}`;
+            if (showSavedText) {
+                const synced = Boolean(state.currentUser && state.currentUser.authenticated);
+                if (isAuto) {
+                    updateReaderStatusText(synced ? `● Auto-saved Page ${page} (synced)` : `● Auto-saved Page ${page}`);
+                } else {
+                    updateReaderStatusText(synced ? `✓ Saved Page ${page} (synced)` : `✓ Saved Page ${page}`);
+                }
             }
         } catch (err) {
             console.warn('Could not save bookmark:', err);
+        }
+    }
+
+    function scheduleAutoSave(isAuto) {
+        clearTimeout(bookmarkSaveTimer);
+        bookmarkSaveTimer = setTimeout(() => persistActiveBookmark(true, isAuto), 300);
+    }
+
+    function updateModeToggleUI() {
+        const switchBtn = document.getElementById('pdf-switch-mode-btn');
+        const zoomControls = document.getElementById('pdf-zoom-controls');
+        if (switchBtn) {
+            const label = pdfState.mode === 'native' ? 'Drive View' : 'Reader Mode';
+            switchBtn.innerHTML = `<i class="fas fa-repeat" aria-hidden="true"></i> <span>${label}</span>`;
+        }
+        if (zoomControls) {
+            zoomControls.hidden = pdfState.mode !== 'native' || !pdfState.doc;
+        }
+    }
+
+    function destroyActivePdfDoc() {
+        pdfState.loadToken += 1;
+        if (activeRenderTask && typeof activeRenderTask.cancel === 'function') {
+            try { activeRenderTask.cancel(); } catch { /* ignore */ }
+            activeRenderTask = null;
+        }
+        if (pdfState.doc && typeof pdfState.doc.destroy === 'function') {
+            try { pdfState.doc.destroy(); } catch { /* ignore */ }
+        }
+        pdfState.doc = null;
+        pdfState.numPages = 0;
+        pdfState.rendering = false;
+        pdfState.pendingPage = null;
+    }
+
+    async function renderPdfPage(pageNum) {
+        const canvas = document.getElementById('pdf-canvas');
+        const stage = document.getElementById('pdf-canvas-stage');
+        const zoomLabel = document.getElementById('pdf-zoom-label');
+        const pageInput = document.getElementById('pdf-bookmark-page');
+        const minusBtn = document.getElementById('pdf-page-minus');
+        const plusBtn = document.getElementById('pdf-page-plus');
+
+        if (!pdfState.doc || !canvas || !stage) return;
+
+        const target = Math.max(1, Math.min(pdfState.numPages, Math.floor(Number(pageNum) || 1)));
+        if (pdfState.rendering) {
+            pdfState.pendingPage = target;
+            return;
+        }
+
+        pdfState.rendering = true;
+        pdfState.page = target;
+        if (pageInput) pageInput.value = String(target);
+        if (minusBtn) minusBtn.disabled = target <= 1;
+        if (plusBtn) plusBtn.disabled = target >= pdfState.numPages;
+
+        try {
+            const page = await pdfState.doc.getPage(target);
+            const unscaled = page.getViewport({ scale: 1 });
+            const availWidth = Math.max(260, stage.clientWidth - 36);
+            const effectiveScale = pdfState.fitWidth
+                ? Math.min(2.4, Math.max(0.45, availWidth / unscaled.width))
+                : pdfState.scale;
+            pdfState.scale = effectiveScale;
+
+            if (zoomLabel) {
+                zoomLabel.textContent = pdfState.fitWidth ? 'Fit' : `${Math.round(effectiveScale * 100)}%`;
+            }
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const viewport = page.getViewport({ scale: effectiveScale });
+            canvas.width = Math.floor(viewport.width * dpr);
+            canvas.height = Math.floor(viewport.height * dpr);
+            canvas.style.width = `${Math.floor(viewport.width)}px`;
+            canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            if (activeRenderTask && typeof activeRenderTask.cancel === 'function') {
+                try { activeRenderTask.cancel(); } catch { /* ignore */ }
+            }
+            activeRenderTask = page.render({ canvasContext: ctx, viewport });
+            await activeRenderTask.promise;
+            activeRenderTask = null;
+            stage.scrollTop = 0;
+        } catch (err) {
+            if (err && err.name !== 'RenderingCancelledException') {
+                console.warn('PDF page render warning:', err);
+            }
+        } finally {
+            pdfState.rendering = false;
+            if (pdfState.pendingPage !== null && pdfState.pendingPage !== target) {
+                const next = pdfState.pendingPage;
+                pdfState.pendingPage = null;
+                renderPdfPage(next);
+            } else {
+                pdfState.pendingPage = null;
+            }
+        }
+    }
+
+    function activateIframeFallback(book, startPage, reasonText) {
+        const frame = document.getElementById('pdf-reader-frame');
+        const stage = document.getElementById('pdf-canvas-stage');
+        const loading = document.getElementById('pdf-loading');
+        const totalEl = document.getElementById('pdf-total-pages');
+        const minusBtn = document.getElementById('pdf-page-minus');
+        const plusBtn = document.getElementById('pdf-page-plus');
+
+        destroyActivePdfDoc();
+        pdfState.mode = 'iframe';
+        pdfState.page = startPage;
+        if (stage) stage.hidden = true;
+        if (totalEl) totalEl.textContent = '?';
+        if (minusBtn) minusBtn.disabled = false;
+        if (plusBtn) plusBtn.disabled = false;
+        if (loading) loading.hidden = false;
+        if (frame) {
+            frame.hidden = false;
+            frame.src = window.ZASDrive.getPreviewUrl(book.downloadUrl, startPage);
+        }
+        updateModeToggleUI();
+        updateReaderStatusText(reasonText || 'Drive preview');
+    }
+
+    async function tryOpenNativePdf(book, startPage) {
+        const frame = document.getElementById('pdf-reader-frame');
+        const stage = document.getElementById('pdf-canvas-stage');
+        const loading = document.getElementById('pdf-loading');
+        const loadingText = document.getElementById('pdf-loading-text');
+        const totalEl = document.getElementById('pdf-total-pages');
+
+        const streamUrl = window.ZASDrive.getDirectPdfStreamUrl(book.downloadUrl);
+        if (!streamUrl) {
+            activateIframeFallback(book, startPage, 'Drive preview');
+            return;
+        }
+
+        destroyActivePdfDoc();
+        const myToken = pdfState.loadToken;
+        pdfState.mode = 'native';
+
+        if (frame) {
+            frame.src = 'about:blank';
+            frame.hidden = true;
+        }
+        if (stage) stage.hidden = true;
+        if (loading) loading.hidden = false;
+        if (loadingText) loadingText.textContent = 'Loading book reader (auto-bookmark enabled)...';
+        updateModeToggleUI();
+
+        try {
+            const pdfjsLib = await loadPdfJs();
+            if (myToken !== pdfState.loadToken) return;
+
+            const loadingTask = pdfjsLib.getDocument({
+                url: streamUrl,
+                withCredentials: false,
+                disableAutoFetch: true,
+                disableStream: false,
+                rangeChunkSize: 65536 * 4
+            });
+
+            const doc = await loadingTask.promise;
+            if (myToken !== pdfState.loadToken) {
+                try { doc.destroy(); } catch { /* ignore */ }
+                return;
+            }
+
+            pdfState.doc = doc;
+            pdfState.numPages = doc.numPages;
+            pdfState.fitWidth = true;
+            const clampedStart = Math.max(1, Math.min(doc.numPages, startPage));
+            pdfState.page = clampedStart;
+
+            if (totalEl) totalEl.textContent = String(doc.numPages);
+            if (loading) loading.hidden = true;
+            if (stage) stage.hidden = false;
+            updateModeToggleUI();
+
+            await renderPdfPage(clampedStart);
+            if (clampedStart > 1) {
+                updateReaderStatusText(`Resuming at Page ${clampedStart} of ${doc.numPages}`);
+            } else {
+                updateReaderStatusText(`● Auto-saving page`);
+            }
+            persistActiveBookmark(false, true);
+        } catch (err) {
+            if (myToken !== pdfState.loadToken) return;
+            console.info('Falling back to Drive iframe preview:', err && err.message ? err.message : err);
+            activateIframeFallback(book, startPage, 'Drive preview (manual page)');
+        }
+    }
+
+    function goToReaderPage(pageNum, isAuto) {
+        const clamped = Math.max(1, Math.min(pdfState.numPages > 0 ? pdfState.numPages : 9999, Math.floor(Number(pageNum) || 1)));
+        const pageInput = document.getElementById('pdf-bookmark-page');
+        if (pageInput) pageInput.value = String(clamped);
+
+        if (pdfState.mode === 'native' && pdfState.doc) {
+            renderPdfPage(clamped);
+            scheduleAutoSave(true);
+        } else {
+            pdfState.page = clamped;
+            scheduleAutoSave(Boolean(isAuto));
         }
     }
 
@@ -836,12 +1138,16 @@
         const pageInput = document.getElementById('pdf-bookmark-page');
         const minusBtn = document.getElementById('pdf-page-minus');
         const plusBtn = document.getElementById('pdf-page-plus');
-        const saveBtn = document.getElementById('pdf-save-bookmark-btn');
-        const jumpBtn = document.getElementById('pdf-jump-page-btn');
+        const zoomOutBtn = document.getElementById('pdf-zoom-out');
+        const zoomInBtn = document.getElementById('pdf-zoom-in');
+        const zoomFitBtn = document.getElementById('pdf-zoom-fit');
+        const switchModeBtn = document.getElementById('pdf-switch-mode-btn');
+        const stage = document.getElementById('pdf-canvas-stage');
+        const modal = document.getElementById('pdfReaderModal');
 
         if (frame && loading) {
             frame.addEventListener('load', () => {
-                if (frame.src && frame.src !== 'about:blank') {
+                if (!frame.hidden && frame.src && frame.src !== 'about:blank') {
                     loading.hidden = true;
                 }
             });
@@ -861,71 +1167,124 @@
             });
         }
 
-        const scheduleSave = () => {
-            clearTimeout(bookmarkSaveTimer);
-            bookmarkSaveTimer = setTimeout(() => persistActiveBookmark(true), 400);
-        };
-
-        if (minusBtn && pageInput) {
-            minusBtn.addEventListener('click', () => {
-                pageInput.value = String(Math.max(1, getSanitizedBookmarkPage() - 1));
-                scheduleSave();
-            });
+        if (minusBtn) {
+            minusBtn.addEventListener('click', () => goToReaderPage(getSanitizedBookmarkPage() - 1, true));
         }
 
-        if (plusBtn && pageInput) {
-            plusBtn.addEventListener('click', () => {
-                pageInput.value = String(Math.min(9999, getSanitizedBookmarkPage() + 1));
-                scheduleSave();
-            });
+        if (plusBtn) {
+            plusBtn.addEventListener('click', () => goToReaderPage(getSanitizedBookmarkPage() + 1, true));
         }
 
         if (pageInput) {
-            pageInput.addEventListener('input', scheduleSave);
             pageInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
-                    clearTimeout(bookmarkSaveTimer);
-                    persistActiveBookmark(true);
+                    goToReaderPage(getSanitizedBookmarkPage(), true);
+                }
+            });
+            pageInput.addEventListener('change', () => {
+                goToReaderPage(getSanitizedBookmarkPage(), true);
+            });
+        }
+
+        if (zoomOutBtn) {
+            zoomOutBtn.addEventListener('click', () => {
+                if (pdfState.mode !== 'native' || !pdfState.doc) return;
+                pdfState.fitWidth = false;
+                pdfState.scale = Math.max(0.5, Number((pdfState.scale - 0.15).toFixed(2)));
+                renderPdfPage(pdfState.page);
+            });
+        }
+
+        if (zoomInBtn) {
+            zoomInBtn.addEventListener('click', () => {
+                if (pdfState.mode !== 'native' || !pdfState.doc) return;
+                pdfState.fitWidth = false;
+                pdfState.scale = Math.min(2.6, Number((pdfState.scale + 0.15).toFixed(2)));
+                renderPdfPage(pdfState.page);
+            });
+        }
+
+        if (zoomFitBtn) {
+            zoomFitBtn.addEventListener('click', () => {
+                if (pdfState.mode !== 'native' || !pdfState.doc) return;
+                pdfState.fitWidth = true;
+                renderPdfPage(pdfState.page);
+            });
+        }
+
+        if (switchModeBtn) {
+            switchModeBtn.addEventListener('click', () => {
+                const book = state.activeReaderBook;
+                if (!book) return;
+                const page = getSanitizedBookmarkPage();
+                if (pdfState.mode === 'native') {
+                    activateIframeFallback(book, page, 'Drive preview (manual page)');
+                } else {
+                    tryOpenNativePdf(book, page);
                 }
             });
         }
 
-        if (saveBtn) {
-            saveBtn.addEventListener('click', () => {
-                clearTimeout(bookmarkSaveTimer);
-                persistActiveBookmark(true);
-            });
+        // Keyboard page turning inside native reader mode
+        document.addEventListener('keydown', (e) => {
+            if (!modal || !modal.classList.contains('active')) return;
+            if (pdfState.mode !== 'native' || !pdfState.doc) return;
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+                e.preventDefault();
+                goToReaderPage(pdfState.page + 1, true);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                goToReaderPage(pdfState.page - 1, true);
+            }
+        });
+
+        // Touch swipe left/right to turn pages on mobile
+        if (stage) {
+            let touchStartX = 0;
+            let touchStartY = 0;
+            stage.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+            stage.addEventListener('touchend', (e) => {
+                if (pdfState.mode !== 'native' || !pdfState.doc || e.changedTouches.length !== 1) return;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+                    if (dx < 0) {
+                        goToReaderPage(pdfState.page + 1, true);
+                    } else {
+                        goToReaderPage(pdfState.page - 1, true);
+                    }
+                }
+            }, { passive: true });
         }
 
-        if (jumpBtn && frame && loading) {
-            jumpBtn.addEventListener('click', async () => {
-                const book = state.activeReaderBook;
-                if (!book) return;
-                clearTimeout(bookmarkSaveTimer);
-                const page = getSanitizedBookmarkPage();
-                await persistActiveBookmark(true);
-                loading.hidden = false;
-                frame.src = 'about:blank';
-                setTimeout(() => {
-                    frame.src = window.ZASDrive.getPreviewUrl(book.downloadUrl, page);
-                }, 40);
-            });
-        }
+        // Re-fit page when window resizes
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            if (!modal || !modal.classList.contains('active')) return;
+            if (pdfState.mode !== 'native' || !pdfState.doc || !pdfState.fitWidth) return;
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => renderPdfPage(pdfState.page), 180);
+        });
     }
 
     function openPdfReader(book, opener, savedPage) {
         const modal = document.getElementById('pdfReaderModal');
         const titleEl = document.getElementById('pdf-reader-title');
         const authorEl = document.getElementById('pdf-reader-author');
-        const frame = document.getElementById('pdf-reader-frame');
-        const loading = document.getElementById('pdf-loading');
         const newTabLink = document.getElementById('pdf-open-newtab');
         const downloadLink = document.getElementById('pdf-download-link');
         const pageInput = document.getElementById('pdf-bookmark-page');
-        const statusEl = document.getElementById('pdf-bookmark-status');
+        const totalEl = document.getElementById('pdf-total-pages');
 
-        if (!modal || !frame || !window.ZASDrive) return;
+        if (!modal || !window.ZASDrive) return;
 
         // Look up any saved bookmark page for this book
         let startPage = Math.floor(Number(savedPage) || 0);
@@ -937,11 +1296,8 @@
 
         state.activeReaderBook = book;
         if (pageInput) pageInput.value = String(startPage);
-        if (statusEl) {
-            statusEl.textContent = startPage > 1 ? `Resuming at Page ${startPage}` : 'Bookmarked at Page 1';
-        }
+        if (totalEl) totalEl.textContent = '?';
 
-        const previewUrl = window.ZASDrive.getPreviewUrl(book.downloadUrl, startPage);
         const downloadUrl = window.ZASDrive.getDownloadUrl(book.downloadUrl);
         const openUrl = window.ZASDrive.getOpenUrl(book.downloadUrl) || downloadUrl;
 
@@ -954,11 +1310,9 @@
 
         newTabLink.href = openUrl;
         downloadLink.href = downloadUrl;
-        loading.hidden = false;
-        frame.src = previewUrl;
 
         modalManager.open('pdfReaderModal', opener);
-        persistActiveBookmark(false);
+        tryOpenNativePdf(book, startPage);
     }
 
     // =========================================================================
@@ -1387,6 +1741,7 @@
                     }
                     renderMyReviews();
                 }
+                refreshAdminNotifications();
             } catch (err) {
                 showFeedback(feedback, 'error', err.message || 'Could not submit your review. Please try again.');
             } finally {
@@ -1427,6 +1782,7 @@
                 await window.ZASData.submitSuggestion({ title, author, studentName, notes });
                 showFeedback(feedback, 'success', `Thanks! "${title}" has been sent to our library team.`);
                 form.reset();
+                refreshAdminNotifications();
             } catch (err) {
                 showFeedback(feedback, 'error', err.message || 'Could not send suggestion. Please try again.');
             } finally {
@@ -1492,13 +1848,20 @@
             if (modal.id === 'pdfReaderModal') {
                 clearTimeout(bookmarkSaveTimer);
                 if (state.activeReaderBook) {
-                    persistActiveBookmark(false);
+                    persistActiveBookmark(false, true);
                     state.activeReaderBook = null;
                 }
+                destroyActivePdfDoc();
                 const frame = document.getElementById('pdf-reader-frame');
+                const stage = document.getElementById('pdf-canvas-stage');
                 const loading = document.getElementById('pdf-loading');
-                if (frame) frame.src = 'about:blank';
+                if (frame) {
+                    frame.src = 'about:blank';
+                    frame.hidden = true;
+                }
+                if (stage) stage.hidden = true;
                 if (loading) loading.hidden = false;
+                updateModeToggleUI();
                 if (document.fullscreenElement) {
                     document.exitFullscreen().catch(() => {});
                 }

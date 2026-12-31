@@ -19,11 +19,15 @@
         adminSession: 'zas_demo_admin_session',
         homepageOrder: 'zas_demo_homepage_order',
         continueReading: 'zas_continue_reading',
-        visitorFallback: 'zas_visitor_count_fallback'
+        visitorFallback: 'zas_visitor_count_fallback',
+        activityLogs: 'zas_demo_activity_logs'
     };
 
     const HISTORICAL_VISITOR_BASE = 142;
+    const HISTORICAL_WEEK_KEY = '2026-W53';
+    const HISTORICAL_WEEK_BASE = 23;
     const VISIT_SESSION_KEY = 'zas_visit_counted';
+    const MAX_ACTIVITY_LOGS = 300;
 
     const FIREBASE_VERSION = '10.14.1';
 
@@ -297,6 +301,17 @@
             const fileId = this.extractDriveFileId(trimmed);
             if (fileId) {
                 return `https://drive.google.com/file/d/${fileId}/view`;
+            }
+            return isValidHttpUrl(trimmed) ? trimmed : '';
+        },
+
+        getDirectPdfStreamUrl(url) {
+            if (!url || typeof url !== 'string') return '';
+            const trimmed = url.trim();
+            if (!trimmed) return '';
+            const fileId = this.extractDriveFileId(trimmed);
+            if (fileId) {
+                return `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`;
             }
             return isValidHttpUrl(trimmed) ? trimmed : '';
         },
@@ -672,6 +687,24 @@
         }
     }
 
+    function getIsoWeekKey(dateInput) {
+        const src = dateInput instanceof Date ? dateInput : new Date(dateInput || Date.now());
+        const d = new Date(Date.UTC(src.getUTCFullYear(), src.getUTCMonth(), src.getUTCDate()));
+        const dayNum = d.getUTCDay() || 7;
+        d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+    }
+
+    function getActorInfo() {
+        const user = isLiveFirebase() ? currentAuthState : getDemoAuthState();
+        return {
+            actorEmail: (user && user.email) ? user.email : 'unknown',
+            actorName: (user && user.name) ? user.name : ((user && user.email) ? user.email.split('@')[0] : 'Admin')
+        };
+    }
+
     // =========================================================================
     // Public Data API
     // =========================================================================
@@ -704,7 +737,7 @@
             return Array.isArray(stored) ? stored : [];
         },
 
-        async setHomepageOrder(titles) {
+        async setHomepageOrder(titles, options = {}) {
             const seen = new Set();
             const clean = [];
             (Array.isArray(titles) ? titles : []).forEach((t) => {
@@ -718,9 +751,16 @@
             if (isLiveFirebase()) {
                 const fb = await getFirebase();
                 await saveFirestoreHomepageOrder(fb, clean);
-                return clean;
+            } else {
+                writeLocal(STORAGE_KEYS.homepageOrder, clean);
             }
-            writeLocal(STORAGE_KEYS.homepageOrder, clean);
+            if (!options.silentLog) {
+                await this.logActivity({
+                    action: 'homepage_order_updated',
+                    targetTitle: 'Homepage Book Order',
+                    details: clean.length > 0 ? `Updated custom order (${clean.length} books)` : 'Reset to default catalogue order'
+                });
+            }
             return clean;
         },
 
@@ -747,7 +787,7 @@
             return mergeBooksList(dynamicBooks, deletedStatic, customOrder);
         },
 
-        async addBook(bookObj) {
+        async addBook(bookObj, options = {}) {
             const cleanDownload = isValidHttpUrl(bookObj.downloadUrl) ? String(bookObj.downloadUrl).trim() : '';
             const nowMs = Date.now();
             const record = {
@@ -764,20 +804,32 @@
 
             if (!record.title) throw new Error('Book title is required.');
 
+            let saved;
             if (isLiveFirebase()) {
                 const fb = await getFirebase();
                 const ref = await fb.fsMod.addDoc(fb.fsMod.collection(fb.db, 'books'), {
                     ...record,
                     createdAt: fb.fsMod.serverTimestamp()
                 });
-                return { id: ref.id, ...record, source: 'dynamic', createdAtMs: nowMs, pdfAddedAtMs: record.pdfAddedAt };
+                saved = { id: ref.id, ...record, source: 'dynamic', createdAtMs: nowMs, pdfAddedAtMs: record.pdfAddedAt };
+            } else {
+                const existing = readLocal(STORAGE_KEYS.books, []);
+                const entry = { id: createId('book'), ...record };
+                existing.unshift(entry);
+                writeLocal(STORAGE_KEYS.books, existing);
+                saved = { ...entry, source: 'dynamic', createdAtMs: nowMs, pdfAddedAtMs: record.pdfAddedAt };
             }
 
-            const existing = readLocal(STORAGE_KEYS.books, []);
-            const entry = { id: createId('book'), ...record };
-            existing.unshift(entry);
-            writeLocal(STORAGE_KEYS.books, existing);
-            return { ...entry, source: 'dynamic', createdAtMs: nowMs, pdfAddedAtMs: record.pdfAddedAt };
+            if (!options.silentLog) {
+                await this.logActivity({
+                    action: 'book_added',
+                    targetTitle: record.title,
+                    details: ZASDrive.isReadable(cleanDownload)
+                        ? `Added by ${record.author} with PDF link`
+                        : `Added by ${record.author} (physical copy)`
+                });
+            }
+            return saved;
         },
 
         async updateBook(id, updates) {
@@ -815,7 +867,7 @@
                         const targetKey = normalizeTitle(cleanUpdates.title);
                         const filtered = savedOrder.filter((t) => normalizeTitle(t) !== targetKey);
                         if (filtered.length !== savedOrder.length) {
-                            await this.setHomepageOrder(filtered);
+                            await this.setHomepageOrder(filtered, { silentLog: true });
                         }
                     }
                 } catch {
@@ -824,7 +876,13 @@
             }
 
             if (String(id).startsWith('static-book-')) {
-                return this.addBook(cleanUpdates);
+                const saved = await this.addBook(cleanUpdates, { silentLog: true });
+                await this.logActivity({
+                    action: justAddedPdf ? 'pdf_added' : 'book_updated',
+                    targetTitle: cleanUpdates.title,
+                    details: justAddedPdf ? 'Attached PDF link to existing book' : 'Updated book details'
+                });
+                return saved;
             }
 
             if (isLiveFirebase()) {
@@ -833,7 +891,8 @@
                 const snap = await fb.fsMod.getDoc(docRef);
                 const prevData = snap.exists() ? snap.data() || {} : {};
                 const prevHad = ZASDrive.isReadable(prevData.downloadUrl);
-                if (nowHasPdf && !prevHad) {
+                const liveJustAddedPdf = nowHasPdf && !prevHad;
+                if (liveJustAddedPdf) {
                     cleanUpdates.pdfAddedAt = Date.now();
                     try {
                         const savedOrder = await this.getHomepageOrder();
@@ -841,7 +900,7 @@
                             const targetKey = normalizeTitle(cleanUpdates.title);
                             const filtered = savedOrder.filter((t) => normalizeTitle(t) !== targetKey);
                             if (filtered.length !== savedOrder.length) {
-                                await this.setHomepageOrder(filtered);
+                                await this.setHomepageOrder(filtered, { silentLog: true });
                             }
                         }
                     } catch {
@@ -849,6 +908,11 @@
                     }
                 }
                 await fb.fsMod.updateDoc(docRef, cleanUpdates);
+                await this.logActivity({
+                    action: liveJustAddedPdf ? 'pdf_added' : 'book_updated',
+                    targetTitle: cleanUpdates.title,
+                    details: liveJustAddedPdf ? 'Attached PDF link to existing book' : 'Updated book details'
+                });
                 return { id, ...cleanUpdates, source: 'dynamic' };
             }
 
@@ -860,6 +924,11 @@
             }
             existing[idx] = { ...existing[idx], ...cleanUpdates };
             writeLocal(STORAGE_KEYS.books, existing);
+            await this.logActivity({
+                action: justAddedPdf ? 'pdf_added' : 'book_updated',
+                targetTitle: cleanUpdates.title,
+                details: justAddedPdf ? 'Attached PDF link to existing book' : 'Updated book details'
+            });
             return { ...existing[idx], source: 'dynamic' };
         },
 
@@ -873,21 +942,23 @@
                 } else {
                     await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'books', id));
                 }
-                return true;
-            }
-
-            if (isStatic) {
+            } else if (isStatic) {
                 const deleted = readLocal(STORAGE_KEYS.deletedStaticBooks, []);
                 const norm = normalizeTitle(bookTitle);
                 if (norm && !deleted.includes(norm)) {
                     deleted.push(norm);
                     writeLocal(STORAGE_KEYS.deletedStaticBooks, deleted);
                 }
-                return true;
+            } else {
+                const existing = readLocal(STORAGE_KEYS.books, []);
+                writeLocal(STORAGE_KEYS.books, existing.filter((b) => b.id !== id));
             }
 
-            const existing = readLocal(STORAGE_KEYS.books, []);
-            writeLocal(STORAGE_KEYS.books, existing.filter((b) => b.id !== id));
+            await this.logActivity({
+                action: 'book_deleted',
+                targetTitle: bookTitle || id,
+                details: isStatic ? 'Removed archive book from catalogue' : 'Deleted dashboard book'
+            });
             return true;
         },
 
@@ -1041,6 +1112,7 @@
                 throw new Error('Book title, student name, and review text are required.');
             }
 
+            let result;
             if (String(id).startsWith('static-')) {
                 const newEntry = {
                     ...cleanUpdates,
@@ -1055,43 +1127,56 @@
                         createdAt: fb.fsMod.serverTimestamp()
                     });
                     await addFirestoreDeletedStatic(fb, 'reviews', id);
-                    return { id: ref.id, ...newEntry, source: 'dynamic' };
+                    result = { id: ref.id, ...newEntry, source: 'dynamic' };
+                } else {
+                    const existing = readLocal(STORAGE_KEYS.reviews, []);
+                    const entry = { id: createId('review'), ...newEntry };
+                    existing.unshift(entry);
+                    writeLocal(STORAGE_KEYS.reviews, existing);
+                    const deleted = readLocal(STORAGE_KEYS.deletedStaticReviews, []);
+                    if (!deleted.includes(id)) {
+                        deleted.push(id);
+                        writeLocal(STORAGE_KEYS.deletedStaticReviews, deleted);
+                    }
+                    result = { ...entry, source: 'dynamic' };
                 }
-                const existing = readLocal(STORAGE_KEYS.reviews, []);
-                const entry = { id: createId('review'), ...newEntry };
-                existing.unshift(entry);
-                writeLocal(STORAGE_KEYS.reviews, existing);
-                const deleted = readLocal(STORAGE_KEYS.deletedStaticReviews, []);
-                if (!deleted.includes(id)) {
-                    deleted.push(id);
-                    writeLocal(STORAGE_KEYS.deletedStaticReviews, deleted);
-                }
-                return { ...entry, source: 'dynamic' };
-            }
-
-            if (isLiveFirebase()) {
+            } else if (isLiveFirebase()) {
                 const fb = await getFirebase();
                 await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, 'reviews', id), cleanUpdates);
-                return { id, ...cleanUpdates };
+                result = { id, ...cleanUpdates };
+            } else {
+                const existing = readLocal(STORAGE_KEYS.reviews, []);
+                const idx = existing.findIndex((r) => r.id === id);
+                if (idx === -1) throw new Error('Review not found.');
+                existing[idx] = { ...existing[idx], ...cleanUpdates };
+                writeLocal(STORAGE_KEYS.reviews, existing);
+                result = existing[idx];
             }
 
-            const existing = readLocal(STORAGE_KEYS.reviews, []);
-            const idx = existing.findIndex((r) => r.id === id);
-            if (idx === -1) throw new Error('Review not found.');
-            existing[idx] = { ...existing[idx], ...cleanUpdates };
-            writeLocal(STORAGE_KEYS.reviews, existing);
-            return existing[idx];
+            await this.logActivity({
+                action: 'review_updated',
+                targetTitle: cleanUpdates.bookTitle,
+                details: `Edited review by ${cleanUpdates.studentName}`
+            });
+            return result;
         },
 
-        async setReviewStatus(id, status) {
+        async setReviewStatus(id, status, meta = {}) {
             if (!['pending', 'approved', 'rejected'].includes(status)) {
                 throw new Error('Invalid review status.');
             }
+
+            const actor = getActorInfo();
+            const nowIso = new Date().toISOString();
+            let targetTitle = meta.bookTitle || '';
+            let studentName = meta.studentName || '';
 
             if (String(id).startsWith('static-')) {
                 if (status === 'approved') return true;
                 const staticReview = getStaticReviews().find((r) => r.id === id);
                 if (!staticReview) return false;
+                targetTitle = targetTitle || staticReview.bookTitle;
+                studentName = studentName || staticReview.studentName;
                 const migrated = {
                     bookTitle: staticReview.bookTitle,
                     coverImage: staticReview.coverImage,
@@ -1100,43 +1185,66 @@
                     icon: staticReview.icon || 'book',
                     quote: staticReview.quote,
                     status,
-                    createdAt: new Date().toISOString()
+                    moderatedBy: actor.actorEmail,
+                    moderatedAt: nowIso,
+                    createdAt: nowIso
                 };
                 if (isLiveFirebase()) {
                     const fb = await getFirebase();
                     await fb.fsMod.addDoc(fb.fsMod.collection(fb.db, 'reviews'), {
                         ...migrated,
+                        moderatedAt: fb.fsMod.serverTimestamp(),
                         createdAt: fb.fsMod.serverTimestamp()
                     });
                     await addFirestoreDeletedStatic(fb, 'reviews', id);
-                    return true;
+                } else {
+                    const existing = readLocal(STORAGE_KEYS.reviews, []);
+                    existing.unshift({ id: createId('review'), ...migrated });
+                    writeLocal(STORAGE_KEYS.reviews, existing);
+                    const deleted = readLocal(STORAGE_KEYS.deletedStaticReviews, []);
+                    if (!deleted.includes(id)) {
+                        deleted.push(id);
+                        writeLocal(STORAGE_KEYS.deletedStaticReviews, deleted);
+                    }
                 }
-                const existing = readLocal(STORAGE_KEYS.reviews, []);
-                existing.unshift({ id: createId('review'), ...migrated });
-                writeLocal(STORAGE_KEYS.reviews, existing);
-                const deleted = readLocal(STORAGE_KEYS.deletedStaticReviews, []);
-                if (!deleted.includes(id)) {
-                    deleted.push(id);
-                    writeLocal(STORAGE_KEYS.deletedStaticReviews, deleted);
-                }
-                return true;
-            }
-
-            if (isLiveFirebase()) {
+            } else if (isLiveFirebase()) {
                 const fb = await getFirebase();
-                await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, 'reviews', id), { status });
-                return true;
+                await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, 'reviews', id), {
+                    status,
+                    moderatedBy: actor.actorEmail,
+                    moderatedAt: fb.fsMod.serverTimestamp()
+                });
+            } else {
+                const existing = readLocal(STORAGE_KEYS.reviews, []);
+                const idx = existing.findIndex((r) => r.id === id);
+                if (idx === -1) throw new Error('Review not found.');
+                existing[idx].status = status;
+                existing[idx].moderatedBy = actor.actorEmail;
+                existing[idx].moderatedAt = nowIso;
+                targetTitle = targetTitle || existing[idx].bookTitle || '';
+                studentName = studentName || existing[idx].studentName || '';
+                writeLocal(STORAGE_KEYS.reviews, existing);
             }
 
-            const existing = readLocal(STORAGE_KEYS.reviews, []);
-            const idx = existing.findIndex((r) => r.id === id);
-            if (idx === -1) throw new Error('Review not found.');
-            existing[idx].status = status;
-            writeLocal(STORAGE_KEYS.reviews, existing);
+            const actionMap = {
+                approved: 'review_approved',
+                rejected: 'review_rejected',
+                pending: 'review_pending'
+            };
+            const verbMap = {
+                approved: 'Approved & published',
+                rejected: 'Rejected',
+                pending: 'Moved back to pending'
+            };
+            await this.logActivity({
+                action: actionMap[status],
+                targetTitle: targetTitle || id,
+                details: studentName ? `${verbMap[status]} review by ${studentName}` : verbMap[status]
+            });
             return true;
         },
 
-        async deleteReview(id) {
+        async deleteReview(id, meta = {}) {
             if (isLiveFirebase()) {
                 const fb = await getFirebase();
                 if (String(id).startsWith('static-')) {
@@ -1144,20 +1252,22 @@
                 } else {
                     await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'reviews', id));
                 }
-                return true;
-            }
-
-            if (String(id).startsWith('static-')) {
+            } else if (String(id).startsWith('static-')) {
                 const deleted = readLocal(STORAGE_KEYS.deletedStaticReviews, []);
                 if (!deleted.includes(id)) {
                     deleted.push(id);
                     writeLocal(STORAGE_KEYS.deletedStaticReviews, deleted);
                 }
-                return true;
+            } else {
+                const existing = readLocal(STORAGE_KEYS.reviews, []);
+                writeLocal(STORAGE_KEYS.reviews, existing.filter((r) => r.id !== id));
             }
 
-            const existing = readLocal(STORAGE_KEYS.reviews, []);
-            writeLocal(STORAGE_KEYS.reviews, existing.filter((r) => r.id !== id));
+            await this.logActivity({
+                action: 'review_deleted',
+                targetTitle: meta.bookTitle || id,
+                details: meta.studentName ? `Deleted review by ${meta.studentName}` : 'Deleted review'
+            });
             return true;
         },
 
@@ -1205,32 +1315,139 @@
                 .sort((a, b) => b.createdAtMs - a.createdAtMs);
         },
 
-        async setSuggestionStatus(id, status) {
+        async setSuggestionStatus(id, status, meta = {}) {
             if (!['pending', 'added', 'dismissed'].includes(status)) {
                 throw new Error('Invalid suggestion status.');
             }
+            let targetTitle = meta.title || '';
             if (isLiveFirebase()) {
                 const fb = await getFirebase();
                 await fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, 'suggestions', id), { status });
-                return true;
+            } else {
+                const existing = readLocal(STORAGE_KEYS.suggestions, []);
+                const idx = existing.findIndex((s) => s.id === id);
+                if (idx === -1) throw new Error('Suggestion not found.');
+                existing[idx].status = status;
+                targetTitle = targetTitle || existing[idx].title || '';
+                writeLocal(STORAGE_KEYS.suggestions, existing);
             }
-            const existing = readLocal(STORAGE_KEYS.suggestions, []);
-            const idx = existing.findIndex((s) => s.id === id);
-            if (idx === -1) throw new Error('Suggestion not found.');
-            existing[idx].status = status;
-            writeLocal(STORAGE_KEYS.suggestions, existing);
+            await this.logActivity({
+                action: `suggestion_${status}`,
+                targetTitle: targetTitle || id,
+                details: status === 'added'
+                    ? 'Marked suggestion as added to library'
+                    : (status === 'dismissed' ? 'Dismissed book suggestion' : 'Restored suggestion to pending')
+            });
             return true;
         },
 
-        async deleteSuggestion(id) {
+        async deleteSuggestion(id, meta = {}) {
+            let targetTitle = meta.title || '';
             if (isLiveFirebase()) {
                 const fb = await getFirebase();
                 await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'suggestions', id));
-                return true;
+            } else {
+                const existing = readLocal(STORAGE_KEYS.suggestions, []);
+                const found = existing.find((s) => s.id === id);
+                if (found && !targetTitle) targetTitle = found.title || '';
+                writeLocal(STORAGE_KEYS.suggestions, existing.filter((s) => s.id !== id));
             }
-            const existing = readLocal(STORAGE_KEYS.suggestions, []);
-            writeLocal(STORAGE_KEYS.suggestions, existing.filter((s) => s.id !== id));
+            await this.logActivity({
+                action: 'suggestion_deleted',
+                targetTitle: targetTitle || id,
+                details: 'Deleted book suggestion'
+            });
             return true;
+        },
+
+        // ---------- Admin Activity Logs & Pending Counts ----------
+        async logActivity({ action, targetTitle, details } = {}) {
+            try {
+                const actor = getActorInfo();
+                const entry = {
+                    action: String(action || 'action').trim(),
+                    targetTitle: String(targetTitle || '').trim(),
+                    details: String(details || '').trim(),
+                    actorEmail: actor.actorEmail,
+                    actorName: actor.actorName,
+                    createdAt: new Date().toISOString()
+                };
+
+                if (isLiveFirebase()) {
+                    const fb = await getFirebase();
+                    await fb.fsMod.addDoc(fb.fsMod.collection(fb.db, 'activity_logs'), {
+                        ...entry,
+                        createdAt: fb.fsMod.serverTimestamp()
+                    });
+                    return entry;
+                }
+
+                const existing = readLocal(STORAGE_KEYS.activityLogs, []);
+                const localEntry = { id: createId('log'), ...entry };
+                existing.unshift(localEntry);
+                writeLocal(STORAGE_KEYS.activityLogs, existing.slice(0, MAX_ACTIVITY_LOGS));
+                return localEntry;
+            } catch (err) {
+                console.warn('Activity log write skipped:', err.message);
+                return null;
+            }
+        },
+
+        async getActivityLogs() {
+            let list = [];
+            if (isLiveFirebase()) {
+                try {
+                    const fb = await getFirebase();
+                    const snap = await fb.fsMod.getDocs(fb.fsMod.collection(fb.db, 'activity_logs'));
+                    list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                } catch (err) {
+                    console.warn('Could not load activity logs:', err.message);
+                    return [];
+                }
+            } else {
+                list = readLocal(STORAGE_KEYS.activityLogs, []);
+            }
+            return list
+                .map((entry) => ({ ...entry, createdAtMs: toTimestampMs(entry.createdAt) }))
+                .sort((a, b) => b.createdAtMs - a.createdAtMs)
+                .slice(0, MAX_ACTIVITY_LOGS);
+        },
+
+        async getPendingCounts() {
+            if (isLiveFirebase()) {
+                try {
+                    const fb = await getFirebase();
+                    const revQ = fb.fsMod.query(
+                        fb.fsMod.collection(fb.db, 'reviews'),
+                        fb.fsMod.where('status', '==', 'pending')
+                    );
+                    const sugQ = fb.fsMod.query(
+                        fb.fsMod.collection(fb.db, 'suggestions'),
+                        fb.fsMod.where('status', '==', 'pending')
+                    );
+                    const [revSnap, sugSnap] = await Promise.all([
+                        fb.fsMod.getDocs(revQ),
+                        fb.fsMod.getDocs(sugQ)
+                    ]);
+                    const pendingReviews = revSnap.size;
+                    const pendingSuggestions = sugSnap.size;
+                    return {
+                        pendingReviews,
+                        pendingSuggestions,
+                        total: pendingReviews + pendingSuggestions
+                    };
+                } catch {
+                    return { pendingReviews: 0, pendingSuggestions: 0, total: 0 };
+                }
+            }
+
+            const pendingReviews = readLocal(STORAGE_KEYS.reviews, []).filter((r) => r.status === 'pending').length;
+            const pendingSuggestions = readLocal(STORAGE_KEYS.suggestions, []).filter((s) => s.status === 'pending').length;
+            return {
+                pendingReviews,
+                pendingSuggestions,
+                total: pendingReviews + pendingSuggestions
+            };
         },
 
         // ---------- Accounts & Auth ----------
@@ -1487,9 +1704,13 @@
             return nextList;
         },
 
-        // ---------- Native Visitor Counter (continues from Elfsight 142) ----------
-        async trackAndGetVisitors() {
+        // ---------- Native Visitor Counter (continues from Elfsight 142 total / 23 week 2026-W53) ----------
+        getIsoWeekKey,
+
+        async trackAndGetVisitors(dateOverride) {
             const alreadyCounted = readSessionFlag(VISIT_SESSION_KEY);
+            const weekKey = getIsoWeekKey(dateOverride || new Date());
+            const weekBase = weekKey === HISTORICAL_WEEK_KEY ? HISTORICAL_WEEK_BASE : 0;
 
             if (isLiveFirebase()) {
                 try {
@@ -1500,42 +1721,91 @@
                     if (!alreadyCounted) {
                         if (!snap.exists()) {
                             const startCount = HISTORICAL_VISITOR_BASE + 1;
+                            const startWeek = weekBase + 1;
                             await fb.fsMod.setDoc(ref, {
                                 count: startCount,
+                                weekKey,
+                                weekCount: startWeek,
                                 updatedAt: fb.fsMod.serverTimestamp()
                             });
                             writeSessionFlag(VISIT_SESSION_KEY);
-                            writeLocal(STORAGE_KEYS.visitorFallback, startCount);
-                            return { count: startCount, base: HISTORICAL_VISITOR_BASE, synced: true };
+                            writeLocal(STORAGE_KEYS.visitorFallback, { count: startCount, weekKey, weekCount: startWeek });
+                            return { count: startCount, weekCount: startWeek, weekKey, base: HISTORICAL_VISITOR_BASE, synced: true };
                         }
-                        const currentCount = Math.max(HISTORICAL_VISITOR_BASE, Number(snap.data()?.count) || HISTORICAL_VISITOR_BASE);
-                        await fb.fsMod.updateDoc(ref, {
-                            count: fb.fsMod.increment(1),
-                            updatedAt: fb.fsMod.serverTimestamp()
-                        });
+                        const data = snap.data() || {};
+                        const currentCount = Math.max(HISTORICAL_VISITOR_BASE, Number(data.count) || HISTORICAL_VISITOR_BASE);
+                        const sameWeek = data.weekKey === weekKey;
                         const nextCount = currentCount + 1;
+                        let nextWeekCount;
+
+                        if (sameWeek) {
+                            const currentWeek = Math.max(weekBase, Number(data.weekCount) || weekBase);
+                            nextWeekCount = currentWeek + 1;
+                            await fb.fsMod.updateDoc(ref, {
+                                count: fb.fsMod.increment(1),
+                                weekCount: fb.fsMod.increment(1),
+                                updatedAt: fb.fsMod.serverTimestamp()
+                            });
+                        } else {
+                            // Week rolled over (or upgrading legacy doc without weekKey)
+                            nextWeekCount = weekBase + 1;
+                            await fb.fsMod.updateDoc(ref, {
+                                count: fb.fsMod.increment(1),
+                                weekKey,
+                                weekCount: nextWeekCount,
+                                updatedAt: fb.fsMod.serverTimestamp()
+                            });
+                        }
                         writeSessionFlag(VISIT_SESSION_KEY);
-                        writeLocal(STORAGE_KEYS.visitorFallback, nextCount);
-                        return { count: nextCount, base: HISTORICAL_VISITOR_BASE, synced: true };
+                        writeLocal(STORAGE_KEYS.visitorFallback, { count: nextCount, weekKey, weekCount: nextWeekCount });
+                        return { count: nextCount, weekCount: nextWeekCount, weekKey, base: HISTORICAL_VISITOR_BASE, synced: true };
                     }
 
-                    const liveCount = snap.exists()
-                        ? Math.max(HISTORICAL_VISITOR_BASE, Number(snap.data()?.count) || HISTORICAL_VISITOR_BASE)
-                        : HISTORICAL_VISITOR_BASE;
-                    writeLocal(STORAGE_KEYS.visitorFallback, liveCount);
-                    return { count: liveCount, base: HISTORICAL_VISITOR_BASE, synced: true };
+                    const data = snap.exists() ? (snap.data() || {}) : {};
+                    const liveCount = Math.max(HISTORICAL_VISITOR_BASE, Number(data.count) || HISTORICAL_VISITOR_BASE);
+                    const liveWeekCount = data.weekKey === weekKey
+                        ? Math.max(weekBase, Number(data.weekCount) || weekBase)
+                        : weekBase;
+                    writeLocal(STORAGE_KEYS.visitorFallback, { count: liveCount, weekKey, weekCount: liveWeekCount });
+                    return { count: liveCount, weekCount: liveWeekCount, weekKey, base: HISTORICAL_VISITOR_BASE, synced: true };
                 } catch (err) {
                     console.warn('Visitor counter cloud fallback:', err.message);
                 }
             }
 
-            let localCount = Math.max(HISTORICAL_VISITOR_BASE, Number(readLocal(STORAGE_KEYS.visitorFallback, HISTORICAL_VISITOR_BASE)) || HISTORICAL_VISITOR_BASE);
+            const rawFallback = readLocal(STORAGE_KEYS.visitorFallback, null);
+            let localCount = HISTORICAL_VISITOR_BASE;
+            let localWeekCount = weekBase;
+            let storedWeekKey = '';
+
+            if (rawFallback && typeof rawFallback === 'object') {
+                localCount = Math.max(HISTORICAL_VISITOR_BASE, Number(rawFallback.count) || HISTORICAL_VISITOR_BASE);
+                storedWeekKey = String(rawFallback.weekKey || '');
+                localWeekCount = storedWeekKey === weekKey
+                    ? Math.max(weekBase, Number(rawFallback.weekCount) || weekBase)
+                    : weekBase;
+            } else if (typeof rawFallback === 'number' && Number.isFinite(rawFallback)) {
+                localCount = Math.max(HISTORICAL_VISITOR_BASE, rawFallback);
+                localWeekCount = weekBase;
+            }
+
             if (!alreadyCounted) {
                 localCount += 1;
-                writeLocal(STORAGE_KEYS.visitorFallback, localCount);
+                localWeekCount += 1;
+                writeLocal(STORAGE_KEYS.visitorFallback, {
+                    count: localCount,
+                    weekKey,
+                    weekCount: localWeekCount
+                });
                 writeSessionFlag(VISIT_SESSION_KEY);
             }
-            return { count: localCount, base: HISTORICAL_VISITOR_BASE, synced: false };
+            return {
+                count: localCount,
+                weekCount: localWeekCount,
+                weekKey,
+                base: HISTORICAL_VISITOR_BASE,
+                synced: false
+            };
         }
     };
 

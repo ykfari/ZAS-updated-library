@@ -266,12 +266,39 @@ img {
     color: #fde68a;
     font-size: 0.84rem;
     padding: 0.48rem 0.85rem;
+    position: relative;
 }
 
 .main-nav a.nav-admin-link:hover {
     color: #ffffff;
     border-color: rgba(251, 191, 36, 0.8);
     background: rgba(245, 158, 11, 0.28);
+}
+
+.admin-notif-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 0.36rem;
+    border-radius: var(--radius-pill);
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.88), 0 2px 8px rgba(239, 68, 68, 0.55);
+    animation: notifPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes notifPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.88), 0 0 0 0 rgba(239, 68, 68, 0.55);
+    }
+    50% {
+        box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.88), 0 0 0 6px rgba(239, 68, 68, 0);
+    }
 }
 
 /* Guarantee hidden attribute overrides flex/block on nav items */
@@ -2060,11 +2087,41 @@ footer {
     background: #020617;
 }
 
+.pdf-canvas-stage {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1rem;
+    background: #0b1120;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y pinch-zoom;
+}
+
+.pdf-canvas-stage[hidden] {
+    display: none !important;
+}
+
+#pdf-canvas {
+    display: block;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+    max-width: none;
+    height: auto;
+}
+
 #pdf-reader-frame {
     width: 100%;
     height: 100%;
     border: 0;
     display: block;
+}
+
+#pdf-reader-frame[hidden] {
+    display: none !important;
 }
 
 .reader-loading {
@@ -2309,11 +2366,9 @@ footer {
 }
 
 #pdf-bookmark-page {
-    width: 58px;
+    width: 56px;
     height: 30px;
     border: 0;
-    border-left: 1px solid var(--border-subtle);
-    border-right: 1px solid var(--border-subtle);
     background: transparent;
     color: #ffffff;
     text-align: center;
@@ -2324,6 +2379,60 @@ footer {
 #pdf-bookmark-page:focus {
     outline: none;
     background: rgba(59, 130, 246, 0.15);
+}
+
+.pdf-total-pages-label {
+    padding: 0 0.6rem 0 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    user-select: none;
+    border-left: 1px solid var(--border-subtle);
+    line-height: 30px;
+}
+
+.pdf-zoom-controls {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: rgba(30, 41, 59, 0.85);
+}
+
+.pdf-zoom-controls[hidden] {
+    display: none !important;
+}
+
+.pdf-zoom-label {
+    min-width: 44px;
+    padding: 0 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    text-align: center;
+    border-left: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    line-height: 30px;
+}
+
+.reader-btn-compact {
+    padding: 0.38rem 0.68rem;
+    font-size: 0.76rem;
+    height: 30px;
+}
+
+.pdf-zoom-controls .reader-btn-compact {
+    border: 0;
+    border-left: 1px solid var(--border-subtle);
+    border-radius: 0;
+    background: transparent;
+}
+
+.reader-nav-btn {
+    padding: 0.38rem 0.74rem;
+    font-size: 0.8rem;
+    height: 30px;
 }
 
 .reader-btn-bookmark {
@@ -2348,8 +2457,10 @@ footer {
 .visitor-counter-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.48rem 1.05rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.48rem 1.15rem;
     margin-bottom: 0.9rem;
     border-radius: var(--radius-pill);
     background: rgba(30, 41, 59, 0.72);
@@ -2362,6 +2473,17 @@ footer {
 
 .visitor-counter-pill i {
     color: #60a5fa;
+}
+
+.vc-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+}
+
+.vc-divider {
+    color: rgba(148, 163, 184, 0.4);
+    user-select: none;
 }
 
 .visitor-counter-pill strong {
