@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-D40NM8X434"></script>
     <script>
@@ -398,6 +398,10 @@
                     <button type="button" id="pdf-zoom-fit" class="reader-btn reader-btn-compact" title="Fit page width">Fit</button>
                 </div>
 
+                <button type="button" id="pdf-save-bookmark-btn" class="reader-btn reader-btn-bookmark reader-btn-compact" hidden>
+                    <i class="fas fa-bookmark" aria-hidden="true"></i> <span>Save Page</span>
+                </button>
+
                 <button type="button" id="pdf-switch-mode-btn" class="reader-btn reader-btn-compact" title="Switch reader mode">
                     <i class="fas fa-repeat" aria-hidden="true"></i> <span>Drive View</span>
                 </button>
@@ -410,12 +414,12 @@
                     <p id="pdf-loading-text">Loading book reader...</p>
                 </div>
                 <div id="pdf-canvas-stage" class="pdf-canvas-stage" hidden>
-                    <canvas id="pdf-canvas"></canvas>
+                    <div id="pdf-pages-container" class="pdf-pages-container"></div>
                 </div>
                 <iframe id="pdf-reader-frame" title="PDF Book Reader" allow="fullscreen; autoplay" hidden></iframe>
             </div>
             <div class="reader-footer">
-                <p><i class="fas fa-circle-info" aria-hidden="true"></i> Your page is automatically saved to <strong>Continue Reading</strong> as you turn pages (use Prev/Next, arrow keys, or swipe). Restricted Drive files switch automatically to Drive View.</p>
+                <p><i class="fas fa-circle-info" aria-hidden="true"></i> Scroll or use Prev/Next — your current page is automatically saved to <strong>Continue Reading</strong>. In Drive View, use the <strong>Save Page</strong> button to bookmark your spot.</p>
             </div>
         </div>
     </div>
@@ -600,11 +604,11 @@
         </div>
     </div>
 
-    <script src="config.js?v=4"></script>
-    <script src="books.js?v=4"></script>
-    <script src="reviews.js?v=4"></script>
-    <script src="data-service.js?v=4"></script>
-    <script src="logic.js?v=4"></script>
+    <script src="config.js?v=5"></script>
+    <script src="books.js?v=5"></script>
+    <script src="reviews.js?v=5"></script>
+    <script src="data-service.js?v=5"></script>
+    <script src="logic.js?v=5"></script>
 </body>
 
 </html>

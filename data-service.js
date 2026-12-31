@@ -311,6 +311,12 @@
             if (!trimmed) return '';
             const fileId = this.extractDriveFileId(trimmed);
             if (fileId) {
+                const apiKey = window.ZAS_CONFIG
+                    && window.ZAS_CONFIG.firebase
+                    && String(window.ZAS_CONFIG.firebase.apiKey || '').trim();
+                if (apiKey) {
+                    return `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media&key=${encodeURIComponent(apiKey)}`;
+                }
                 return `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`;
             }
             return isValidHttpUrl(trimmed) ? trimmed : '';
