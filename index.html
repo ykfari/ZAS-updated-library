@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-D40NM8X434"></script>
     <script>
@@ -144,6 +144,17 @@
     </section>
 
     <main>
+        <section id="continue-reading-section" class="continue-reading" hidden>
+            <div class="section-top continue-top">
+                <div>
+                    <h2><i class="fas fa-bookmark" aria-hidden="true"></i> Continue Reading</h2>
+                    <p class="search-status">Jump back into books you've bookmarked — hover a card and click <strong>&times;</strong> to remove it.</p>
+                </div>
+                <span id="continue-sync-badge" class="continue-sync-badge"></span>
+            </div>
+            <div id="continue-reading-grid" class="continue-grid"></div>
+        </section>
+
         <section class="featured-books" id="book-collection">
             <div class="section-top">
                 <div>
@@ -238,6 +249,11 @@
             </div>
         </div>
         <div class="footer-bottom">
+            <div class="visitor-counter-pill" aria-label="Library visitor counter">
+                <i class="fas fa-eye" aria-hidden="true"></i>
+                <span>Total Visits:</span>
+                <strong id="visitor-count">142</strong>
+            </div>
             <p>&copy; 2026 Zahraa American School Library.</p>
         </div>
     </footer>
@@ -359,6 +375,22 @@
                     </button>
                 </div>
             </div>
+            <div class="reader-bookmark-bar">
+                <span class="bookmark-bar-label"><i class="fas fa-bookmark" aria-hidden="true"></i> Bookmark Page:</span>
+                <div class="bookmark-stepper">
+                    <button type="button" id="pdf-page-minus" class="stepper-btn" aria-label="Previous page">&minus;</button>
+                    <label class="visually-hidden" for="pdf-bookmark-page">Bookmark page number</label>
+                    <input type="number" id="pdf-bookmark-page" min="1" max="9999" value="1" inputmode="numeric">
+                    <button type="button" id="pdf-page-plus" class="stepper-btn" aria-label="Next page">+</button>
+                </div>
+                <button type="button" id="pdf-save-bookmark-btn" class="reader-btn reader-btn-bookmark">
+                    <i class="fas fa-bookmark" aria-hidden="true"></i> Save Bookmark
+                </button>
+                <button type="button" id="pdf-jump-page-btn" class="reader-btn" title="Reload preview at this page">
+                    <i class="fas fa-arrow-right-to-bracket" aria-hidden="true"></i> Go to Page
+                </button>
+                <span id="pdf-bookmark-status" class="bookmark-status" role="status" aria-live="polite"></span>
+            </div>
             <div class="reader-body">
                 <div id="pdf-loading" class="reader-loading">
                     <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
@@ -367,7 +399,7 @@
                 <iframe id="pdf-reader-frame" title="PDF Book Reader" allow="fullscreen; autoplay"></iframe>
             </div>
             <div class="reader-footer">
-                <p><i class="fas fa-circle-info" aria-hidden="true"></i> If the preview doesn't load on your browser, click <strong>New Tab</strong> or <strong>Download</strong> above.</p>
+                <p><i class="fas fa-circle-info" aria-hidden="true"></i> Bookmark your page above so you can continue from the home page anytime. If Google Drive opens at Page 1, type your bookmarked page in Drive's page box to jump right there.</p>
             </div>
         </div>
     </div>
@@ -552,11 +584,11 @@
         </div>
     </div>
 
-    <script src="config.js?v=2"></script>
-    <script src="books.js?v=2"></script>
-    <script src="reviews.js?v=2"></script>
-    <script src="data-service.js?v=2"></script>
-    <script src="logic.js?v=2"></script>
+    <script src="config.js?v=3"></script>
+    <script src="books.js?v=3"></script>
+    <script src="reviews.js?v=3"></script>
+    <script src="data-service.js?v=3"></script>
+    <script src="logic.js?v=3"></script>
 </body>
 
 </html>

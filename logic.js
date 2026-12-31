@@ -44,7 +44,9 @@
         allReviews: [],
         filteredReviews: [],
         shownReviews: INITIAL_REVIEWS,
-        currentUser: { authenticated: false, isAdmin: false }
+        currentUser: { authenticated: false, isAdmin: false },
+        continueReading: [],
+        activeReaderBook: null
     };
 
     let modalManager = null;
@@ -80,6 +82,8 @@
         }
 
         hydrateLiveData();
+        loadContinueReading();
+        initVisitorCounter();
         setupFirstVisitRulesGate();
     });
 
@@ -181,6 +185,9 @@
 
             renderMyReviews();
         }
+
+        // Sync or switch Continue Reading list when auth state changes
+        loadContinueReading();
     }
 
     function setupAccountModal() {
@@ -672,13 +679,165 @@
     }
 
     // =========================================================================
-    // In-Browser Google Drive PDF Reader
+    // Continue Reading (Online Bookmarks) & Visitor Counter
     // =========================================================================
+    async function loadContinueReading() {
+        if (!window.ZASData || typeof window.ZASData.getContinueReading !== 'function') return;
+        try {
+            state.continueReading = await window.ZASData.getContinueReading(state.currentUser);
+            renderContinueReading();
+        } catch (err) {
+            console.warn('Could not load Continue Reading:', err);
+        }
+    }
+
+    function renderContinueReading() {
+        const section = document.getElementById('continue-reading-section');
+        const grid = document.getElementById('continue-reading-grid');
+        const badge = document.getElementById('continue-sync-badge');
+        if (!section || !grid) return;
+
+        const list = state.continueReading || [];
+        if (list.length === 0) {
+            section.hidden = true;
+            grid.replaceChildren();
+            return;
+        }
+
+        section.hidden = false;
+
+        if (badge) {
+            badge.replaceChildren();
+            if (state.currentUser && state.currentUser.authenticated) {
+                badge.className = 'continue-sync-badge synced';
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-cloud-arrow-up';
+                icon.setAttribute('aria-hidden', 'true');
+                badge.append(icon, document.createTextNode(' Synced to your account'));
+            } else {
+                badge.className = 'continue-sync-badge';
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-laptop';
+                icon.setAttribute('aria-hidden', 'true');
+                const signInBtn = document.createElement('button');
+                signInBtn.type = 'button';
+                signInBtn.textContent = 'Sign in to sync';
+                signInBtn.addEventListener('click', () => modalManager.open('accountModal', signInBtn));
+                badge.append(icon, document.createTextNode(' Saved on this device · '), signInBtn);
+            }
+        }
+
+        const fragment = document.createDocumentFragment();
+        list.forEach((item) => {
+            const card = document.createElement('article');
+            card.className = 'continue-card';
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'continue-remove-btn';
+            removeBtn.setAttribute('aria-label', `Remove ${item.title} from Continue Reading`);
+            removeBtn.title = 'Remove from Continue Reading';
+            removeBtn.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
+            removeBtn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                state.continueReading = await window.ZASData.removeContinueReading(item.title, state.currentUser);
+                renderContinueReading();
+            });
+
+            const cover = document.createElement('img');
+            cover.className = 'continue-card-cover';
+            cover.alt = `Cover of ${item.title}`;
+            attachImageFallback(cover, item.coverImage || window.ZASData.findCoverForBook(item.title, state.allBooks));
+
+            const body = document.createElement('div');
+            body.className = 'continue-card-body';
+
+            const titleEl = document.createElement('h3');
+            titleEl.textContent = item.title;
+            titleEl.title = item.title;
+
+            const authorEl = document.createElement('p');
+            authorEl.className = 'continue-card-author';
+            authorEl.textContent = item.author || 'Unknown Author';
+
+            const pagePill = document.createElement('span');
+            pagePill.className = 'continue-page-pill';
+            const bmIcon = document.createElement('i');
+            bmIcon.className = 'fas fa-bookmark';
+            bmIcon.setAttribute('aria-hidden', 'true');
+            const pageNum = Math.max(1, Math.floor(Number(item.page) || 1));
+            pagePill.append(bmIcon, document.createTextNode(` Page ${pageNum}`));
+
+            const resumeBtn = document.createElement('button');
+            resumeBtn.type = 'button';
+            resumeBtn.className = 'action-btn read-online-btn continue-resume-btn';
+            resumeBtn.innerHTML = `<i class="fas fa-book-open" aria-hidden="true"></i> Continue · p.${pageNum}`;
+            resumeBtn.addEventListener('click', () => openPdfReader(item, resumeBtn, pageNum));
+
+            body.append(titleEl, authorEl, pagePill, resumeBtn);
+            card.append(removeBtn, cover, body);
+            fragment.append(card);
+        });
+
+        grid.replaceChildren(fragment);
+    }
+
+    async function initVisitorCounter() {
+        const countEl = document.getElementById('visitor-count');
+        if (!countEl || !window.ZASData || typeof window.ZASData.trackAndGetVisitors !== 'function') return;
+        try {
+            const res = await window.ZASData.trackAndGetVisitors();
+            if (res && typeof res.count === 'number') {
+                countEl.textContent = res.count.toLocaleString();
+            }
+        } catch (err) {
+            console.warn('Could not update visitor count:', err);
+        }
+    }
+
+    // =========================================================================
+    // In-Browser Google Drive PDF Reader + Page Bookmarking
+    // =========================================================================
+    let bookmarkSaveTimer = null;
+
+    function getSanitizedBookmarkPage() {
+        const input = document.getElementById('pdf-bookmark-page');
+        const val = Math.floor(Number(input ? input.value : 1) || 1);
+        return Math.max(1, Math.min(9999, val));
+    }
+
+    async function persistActiveBookmark(showSavedText) {
+        const book = state.activeReaderBook;
+        const statusEl = document.getElementById('pdf-bookmark-status');
+        if (!book || !window.ZASData) return;
+
+        const page = getSanitizedBookmarkPage();
+        const input = document.getElementById('pdf-bookmark-page');
+        if (input) input.value = String(page);
+
+        try {
+            state.continueReading = await window.ZASData.saveReadingProgress(book, page, state.currentUser);
+            renderContinueReading();
+            if (showSavedText && statusEl) {
+                statusEl.textContent = state.currentUser && state.currentUser.authenticated
+                    ? `✓ Saved Page ${page} (synced)`
+                    : `✓ Saved Page ${page}`;
+            }
+        } catch (err) {
+            console.warn('Could not save bookmark:', err);
+        }
+    }
+
     function setupPdfReaderControls() {
         const frame = document.getElementById('pdf-reader-frame');
         const loading = document.getElementById('pdf-loading');
         const fsBtn = document.getElementById('pdf-fullscreen-btn');
         const readerContainer = document.querySelector('#pdfReaderModal .modal-reader');
+        const pageInput = document.getElementById('pdf-bookmark-page');
+        const minusBtn = document.getElementById('pdf-page-minus');
+        const plusBtn = document.getElementById('pdf-page-plus');
+        const saveBtn = document.getElementById('pdf-save-bookmark-btn');
+        const jumpBtn = document.getElementById('pdf-jump-page-btn');
 
         if (frame && loading) {
             frame.addEventListener('load', () => {
@@ -701,9 +860,61 @@
                 }
             });
         }
+
+        const scheduleSave = () => {
+            clearTimeout(bookmarkSaveTimer);
+            bookmarkSaveTimer = setTimeout(() => persistActiveBookmark(true), 400);
+        };
+
+        if (minusBtn && pageInput) {
+            minusBtn.addEventListener('click', () => {
+                pageInput.value = String(Math.max(1, getSanitizedBookmarkPage() - 1));
+                scheduleSave();
+            });
+        }
+
+        if (plusBtn && pageInput) {
+            plusBtn.addEventListener('click', () => {
+                pageInput.value = String(Math.min(9999, getSanitizedBookmarkPage() + 1));
+                scheduleSave();
+            });
+        }
+
+        if (pageInput) {
+            pageInput.addEventListener('input', scheduleSave);
+            pageInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    clearTimeout(bookmarkSaveTimer);
+                    persistActiveBookmark(true);
+                }
+            });
+        }
+
+        if (saveBtn) {
+            saveBtn.addEventListener('click', () => {
+                clearTimeout(bookmarkSaveTimer);
+                persistActiveBookmark(true);
+            });
+        }
+
+        if (jumpBtn && frame && loading) {
+            jumpBtn.addEventListener('click', async () => {
+                const book = state.activeReaderBook;
+                if (!book) return;
+                clearTimeout(bookmarkSaveTimer);
+                const page = getSanitizedBookmarkPage();
+                await persistActiveBookmark(true);
+                loading.hidden = false;
+                frame.src = 'about:blank';
+                setTimeout(() => {
+                    frame.src = window.ZASDrive.getPreviewUrl(book.downloadUrl, page);
+                }, 40);
+            });
+        }
     }
 
-    function openPdfReader(book, opener) {
+    function openPdfReader(book, opener, savedPage) {
         const modal = document.getElementById('pdfReaderModal');
         const titleEl = document.getElementById('pdf-reader-title');
         const authorEl = document.getElementById('pdf-reader-author');
@@ -711,10 +922,26 @@
         const loading = document.getElementById('pdf-loading');
         const newTabLink = document.getElementById('pdf-open-newtab');
         const downloadLink = document.getElementById('pdf-download-link');
+        const pageInput = document.getElementById('pdf-bookmark-page');
+        const statusEl = document.getElementById('pdf-bookmark-status');
 
         if (!modal || !frame || !window.ZASDrive) return;
 
-        const previewUrl = window.ZASDrive.getPreviewUrl(book.downloadUrl);
+        // Look up any saved bookmark page for this book
+        let startPage = Math.floor(Number(savedPage) || 0);
+        if (startPage < 1) {
+            const norm = window.ZASData.normalizeTitle(book.title);
+            const match = (state.continueReading || []).find((i) => window.ZASData.normalizeTitle(i.title) === norm);
+            startPage = match ? Math.max(1, Math.floor(Number(match.page) || 1)) : 1;
+        }
+
+        state.activeReaderBook = book;
+        if (pageInput) pageInput.value = String(startPage);
+        if (statusEl) {
+            statusEl.textContent = startPage > 1 ? `Resuming at Page ${startPage}` : 'Bookmarked at Page 1';
+        }
+
+        const previewUrl = window.ZASDrive.getPreviewUrl(book.downloadUrl, startPage);
         const downloadUrl = window.ZASDrive.getDownloadUrl(book.downloadUrl);
         const openUrl = window.ZASDrive.getOpenUrl(book.downloadUrl) || downloadUrl;
 
@@ -731,6 +958,7 @@
         frame.src = previewUrl;
 
         modalManager.open('pdfReaderModal', opener);
+        persistActiveBookmark(false);
     }
 
     // =========================================================================
@@ -1262,6 +1490,11 @@
             document.body.classList.remove('modal-open');
 
             if (modal.id === 'pdfReaderModal') {
+                clearTimeout(bookmarkSaveTimer);
+                if (state.activeReaderBook) {
+                    persistActiveBookmark(false);
+                    state.activeReaderBook = null;
+                }
                 const frame = document.getElementById('pdf-reader-frame');
                 const loading = document.getElementById('pdf-loading');
                 if (frame) frame.src = 'about:blank';

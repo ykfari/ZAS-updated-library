@@ -17,8 +17,13 @@
         suggestions: 'zas_demo_suggestions',
         users: 'zas_demo_users',
         adminSession: 'zas_demo_admin_session',
-        homepageOrder: 'zas_demo_homepage_order'
+        homepageOrder: 'zas_demo_homepage_order',
+        continueReading: 'zas_continue_reading',
+        visitorFallback: 'zas_visitor_count_fallback'
     };
+
+    const HISTORICAL_VISITOR_BASE = 142;
+    const VISIT_SESSION_KEY = 'zas_visit_counted';
 
     const FIREBASE_VERSION = '10.14.1';
 
@@ -259,15 +264,19 @@
             return null;
         },
 
-        getPreviewUrl(url) {
+        getPreviewUrl(url, page) {
             if (!url || typeof url !== 'string') return '';
             const trimmed = url.trim();
             if (!trimmed) return '';
             const fileId = this.extractDriveFileId(trimmed);
+            const numericPage = Math.floor(Number(page) || 0);
+            const hash = numericPage > 1 ? `#page=${numericPage}` : '';
             if (fileId) {
-                return `https://drive.google.com/file/d/${fileId}/preview`;
+                return `https://drive.google.com/file/d/${fileId}/preview${hash}`;
             }
-            return isValidHttpUrl(trimmed) ? trimmed : '';
+            if (!isValidHttpUrl(trimmed)) return '';
+            const base = trimmed.split('#')[0];
+            return `${base}${hash}`;
         },
 
         getDownloadUrl(url) {
@@ -614,6 +623,53 @@
             isAdmin,
             isDemo: false
         };
+    }
+
+    function mergeContinueLists(cloudList, localList) {
+        const byKey = new Map();
+        const ingest = (list) => {
+            if (!Array.isArray(list)) return;
+            list.forEach((item) => {
+                if (!item || !item.title) return;
+                const key = normalizeTitle(item.title);
+                if (!key) return;
+                const entry = {
+                    key,
+                    title: String(item.title).trim(),
+                    author: String(item.author || '').trim(),
+                    coverImage: sanitizeCoverUrl(item.coverImage),
+                    downloadUrl: isValidHttpUrl(item.downloadUrl) ? String(item.downloadUrl).trim() : '',
+                    detailsUrl: isValidHttpUrl(item.detailsUrl) ? String(item.detailsUrl).trim() : '',
+                    page: Math.max(1, Math.floor(Number(item.page) || 1)),
+                    updatedAt: Number(item.updatedAt) || 0
+                };
+                const existing = byKey.get(key);
+                if (!existing || entry.updatedAt >= existing.updatedAt) {
+                    byKey.set(key, entry);
+                }
+            });
+        };
+        ingest(localList);
+        ingest(cloudList);
+        return [...byKey.values()]
+            .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+            .slice(0, 12);
+    }
+
+    function readSessionFlag(key) {
+        try {
+            return window.sessionStorage && window.sessionStorage.getItem(key) === '1';
+        } catch {
+            return false;
+        }
+    }
+
+    function writeSessionFlag(key) {
+        try {
+            if (window.sessionStorage) window.sessionStorage.setItem(key, '1');
+        } catch {
+            // Ignore storage errors
+        }
     }
 
     // =========================================================================
@@ -1343,6 +1399,143 @@
             demoAuthListeners.add(callback);
             callback(getDemoAuthState());
             return () => demoAuthListeners.delete(callback);
+        },
+
+        // ---------- Online Bookmarks / Continue Reading ----------
+        async getContinueReading(user) {
+            const active = user || this.getCurrentUser();
+            const localList = mergeContinueLists([], readLocal(STORAGE_KEYS.continueReading, []));
+
+            if (isLiveFirebase() && active && active.authenticated && active.uid) {
+                try {
+                    const fb = await getFirebase();
+                    const ref = fb.fsMod.doc(fb.db, 'users', active.uid);
+                    const snap = await fb.fsMod.getDoc(ref);
+                    const cloudList = snap.exists() && Array.isArray(snap.data()?.continueReading)
+                        ? snap.data().continueReading
+                        : [];
+                    const merged = mergeContinueLists(cloudList, localList);
+                    writeLocal(STORAGE_KEYS.continueReading, merged);
+
+                    // Sync back if local guest items were added or newer
+                    const cloudSig = JSON.stringify(mergeContinueLists(cloudList, []).map((i) => `${i.key}:${i.page}:${i.updatedAt}`));
+                    const mergedSig = JSON.stringify(merged.map((i) => `${i.key}:${i.page}:${i.updatedAt}`));
+                    if (cloudSig !== mergedSig) {
+                        await fb.fsMod.setDoc(ref, { continueReading: merged }, { merge: true });
+                    }
+                    return merged;
+                } catch (err) {
+                    console.warn('Could not sync Continue Reading from cloud:', err);
+                }
+            }
+            return localList;
+        },
+
+        async saveReadingProgress(book, page, user) {
+            if (!book || !book.title) return [];
+            const active = user || this.getCurrentUser();
+            const cleanPage = Math.max(1, Math.min(9999, Math.floor(Number(page) || 1)));
+            const entry = {
+                key: normalizeTitle(book.title),
+                title: String(book.title).trim(),
+                author: String(book.author || '').trim(),
+                coverImage: sanitizeCoverUrl(book.coverImage),
+                downloadUrl: isValidHttpUrl(book.downloadUrl) ? String(book.downloadUrl).trim() : '',
+                detailsUrl: isValidHttpUrl(book.detailsUrl) ? String(book.detailsUrl).trim() : '',
+                page: cleanPage,
+                updatedAt: Date.now()
+            };
+
+            const current = readLocal(STORAGE_KEYS.continueReading, []);
+            const nextList = mergeContinueLists([entry], current);
+            writeLocal(STORAGE_KEYS.continueReading, nextList);
+
+            if (isLiveFirebase() && active && active.authenticated && active.uid) {
+                try {
+                    const fb = await getFirebase();
+                    await fb.fsMod.setDoc(
+                        fb.fsMod.doc(fb.db, 'users', active.uid),
+                        { continueReading: nextList },
+                        { merge: true }
+                    );
+                } catch (err) {
+                    console.warn('Could not save Continue Reading to cloud:', err);
+                }
+            }
+            return nextList;
+        },
+
+        async removeContinueReading(bookTitle, user) {
+            const active = user || this.getCurrentUser();
+            const targetKey = normalizeTitle(bookTitle);
+            const current = readLocal(STORAGE_KEYS.continueReading, []);
+            const nextList = current.filter((item) => normalizeTitle(item.title) !== targetKey);
+            writeLocal(STORAGE_KEYS.continueReading, nextList);
+
+            if (isLiveFirebase() && active && active.authenticated && active.uid) {
+                try {
+                    const fb = await getFirebase();
+                    await fb.fsMod.setDoc(
+                        fb.fsMod.doc(fb.db, 'users', active.uid),
+                        { continueReading: nextList },
+                        { merge: true }
+                    );
+                } catch (err) {
+                    console.warn('Could not remove Continue Reading from cloud:', err);
+                }
+            }
+            return nextList;
+        },
+
+        // ---------- Native Visitor Counter (continues from Elfsight 142) ----------
+        async trackAndGetVisitors() {
+            const alreadyCounted = readSessionFlag(VISIT_SESSION_KEY);
+
+            if (isLiveFirebase()) {
+                try {
+                    const fb = await getFirebase();
+                    const ref = fb.fsMod.doc(fb.db, 'stats', 'visitors');
+                    const snap = await fb.fsMod.getDoc(ref);
+
+                    if (!alreadyCounted) {
+                        if (!snap.exists()) {
+                            const startCount = HISTORICAL_VISITOR_BASE + 1;
+                            await fb.fsMod.setDoc(ref, {
+                                count: startCount,
+                                updatedAt: fb.fsMod.serverTimestamp()
+                            });
+                            writeSessionFlag(VISIT_SESSION_KEY);
+                            writeLocal(STORAGE_KEYS.visitorFallback, startCount);
+                            return { count: startCount, base: HISTORICAL_VISITOR_BASE, synced: true };
+                        }
+                        const currentCount = Math.max(HISTORICAL_VISITOR_BASE, Number(snap.data()?.count) || HISTORICAL_VISITOR_BASE);
+                        await fb.fsMod.updateDoc(ref, {
+                            count: fb.fsMod.increment(1),
+                            updatedAt: fb.fsMod.serverTimestamp()
+                        });
+                        const nextCount = currentCount + 1;
+                        writeSessionFlag(VISIT_SESSION_KEY);
+                        writeLocal(STORAGE_KEYS.visitorFallback, nextCount);
+                        return { count: nextCount, base: HISTORICAL_VISITOR_BASE, synced: true };
+                    }
+
+                    const liveCount = snap.exists()
+                        ? Math.max(HISTORICAL_VISITOR_BASE, Number(snap.data()?.count) || HISTORICAL_VISITOR_BASE)
+                        : HISTORICAL_VISITOR_BASE;
+                    writeLocal(STORAGE_KEYS.visitorFallback, liveCount);
+                    return { count: liveCount, base: HISTORICAL_VISITOR_BASE, synced: true };
+                } catch (err) {
+                    console.warn('Visitor counter cloud fallback:', err.message);
+                }
+            }
+
+            let localCount = Math.max(HISTORICAL_VISITOR_BASE, Number(readLocal(STORAGE_KEYS.visitorFallback, HISTORICAL_VISITOR_BASE)) || HISTORICAL_VISITOR_BASE);
+            if (!alreadyCounted) {
+                localCount += 1;
+                writeLocal(STORAGE_KEYS.visitorFallback, localCount);
+                writeSessionFlag(VISIT_SESSION_KEY);
+            }
+            return { count: localCount, base: HISTORICAL_VISITOR_BASE, synced: false };
         }
     };
 
